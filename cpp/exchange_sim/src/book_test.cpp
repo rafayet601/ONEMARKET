@@ -2,6 +2,7 @@
 #include <array>
 #include <doctest/doctest.h>
 #include <limits>
+#include <stdexcept>
 #include <utility>
 using namespace sim;
 TEST_CASE("rejected changes retain FIFO and a valid replacement resets it") {
