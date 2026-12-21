@@ -1,0 +1,38 @@
+{
+  "active": {
+    "generation": 1,
+    "label": "SYNTHETIC_REFERENCE",
+    "pin": "3bb23585d5a3669fe2c63b0b3e6981d4af8209c611e412ade43e3db2c7d9a03e",
+    "term": 2,
+    "writer": "standby"
+  },
+  "event_count": 26,
+  "hashes": {
+    "123456": {
+      "journal_hash": "fffaa7bb2a4b23617c4d57f9e204b557adb0d93431ca68b1a6583d27bc718e10",
+      "state_hash": "4935d73376a0f1e1f3287659d0328154ddde6fa1a24c19c911b9abbf94254930"
+    },
+    "123457": {
+      "journal_hash": "28fc62070aab137364c3126173245504b3fedc993f325e0362f6c081566f439b",
+      "state_hash": "d370ee4a95122425f50e53fe3a4c2913f79f37876e8f6da21893293ec639e983"
+    },
+    "123458": {
+      "journal_hash": "b63f76338ffd109c51e087e976936644b99796c7f8020655f6ac84060840fed6",
+      "state_hash": "79f5fb9010228cc2134c12944b9c7702d9c4276400558f41805ed707d3601947"
+    },
+    "123459": {
+      "journal_hash": "0ca4d4d6bc830c899030c76db94453588f1ffa145717bdf66a1f4d1f7b2c4966",
+      "state_hash": "7681796053b8ee6872f7581f95c48108ef696e66a3214d46a097585d5df6c159"
+    }
+  },
+  "journaled": 20,
+  "label": "SYNTHETIC_REFERENCE",
+  "offered": 24,
+  "refused": {
+    "10": "UNKNOWN",
+    "17": "FULL",
+    "2": "FULL",
+    "9": "INVALID"
+  },
+  "trades": 6
+}

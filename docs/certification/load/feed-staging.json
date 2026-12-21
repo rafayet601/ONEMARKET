@@ -1,0 +1,96 @@
+{
+  "binaries": {
+    "exchange-sim": "25d05e233bb6c77f84aec4f8838538cb55389949dd0fa14ce3946f9da408cad6",
+    "md-reconstructor": "22008eb8e20588b170b4325a3f341dfb1d65326b84ae0c29e617e46aba3cfefa"
+  },
+  "environment": "SIM",
+  "host": {
+    "arch": "arm64",
+    "python": "3.9.6",
+    "system": "Darwin"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "method": "Peak Python allocations during verified file staging only. No C++ memory, disk, warehouse or capture costs. Separate primary and recovery wall times from local pipes.",
+  "samples": [
+    {
+      "commands": 256,
+      "executed_units": 3200,
+      "history_bytes": 167772,
+      "history_hash": "6533251680f017c5ea406dda9323142e2753c2b171838be4b953a0ad7e9c5979",
+      "materialized_peak_bytes": 542927,
+      "streamed_peak_bytes": 21253,
+      "subscribers": {
+        "capacity": 32,
+        "checkpoint": 160,
+        "detected": {
+          "buffered": 1,
+          "gapped": true,
+          "live_valid": false,
+          "next": 33
+        },
+        "detected_at": 34,
+        "failed_at_eof": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "late": {
+          "buffered": 0,
+          "gapped": true,
+          "live_valid": false,
+          "next": 35
+        },
+        "live_valid": false,
+        "manifest_hash": "a8b4d3afb16a815fd6dcb22c77575ec8bf1ebcdc781632807bae5e04e6bb5e1a",
+        "missing": 33,
+        "offered": 321,
+        "primary_hash": "955a92bf82b14fd48dd5c166fdb24864c35705a196fbcfb1a9e2751e9706ebc2",
+        "primary_ns": 44330584,
+        "queued": 32,
+        "recovered_hash": "955a92bf82b14fd48dd5c166fdb24864c35705a196fbcfb1a9e2751e9706ebc2",
+        "recovery_ns": 23123000,
+        "refused": 289,
+        "schema": "onemarket.sim.subscribers.v1"
+      },
+      "trades": 64
+    },
+    {
+      "commands": 4096,
+      "executed_units": 51200,
+      "history_bytes": 2682294,
+      "history_hash": "69b3949c9d8449e1e89e91cb25840539ca29f01f016b31d3d049ce76c33d9da1",
+      "materialized_peak_bytes": 8667445,
+      "streamed_peak_bytes": 20147,
+      "subscribers": {
+        "capacity": 32,
+        "checkpoint": 2560,
+        "detected": {
+          "buffered": 1,
+          "gapped": true,
+          "live_valid": false,
+          "next": 33
+        },
+        "detected_at": 34,
+        "failed_at_eof": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "late": {
+          "buffered": 0,
+          "gapped": true,
+          "live_valid": false,
+          "next": 35
+        },
+        "live_valid": false,
+        "manifest_hash": "14cc6d7f28587b730454359fcdf3c0df539bbe2eb415d05ffec238c65dd22824",
+        "missing": 33,
+        "offered": 5121,
+        "primary_hash": "03a087d430dd2fc9609e923363450b49f825f6e8bdb10f2e0e6e4705ea12da04",
+        "primary_ns": 561771958,
+        "queued": 32,
+        "recovered_hash": "03a087d430dd2fc9609e923363450b49f825f6e8bdb10f2e0e6e4705ea12da04",
+        "recovery_ns": 184618209,
+        "refused": 5089,
+        "schema": "onemarket.sim.subscribers.v1"
+      },
+      "trades": 1024
+    }
+  ],
+  "schema": "onemarket.sim.feed-staging.v1"
+}

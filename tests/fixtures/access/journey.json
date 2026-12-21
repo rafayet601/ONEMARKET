@@ -1,0 +1,237 @@
+{
+  "application": {
+    "label": "SYNTHETIC_REFERENCE",
+    "case_id": "SYN-CASE-000001",
+    "rule_set_id": "sha256:6d951815280ed7d9bff98c5a97cee4ac0cd5e730c2b262f02ac99a8aca85cf0e",
+    "applicant": "SYN-PERSON-000001",
+    "submitted_at": "2026-12-14T10:01:00.000000000Z",
+    "document": {
+      "subject": "SYN-PERSON-000001",
+      "document_id": "SYN-ID-000011",
+      "expires_at": "2027-01-01T00:00:00.000000000Z"
+    },
+    "consent": {
+      "version": "SYN-CONSENT-1",
+      "purposes": [
+        "IDENTITY",
+        "PARTNER_SHARING",
+        "REQUEST_TRACKING"
+      ],
+      "granted_at": "2026-12-14T10:00:00.000000000Z",
+      "expires_at": "2026-12-16T00:00:00.000000000Z"
+    }
+  },
+  "events": [
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "IDENTITY",
+        "owner": "STUB_IDENTITY",
+        "status": "REQUESTED",
+        "occurred_at": "2026-12-14T10:02:00.000000000Z",
+        "requested_at": "2026-12-14T10:02:00.000000000Z",
+        "nonce": "SYN-EVT-000001",
+        "request_id": "SYN-REQ-000001",
+        "account_token": ""
+      },
+      "signature": "",
+      "received_at": "2026-12-14T10:02:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "IDENTITY",
+        "owner": "STUB_IDENTITY",
+        "status": "APPROVED",
+        "occurred_at": "2026-12-14T10:03:00.000000000Z",
+        "requested_at": "2026-12-14T10:02:00.000000000Z",
+        "nonce": "SYN-EVT-000002",
+        "request_id": "SYN-REQ-000001",
+        "account_token": ""
+      },
+      "signature": "77a7563a93ce5f1575ca1e36e106de86068e500644da98cb7110aaff0efc305ddbebd770c5a32a5136af9304e15dd1547808a821d58013ca2cefb9850ce61d08",
+      "received_at": "2026-12-14T10:03:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "NITA",
+        "owner": "STUB_AD",
+        "status": "REQUESTED",
+        "occurred_at": "2026-12-14T10:04:00.000000000Z",
+        "requested_at": "2026-12-14T10:04:00.000000000Z",
+        "nonce": "SYN-EVT-000003",
+        "request_id": "SYN-REQ-000002",
+        "account_token": ""
+      },
+      "signature": "",
+      "received_at": "2026-12-14T10:04:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "NITA",
+        "owner": "STUB_AD",
+        "status": "APPROVED",
+        "occurred_at": "2026-12-14T10:05:00.000000000Z",
+        "requested_at": "2026-12-14T10:04:00.000000000Z",
+        "nonce": "SYN-EVT-000004",
+        "request_id": "SYN-REQ-000002",
+        "account_token": "SYN-REF-00000002"
+      },
+      "signature": "0afcb162e2318f9a478f48ec46ccdfd3566d54364c1ea5b5be528ea7df609a88208b277298dbc5e76eee0d802e4bcea783f24c91e6aa6398bd16ab808a15a607",
+      "received_at": "2026-12-14T10:05:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "CUSTODIAN",
+        "owner": "STUB_CUSTODIAN",
+        "status": "REQUESTED",
+        "occurred_at": "2026-12-14T10:06:00.000000000Z",
+        "requested_at": "2026-12-14T10:06:00.000000000Z",
+        "nonce": "SYN-EVT-000005",
+        "request_id": "SYN-REQ-000003",
+        "account_token": ""
+      },
+      "signature": "",
+      "received_at": "2026-12-14T10:06:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "CUSTODIAN",
+        "owner": "STUB_CUSTODIAN",
+        "status": "APPROVED",
+        "occurred_at": "2026-12-14T10:07:00.000000000Z",
+        "requested_at": "2026-12-14T10:06:00.000000000Z",
+        "nonce": "SYN-EVT-000006",
+        "request_id": "SYN-REQ-000003",
+        "account_token": "SYN-REF-00000003"
+      },
+      "signature": "1cefe342e93ee2198e91bfb061f6377bcf32a04767a72f2edc495276f5db507e24a550b8893570f7cfb994dc808a33c21652e67e1c9a8dd1f4dae70292c9a40f",
+      "received_at": "2026-12-14T10:07:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "BROKER",
+        "owner": "STUB_BROKER",
+        "status": "REQUESTED",
+        "occurred_at": "2026-12-14T10:08:00.000000000Z",
+        "requested_at": "2026-12-14T10:08:00.000000000Z",
+        "nonce": "SYN-EVT-000007",
+        "request_id": "SYN-REQ-000004",
+        "account_token": ""
+      },
+      "signature": "",
+      "received_at": "2026-12-14T10:08:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "BROKER",
+        "owner": "STUB_BROKER",
+        "status": "APPROVED",
+        "occurred_at": "2026-12-14T10:09:00.000000000Z",
+        "requested_at": "2026-12-14T10:08:00.000000000Z",
+        "nonce": "SYN-EVT-000008",
+        "request_id": "SYN-REQ-000004",
+        "account_token": "SYN-REF-00000004"
+      },
+      "signature": "3eb4c9e0e1226df2c115b7452de27502986c396479b72c906e9972a9dc071c31dbd05ef7a4bca0ee309480f7a770f68faada5751f05c8495f7cc34d0e4ca0d01",
+      "received_at": "2026-12-14T10:09:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "BO",
+        "owner": "STUB_CDBL",
+        "status": "REQUESTED",
+        "occurred_at": "2026-12-14T10:10:00.000000000Z",
+        "requested_at": "2026-12-14T10:10:00.000000000Z",
+        "nonce": "SYN-EVT-000009",
+        "request_id": "SYN-REQ-000005",
+        "account_token": ""
+      },
+      "signature": "",
+      "received_at": "2026-12-14T10:10:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "BO",
+        "owner": "STUB_CDBL",
+        "status": "APPROVED",
+        "occurred_at": "2026-12-14T10:11:00.000000000Z",
+        "requested_at": "2026-12-14T10:10:00.000000000Z",
+        "nonce": "SYN-EVT-000010",
+        "request_id": "SYN-REQ-000005",
+        "account_token": "SYN-REF-00000005"
+      },
+      "signature": "8d2fa65310569bf23aca5d22ea553775ae27d14385717aa39d49fdfa8e1b72be5e6ada2b212d7ee1cfc304d619270315c958b847eea1fdaf6ae1dfdb13e1e70c",
+      "received_at": "2026-12-14T10:11:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "FX",
+        "owner": "STUB_AD",
+        "status": "REQUESTED",
+        "occurred_at": "2026-12-14T10:12:00.000000000Z",
+        "requested_at": "2026-12-14T10:12:00.000000000Z",
+        "nonce": "SYN-EVT-000011",
+        "request_id": "SYN-REQ-000006",
+        "account_token": ""
+      },
+      "signature": "",
+      "received_at": "2026-12-14T10:12:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "FX",
+        "owner": "STUB_AD",
+        "status": "APPROVED",
+        "occurred_at": "2026-12-14T10:13:00.000000000Z",
+        "requested_at": "2026-12-14T10:12:00.000000000Z",
+        "nonce": "SYN-EVT-000012",
+        "request_id": "SYN-REQ-000006",
+        "account_token": ""
+      },
+      "signature": "dccdb0c4a528cfad7acaccaefcad73e9a84ca54e758be0ba96645e192c1a09c98b868bc7e9b0886d6e58aa6190bf016d70410eeba2cb63ca8eb3170296550806",
+      "received_at": "2026-12-14T10:13:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "REPATRIATION",
+        "owner": "STUB_AD",
+        "status": "REQUESTED",
+        "occurred_at": "2026-12-14T10:14:00.000000000Z",
+        "requested_at": "2026-12-14T10:14:00.000000000Z",
+        "nonce": "SYN-EVT-000013",
+        "request_id": "SYN-REQ-000007",
+        "account_token": ""
+      },
+      "signature": "",
+      "received_at": "2026-12-14T10:14:00.000000000Z"
+    },
+    {
+      "message": {
+        "application_hash": "27309df4f5d87b786c8e350e7095d4da057d2c6fde4f6493358061f10dd2129a",
+        "stage": "REPATRIATION",
+        "owner": "STUB_AD",
+        "status": "IN_REVIEW",
+        "occurred_at": "2026-12-14T10:15:00.000000000Z",
+        "requested_at": "2026-12-14T10:14:00.000000000Z",
+        "nonce": "SYN-EVT-000014",
+        "request_id": "SYN-REQ-000007",
+        "account_token": ""
+      },
+      "signature": "bc8959e7f30818249b666a732a94788ac04b4ee17d45d83b778afa73e5689dbbe9424d8aea565dd4823277790800b5856666ccfa38a9ea92f8c5420ab5eed805",
+      "received_at": "2026-12-14T10:15:00.000000000Z"
+    }
+  ],
+  "as_of": "2026-12-14T10:15:00.000000000Z"
+}

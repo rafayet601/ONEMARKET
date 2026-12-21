@@ -1,0 +1,67 @@
+{
+  "binaries": {
+    "grouped": "09fb353ad4f26b54131e77d89aa16ac7fe61feacd3d104f3b934d11a86475c1e",
+    "per_wave": "cbde447614109ecd2dbe21cfaf9f653b939302d3a3aa59f13a300c815df76f71"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "pairs": [
+    {
+      "elapsed_ns": {
+        "grouped": 825874041,
+        "per_wave": 7340270250
+      },
+      "head": "ab3b4b583a598b3d333f761317ed5e434615d29477c4b74ce1ec839c32c3859f",
+      "mode": "working",
+      "order": [
+        "per_wave",
+        "grouped"
+      ],
+      "records": 1022,
+      "response_sha256": "04c936d19d2f885499997c97a6a06492fe1e4944a06c74b447b858dde0b3844d"
+    },
+    {
+      "elapsed_ns": {
+        "grouped": 665586208,
+        "per_wave": 7543741042
+      },
+      "head": "16039077682829020cb1a96486efd5ea25b792c23c50cbb5df2f2897cbb404d3",
+      "mode": "halted",
+      "order": [
+        "per_wave",
+        "grouped"
+      ],
+      "records": 1023,
+      "response_sha256": "1aa455e3cd1e8678f797baffcae99d2c5a810b20d826247407b574a2b7f01124"
+    },
+    {
+      "elapsed_ns": {
+        "grouped": 652445084,
+        "per_wave": 8786373500
+      },
+      "head": "ab3b4b583a598b3d333f761317ed5e434615d29477c4b74ce1ec839c32c3859f",
+      "mode": "working",
+      "order": [
+        "grouped",
+        "per_wave"
+      ],
+      "records": 1022,
+      "response_sha256": "04c936d19d2f885499997c97a6a06492fe1e4944a06c74b447b858dde0b3844d"
+    },
+    {
+      "elapsed_ns": {
+        "grouped": 726209000,
+        "per_wave": 7809632958
+      },
+      "head": "16039077682829020cb1a96486efd5ea25b792c23c50cbb5df2f2897cbb404d3",
+      "mode": "halted",
+      "order": [
+        "grouped",
+        "per_wave"
+      ],
+      "records": 1023,
+      "response_sha256": "1aa455e3cd1e8678f797baffcae99d2c5a810b20d826247407b574a2b7f01124"
+    }
+  ],
+  "schema": "onemarket.sim.replay-pairs.v1"
+}

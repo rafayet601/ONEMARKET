@@ -1,0 +1,755 @@
+{
+  "binary_hashes": {
+    "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+    "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+    "build/tools/sessionctl": "d50daea1119227e9d3882ec5d08b8043a48bc85a4a2575e7d2e8a4b79fb6fcd6"
+  },
+  "environment": "SIM",
+  "head": "ffae75bbfd60d8ffa9730763a2e68600ee4601d522473ef85450b882d8c10603",
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "arm",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "python": "3.9.6",
+    "ram_bytes": "unknown",
+    "ram_speed": "unknown",
+    "topology": "Local Practice.order, one writer, five SIM instruments"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "market_head": "9769021822ad7bff7256425d5639d59b32faef8a70e6685a15d7649811f64f26",
+  "method": "Five fixed deadlines per reset. Service spans Practice.order. Response includes queueing. Completions include the cash denial. Rates include drain. Reset, exact retry after a lost client reply, resumed cancel and fresh process replay are separate. No HTTP or browser. Nearest-rank tails on these small samples cannot establish capacity.",
+  "pairs": 8,
+  "samples": [
+    {
+      "mode": "file",
+      "pair": 1,
+      "replay_ns": 45864875,
+      "reset_ns": 67111167,
+      "resume_ns": 55080833,
+      "retry_ns": 46346667,
+      "scheduled_ns": [
+        {
+          "dispatch": 3750,
+          "due": 0,
+          "reply": 40580333
+        },
+        {
+          "dispatch": 40586208,
+          "due": 10000000,
+          "reply": 82959916
+        },
+        {
+          "dispatch": 82966541,
+          "due": 20000000,
+          "reply": 128260291
+        },
+        {
+          "dispatch": 128266875,
+          "due": 30000000,
+          "reply": 173183041
+        },
+        {
+          "dispatch": 173190000,
+          "due": 40000000,
+          "reply": 221906500
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 1,
+      "replay_ns": 49368000,
+      "reset_ns": 75074541,
+      "resume_ns": 21659167,
+      "retry_ns": 175124000,
+      "scheduled_ns": [
+        {
+          "dispatch": 10250,
+          "due": 0,
+          "reply": 15269667
+        },
+        {
+          "dispatch": 15277000,
+          "due": 10000000,
+          "reply": 21941500
+        },
+        {
+          "dispatch": 21945500,
+          "due": 20000000,
+          "reply": 32274583
+        },
+        {
+          "dispatch": 32277750,
+          "due": 30000000,
+          "reply": 39162417
+        },
+        {
+          "dispatch": 40423542,
+          "due": 40000000,
+          "reply": 49426208
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 2,
+      "replay_ns": 52665375,
+      "reset_ns": 77813875,
+      "resume_ns": 7844792,
+      "retry_ns": 115231500,
+      "scheduled_ns": [
+        {
+          "dispatch": 17792,
+          "due": 0,
+          "reply": 20448709
+        },
+        {
+          "dispatch": 20455834,
+          "due": 10000000,
+          "reply": 28155459
+        },
+        {
+          "dispatch": 28160292,
+          "due": 20000000,
+          "reply": 40159625
+        },
+        {
+          "dispatch": 40163250,
+          "due": 30000000,
+          "reply": 46501375
+        },
+        {
+          "dispatch": 46504625,
+          "due": 40000000,
+          "reply": 54898500
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "pair": 2,
+      "replay_ns": 56081708,
+      "reset_ns": 34692250,
+      "resume_ns": 65099959,
+      "retry_ns": 51663834,
+      "scheduled_ns": [
+        {
+          "dispatch": 4167,
+          "due": 0,
+          "reply": 42971834
+        },
+        {
+          "dispatch": 42977000,
+          "due": 10000000,
+          "reply": 87981750
+        },
+        {
+          "dispatch": 87988667,
+          "due": 20000000,
+          "reply": 136106334
+        },
+        {
+          "dispatch": 136111959,
+          "due": 30000000,
+          "reply": 186062292
+        },
+        {
+          "dispatch": 186068250,
+          "due": 40000000,
+          "reply": 244918375
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "pair": 3,
+      "replay_ns": 51487500,
+      "reset_ns": 35725042,
+      "resume_ns": 63165083,
+      "retry_ns": 51145583,
+      "scheduled_ns": [
+        {
+          "dispatch": 4542,
+          "due": 0,
+          "reply": 50957334
+        },
+        {
+          "dispatch": 50964167,
+          "due": 10000000,
+          "reply": 115818792
+        },
+        {
+          "dispatch": 115825209,
+          "due": 20000000,
+          "reply": 251679959
+        },
+        {
+          "dispatch": 251686209,
+          "due": 30000000,
+          "reply": 362163750
+        },
+        {
+          "dispatch": 362170084,
+          "due": 40000000,
+          "reply": 556585792
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 3,
+      "replay_ns": 49699916,
+      "reset_ns": 67363584,
+      "resume_ns": 4979708,
+      "retry_ns": 112854250,
+      "scheduled_ns": [
+        {
+          "dispatch": 27000,
+          "due": 0,
+          "reply": 14827250
+        },
+        {
+          "dispatch": 14833000,
+          "due": 10000000,
+          "reply": 21788709
+        },
+        {
+          "dispatch": 21792709,
+          "due": 20000000,
+          "reply": 30091334
+        },
+        {
+          "dispatch": 30094792,
+          "due": 30000000,
+          "reply": 38029292
+        },
+        {
+          "dispatch": 40543042,
+          "due": 40000000,
+          "reply": 49089375
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 4,
+      "replay_ns": 48829375,
+      "reset_ns": 58290042,
+      "resume_ns": 5941375,
+      "retry_ns": 94652875,
+      "scheduled_ns": [
+        {
+          "dispatch": 16791,
+          "due": 0,
+          "reply": 13322875
+        },
+        {
+          "dispatch": 13329916,
+          "due": 10000000,
+          "reply": 24171708
+        },
+        {
+          "dispatch": 24175708,
+          "due": 20000000,
+          "reply": 30971666
+        },
+        {
+          "dispatch": 30975125,
+          "due": 30000000,
+          "reply": 37890708
+        },
+        {
+          "dispatch": 41652750,
+          "due": 40000000,
+          "reply": 47631291
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "pair": 4,
+      "replay_ns": 53286833,
+      "reset_ns": 37115708,
+      "resume_ns": 52737333,
+      "retry_ns": 50068333,
+      "scheduled_ns": [
+        {
+          "dispatch": 4541,
+          "due": 0,
+          "reply": 40876041
+        },
+        {
+          "dispatch": 40882166,
+          "due": 10000000,
+          "reply": 83077250
+        },
+        {
+          "dispatch": 83084500,
+          "due": 20000000,
+          "reply": 134435250
+        },
+        {
+          "dispatch": 134441708,
+          "due": 30000000,
+          "reply": 186022041
+        },
+        {
+          "dispatch": 186029416,
+          "due": 40000000,
+          "reply": 246058250
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "pair": 5,
+      "replay_ns": 48508125,
+      "reset_ns": 33710042,
+      "resume_ns": 54390250,
+      "retry_ns": 46656583,
+      "scheduled_ns": [
+        {
+          "dispatch": 4291,
+          "due": 0,
+          "reply": 46886291
+        },
+        {
+          "dispatch": 46892458,
+          "due": 10000000,
+          "reply": 87073791
+        },
+        {
+          "dispatch": 87079083,
+          "due": 20000000,
+          "reply": 132194250
+        },
+        {
+          "dispatch": 132199041,
+          "due": 30000000,
+          "reply": 179633916
+        },
+        {
+          "dispatch": 179643041,
+          "due": 40000000,
+          "reply": 235350000
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 5,
+      "replay_ns": 45518000,
+      "reset_ns": 59894750,
+      "resume_ns": 8056291,
+      "retry_ns": 101037583,
+      "scheduled_ns": [
+        {
+          "dispatch": 16333,
+          "due": 0,
+          "reply": 14960958
+        },
+        {
+          "dispatch": 14966458,
+          "due": 10000000,
+          "reply": 22843916
+        },
+        {
+          "dispatch": 22847416,
+          "due": 20000000,
+          "reply": 30899583
+        },
+        {
+          "dispatch": 30902291,
+          "due": 30000000,
+          "reply": 38939083
+        },
+        {
+          "dispatch": 41471083,
+          "due": 40000000,
+          "reply": 49788083
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 6,
+      "replay_ns": 42891041,
+      "reset_ns": 52609625,
+      "resume_ns": 6720291,
+      "retry_ns": 104957542,
+      "scheduled_ns": [
+        {
+          "dispatch": 13917,
+          "due": 0,
+          "reply": 13812667
+        },
+        {
+          "dispatch": 13818500,
+          "due": 10000000,
+          "reply": 21755500
+        },
+        {
+          "dispatch": 21759209,
+          "due": 20000000,
+          "reply": 29833667
+        },
+        {
+          "dispatch": 31113292,
+          "due": 30000000,
+          "reply": 38685167
+        },
+        {
+          "dispatch": 41209084,
+          "due": 40000000,
+          "reply": 48712625
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "pair": 6,
+      "replay_ns": 45580125,
+      "reset_ns": 30852708,
+      "resume_ns": 48855208,
+      "retry_ns": 46395792,
+      "scheduled_ns": [
+        {
+          "dispatch": 4208,
+          "due": 0,
+          "reply": 41879958
+        },
+        {
+          "dispatch": 41884916,
+          "due": 10000000,
+          "reply": 81672000
+        },
+        {
+          "dispatch": 81678416,
+          "due": 20000000,
+          "reply": 128056500
+        },
+        {
+          "dispatch": 128061833,
+          "due": 30000000,
+          "reply": 181958958
+        },
+        {
+          "dispatch": 181964541,
+          "due": 40000000,
+          "reply": 233815791
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "pair": 7,
+      "replay_ns": 53882042,
+      "reset_ns": 31557041,
+      "resume_ns": 110077625,
+      "retry_ns": 47698625,
+      "scheduled_ns": [
+        {
+          "dispatch": 3667,
+          "due": 0,
+          "reply": 41935042
+        },
+        {
+          "dispatch": 41940500,
+          "due": 10000000,
+          "reply": 80375250
+        },
+        {
+          "dispatch": 80380083,
+          "due": 20000000,
+          "reply": 133879667
+        },
+        {
+          "dispatch": 133885667,
+          "due": 30000000,
+          "reply": 181621792
+        },
+        {
+          "dispatch": 181628292,
+          "due": 40000000,
+          "reply": 231810958
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 7,
+      "replay_ns": 45484625,
+      "reset_ns": 64741292,
+      "resume_ns": 8053000,
+      "retry_ns": 148403709,
+      "scheduled_ns": [
+        {
+          "dispatch": 23708,
+          "due": 0,
+          "reply": 18146583
+        },
+        {
+          "dispatch": 18152750,
+          "due": 10000000,
+          "reply": 25877458
+        },
+        {
+          "dispatch": 25880417,
+          "due": 20000000,
+          "reply": 32885708
+        },
+        {
+          "dispatch": 32889083,
+          "due": 30000000,
+          "reply": 40163917
+        },
+        {
+          "dispatch": 40166750,
+          "due": 40000000,
+          "reply": 77621917
+        }
+      ]
+    },
+    {
+      "mode": "stream",
+      "pair": 8,
+      "replay_ns": 48451708,
+      "reset_ns": 54873500,
+      "resume_ns": 6558417,
+      "retry_ns": 100479000,
+      "scheduled_ns": [
+        {
+          "dispatch": 13417,
+          "due": 0,
+          "reply": 13505584
+        },
+        {
+          "dispatch": 13511084,
+          "due": 10000000,
+          "reply": 21458084
+        },
+        {
+          "dispatch": 21461375,
+          "due": 20000000,
+          "reply": 29519042
+        },
+        {
+          "dispatch": 30796542,
+          "due": 30000000,
+          "reply": 38361584
+        },
+        {
+          "dispatch": 40869250,
+          "due": 40000000,
+          "reply": 49424167
+        }
+      ]
+    },
+    {
+      "mode": "file",
+      "pair": 8,
+      "replay_ns": 45257417,
+      "reset_ns": 33960833,
+      "resume_ns": 51897666,
+      "retry_ns": 46805625,
+      "scheduled_ns": [
+        {
+          "dispatch": 3542,
+          "due": 0,
+          "reply": 38624125
+        },
+        {
+          "dispatch": 38629209,
+          "due": 10000000,
+          "reply": 76644834
+        },
+        {
+          "dispatch": 76650375,
+          "due": 20000000,
+          "reply": 124679709
+        },
+        {
+          "dispatch": 124685792,
+          "due": 30000000,
+          "reply": 169415042
+        },
+        {
+          "dispatch": 169420334,
+          "due": 40000000,
+          "reply": 221750417
+        }
+      ]
+    }
+  ],
+  "schema": "onemarket.sim.practice-benchmark.v1",
+  "snapshots_sha256": "a45a1cfcf6061f0bd08871aee32823dff0d781212d1c06543c4a1a8925fc1641",
+  "summary": {
+    "file": {
+      "achieved_per_s": 18,
+      "business_rejections": 8,
+      "completed": 40,
+      "drain_ns": 1792196083,
+      "elapsed_ns": 2192196083,
+      "offered": 40,
+      "offered_per_s": 100,
+      "replay_ns": {
+        "max": 56081708,
+        "p50": 48508125,
+        "p99": 56081708,
+        "p99.9": 56081708
+      },
+      "reset_ns": {
+        "max": 67111167,
+        "p50": 33960833,
+        "p99": 67111167,
+        "p99.9": 67111167
+      },
+      "response_ns": {
+        "max": 516585792,
+        "p50": 112194250,
+        "p99": 516585792,
+        "p99.9": 516585792
+      },
+      "resume_ns": {
+        "max": 110077625,
+        "p50": 54390250,
+        "p99": 110077625,
+        "p99.9": 110077625
+      },
+      "retry_ns": {
+        "max": 51663834,
+        "p50": 46805625,
+        "p99": 51663834,
+        "p99.9": 51663834
+      },
+      "service_ns": {
+        "max": 194415708,
+        "p50": 47434875,
+        "p99": 194415708,
+        "p99.9": 194415708
+      },
+      "wait_ns": {
+        "max": 322170084,
+        "p50": 62966541,
+        "p99": 322170084,
+        "p99.9": 322170084
+      },
+      "window_ns": 400000000
+    },
+    "stream": {
+      "achieved_per_s": 92,
+      "business_rejections": 8,
+      "completed": 40,
+      "drain_ns": 32520417,
+      "elapsed_ns": 432520417,
+      "offered": 40,
+      "offered_per_s": 100,
+      "replay_ns": {
+        "max": 52665375,
+        "p50": 48451708,
+        "p99": 52665375,
+        "p99.9": 52665375
+      },
+      "reset_ns": {
+        "max": 77813875,
+        "p50": 59894750,
+        "p99": 77813875,
+        "p99.9": 77813875
+      },
+      "response_ns": {
+        "max": 37621917,
+        "p50": 11755500,
+        "p99": 37621917,
+        "p99.9": 37621917
+      },
+      "resume_ns": {
+        "max": 21659167,
+        "p50": 6720291,
+        "p99": 21659167,
+        "p99.9": 21659167
+      },
+      "retry_ns": {
+        "max": 175124000,
+        "p50": 104957542,
+        "p99": 175124000,
+        "p99.9": 175124000
+      },
+      "service_ns": {
+        "max": 37455167,
+        "p50": 8052167,
+        "p99": 37455167,
+        "p99.9": 37455167
+      },
+      "wait_ns": {
+        "max": 10455834,
+        "p50": 1471083,
+        "p99": 10455834,
+        "p99.9": 10455834
+      },
+      "window_ns": 400000000
+    }
+  },
+  "tickets": [
+    {
+      "action": "BUY",
+      "instrument_id": 123456,
+      "key": "partial",
+      "price_ticks": 12850,
+      "qty_units": 150,
+      "target_order": 0
+    },
+    {
+      "action": "CANCEL",
+      "instrument_id": 123456,
+      "key": "release",
+      "price_ticks": 0,
+      "qty_units": 0,
+      "target_order": 17
+    },
+    {
+      "action": "SELL",
+      "instrument_id": 123456,
+      "key": "sale",
+      "price_ticks": 12835,
+      "qty_units": 50,
+      "target_order": 0
+    },
+    {
+      "action": "BUY",
+      "instrument_id": 123456,
+      "key": "reject",
+      "price_ticks": 12855,
+      "qty_units": 200,
+      "target_order": 0
+    },
+    {
+      "action": "SELL",
+      "instrument_id": 123456,
+      "key": "passive",
+      "price_ticks": 12840,
+      "qty_units": 10,
+      "target_order": 0
+    },
+    {
+      "action": "CANCEL",
+      "instrument_id": 123456,
+      "key": "resume",
+      "price_ticks": 0,
+      "qty_units": 0,
+      "target_order": 20
+    }
+  ],
+  "timestamp": "2026-12-15T06:38:30.463778+00:00"
+}

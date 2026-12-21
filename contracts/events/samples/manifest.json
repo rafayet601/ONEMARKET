@@ -1,0 +1,461 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "samples": [
+    {
+      "file": "valid.trade-executed.json",
+      "expect": "valid",
+      "rejected_by": null,
+      "error": null,
+      "reason": "Spec example with complete identifiers. Ingest form: not canonical, canonicalizes to the next file.",
+      "sha256": "ccb3b99005d0bddca2a3d902f42d61212a230c7f889ba48ae1df57ac117cfb43"
+    },
+    {
+      "file": "valid.trade-executed.canonical.json",
+      "expect": "valid",
+      "rejected_by": null,
+      "error": null,
+      "reason": "Canonical bytes, no trailing newline.",
+      "sha256": "cae1ea94adc099e9ed9fc79588b68fbfbdc958b40ade44ed3ebab0ec6a3b7589"
+    },
+    {
+      "file": "valid.trade-executed.integers-beyond-2p53.canonical.json",
+      "expect": "valid",
+      "rejected_by": null,
+      "error": null,
+      "reason": "uint64 and int64 maxima. A parser that routes through double corrupts this file.",
+      "sha256": "c74ac3704d7487fa654a38542db169c3a0e7beb25b48086783085e0d02f0ed5d"
+    },
+    {
+      "file": "invalid.float-price.json",
+      "expect": "invalid",
+      "rejected_by": "lexical",
+      "error": "E_JSON_NUMBER_FORM",
+      "reason": "price_ticks is 104.25.",
+      "sha256": "ec6462f89168c520248e30a18c0b42a718fb5310018e36595978dcc5c457e611"
+    },
+    {
+      "file": "invalid.float-price-integral.json",
+      "expect": "invalid",
+      "rejected_by": "lexical",
+      "error": "E_JSON_NUMBER_FORM",
+      "reason": "price_ticks is 10425.0. JSON Schema \"integer\" accepts this; only the lexer rejects it.",
+      "sha256": "89f6de01812d0f5e34767050ff4a8b0750f1d171cb8cc283d631aa6bbb7a95b4"
+    },
+    {
+      "file": "invalid.exponent-quantity.json",
+      "expect": "invalid",
+      "rejected_by": "lexical",
+      "error": "E_JSON_NUMBER_FORM",
+      "reason": "qty_units is 5e2. JSON Schema accepts this; the lexer rejects it.",
+      "sha256": "c57fc79e1797dd5de88fe58492674d4537133c52fdb79ce2fcc4186859f48f6e"
+    },
+    {
+      "file": "invalid.duplicate-key.json",
+      "expect": "invalid",
+      "rejected_by": "lexical",
+      "error": "E_JSON_DUP_KEY",
+      "reason": "source_seq appears twice.",
+      "sha256": "84e7de1ef8d6ddd4124df3c495a5040d807310aea047d15de0976feff7a53bce"
+    },
+    {
+      "file": "invalid.null-correlation-id.json",
+      "expect": "invalid",
+      "rejected_by": "lexical",
+      "error": "E_JSON_NULL",
+      "reason": "null is forbidden everywhere.",
+      "sha256": "58a775b7b90603d2835f94e7f0846d24da5b942daec1918fa69bde7812f5311b"
+    },
+    {
+      "file": "invalid.missing-source-seq.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "source_seq is required.",
+      "sha256": "f47785cf3df63d6942577e58d5d9e26dd5304bfc25d3c87bb0889d317b0a2993"
+    },
+    {
+      "file": "invalid.source-seq-zero.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "source_seq starts at 1.",
+      "sha256": "c5661fd09c662c5c6aed9354622f7afad4684d8a45a886cb87fd926c51c768f6"
+    },
+    {
+      "file": "invalid.source-seq-over-uint64.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "source_seq is 2^64.",
+      "sha256": "dbb5e9510733949eadeaaf4bafcc47bb6448582c1b163c4ea492396de6603706"
+    },
+    {
+      "file": "invalid.string-price.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_TYPE",
+      "reason": "Integers are JSON numbers, not strings.",
+      "sha256": "94d465f8ce59a9c66c87669954d90f73ee66df276cba6d616d2d6e23714745f3"
+    },
+    {
+      "file": "invalid.zero-quantity.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "An execution has qty_units of at least 1.",
+      "sha256": "444e17be9fc0332d71056573afeb6ad68b6167d675dc8755ee10c938f40dfb52"
+    },
+    {
+      "file": "invalid.missing-payload-trade-id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "payload.trade_id is required.",
+      "sha256": "43d6fae9a0ced04706564360df0d25d0850a4736d467ae50b4ad4f0176586f94"
+    },
+    {
+      "file": "invalid.bad-rule-set-id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "rule_set_id digest is truncated.",
+      "sha256": "a1308298aaac19179c7fe19c1ddfae9e0708c1e142780e9fbabd297042d3ea82"
+    },
+    {
+      "file": "invalid.uppercase-rule-set-id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "rule_set_id digest must be lowercase hex.",
+      "sha256": "998ab981e7f7c41ff6f3d65f5802320ee8ccce22c30cc39962461e142d4dfad4"
+    },
+    {
+      "file": "invalid.event-id-not-v7.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "event_id carries version nibble 4.",
+      "sha256": "e77114dfef608962a2172ba7bdba88c1ee7aea489fb629e00241b90784842370"
+    },
+    {
+      "file": "invalid.occurred-at-millis.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "occurred_at needs exactly nine fractional digits.",
+      "sha256": "d38dbb412e01bd875d05cb5b78d18a416b8d45b2039dd74fbcaf119d91d6ae57"
+    },
+    {
+      "file": "invalid.occurred-at-offset.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "occurred_at must be UTC with Z.",
+      "sha256": "c99d13db6db9baf796002715f7834d65885927a7c3113af3d3a86c8f8a76c809"
+    },
+    {
+      "file": "invalid.unknown-field.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_UNKNOWN",
+      "reason": "Local monotonic receive time must not enter an envelope; the producer schema is closed.",
+      "sha256": "810868832fc3c7d7495978007b2bd684fb957d1646b467f58f155e939d71435d"
+    },
+    {
+      "file": "invalid.schema-without-version.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "schema name lacks a major version.",
+      "sha256": "e2c16a6a340a78d855a2b12930e69f1f9fccb86ad45011e324fe00ca1811736d"
+    },
+    {
+      "file": "invalid.business-date-impossible.json",
+      "expect": "invalid",
+      "rejected_by": "semantic",
+      "error": "E_FIELD_CALENDAR",
+      "reason": "2026-02-30 matches the pattern but is not a calendar date.",
+      "sha256": "5cc4c8e026845016d04fa69f301c1ede4de1d1cda2233ce0f4da365ca35c8a73"
+    },
+    {
+      "file": "invalid.business-date-year-zero.json",
+      "expect": "invalid",
+      "rejected_by": "semantic",
+      "error": "E_FIELD_CALENDAR",
+      "reason": "0000-01-01 matches the pattern, but year 0000 is not accepted.",
+      "sha256": "43131c8bb39cffd05886bc5bf351c3c0254237afd3ca45307551f3fd08d36119"
+    },
+    {
+      "file": "invalid.occurred-at-impossible.json",
+      "expect": "invalid",
+      "rejected_by": "semantic",
+      "error": "E_FIELD_CALENDAR",
+      "reason": "2026-02-30 matches the pattern but is not a calendar date.",
+      "sha256": "4ad7ba9d611d8a04565a1a2a505057c3296fef43b3720c301ce66e7d31680476"
+    },
+    {
+      "file": "invalid.occurred-at-before-1970.json",
+      "expect": "invalid",
+      "rejected_by": "semantic",
+      "error": "E_FIELD_RANGE",
+      "reason": "One nanosecond before 1970.",
+      "sha256": "20c934f23561ecde2e69d21cdb9ba4550169eaa4fcf4a5da0197550ddfe1d3d5"
+    },
+    {
+      "file": "invalid.occurred-at-after-int64.json",
+      "expect": "invalid",
+      "rejected_by": "semantic",
+      "error": "E_FIELD_RANGE",
+      "reason": "One nanosecond past the largest int64 count.",
+      "sha256": "d6b493ce1e4aa4d58f8b175a1cc810ec5995bb9fa1891c2defd522f5ed4b8ea0"
+    },
+    {
+      "file": "valid.sim-command.canonical.json",
+      "expect": "valid",
+      "rejected_by": null,
+      "error": null,
+      "reason": "First scripted command from the synthetic exchange.",
+      "sha256": "64dee81d318af681dcbf7847226380ad3dbcffd788444ff4893f0dd09cec4b24"
+    },
+    {
+      "file": "invalid.sim-command-missing-command_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing command_id in synthetic command.",
+      "sha256": "5f513c1a93919ca06873fb0b417130e1602fdde35ad2884b5fe31c8b921465e5"
+    },
+    {
+      "file": "invalid.sim-command-bad-command_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad command_id in synthetic command.",
+      "sha256": "719c835fa3745dc1dbbcbb5ced033d81371ad0b396f9ef3d59240f5c3bd58390"
+    },
+    {
+      "file": "invalid.sim-command-missing-order_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing order_id in synthetic command.",
+      "sha256": "2f054736d342c23bb63be30710b43d0a30b087dc92c1e273cab60bc0e064a5b5"
+    },
+    {
+      "file": "invalid.sim-command-bad-order_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad order_id in synthetic command.",
+      "sha256": "57f653b8dad194f7dce07809b3fa98a90f84b09012debb97a95cff8c0da45de7"
+    },
+    {
+      "file": "invalid.sim-command-missing-action.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing action in synthetic command.",
+      "sha256": "a783eb2ea9d0cfc854e6d04667891dedfb7c227008a3a306f1943663f01b2089"
+    },
+    {
+      "file": "invalid.sim-command-bad-action.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "bad action in synthetic command.",
+      "sha256": "3295412dfd190fff45d2bd17f7172d6c3ec8c8d9bacfe01e6d0cb1c9d8adf1bd"
+    },
+    {
+      "file": "invalid.sim-command-missing-price_ticks.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing price_ticks in synthetic command.",
+      "sha256": "f5e0a2f65e91091f1932f2426a948cf8db4ad5a4227c23f7179d6645833c8bd0"
+    },
+    {
+      "file": "invalid.sim-command-bad-price_ticks.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad price_ticks in synthetic command.",
+      "sha256": "db7402caf11ef65359dd946b1d708540ff5b958b1d8401f4d27a84d76ba2f7f5"
+    },
+    {
+      "file": "invalid.sim-command-missing-qty_units.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing qty_units in synthetic command.",
+      "sha256": "c85c07161339090b7976b0d7c37769275ab02205552b44a21d42a01522402b45"
+    },
+    {
+      "file": "invalid.sim-command-bad-qty_units.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad qty_units in synthetic command.",
+      "sha256": "44adb0d1f2502e35cfdbe195410b844bbd1ff66d34651942345097a89544cb55"
+    },
+    {
+      "file": "valid.sim-outcome.canonical.json",
+      "expect": "valid",
+      "rejected_by": null,
+      "error": null,
+      "reason": "First scripted outcome from the synthetic exchange.",
+      "sha256": "d91ced34e807d31bd5c997536fc501179703f883a6d8b1cedcf292ec481506bf"
+    },
+    {
+      "file": "invalid.sim-outcome-missing-command_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing command_id in synthetic outcome.",
+      "sha256": "31471a174dbc86e98dd71ac3d72b191e207fa06bda007e85d7f9b327efecb8f5"
+    },
+    {
+      "file": "invalid.sim-outcome-bad-command_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad command_id in synthetic outcome.",
+      "sha256": "a18ff97a0acffc889253ef13fc68b3fdfc28e93bf83d505e682a0f4ce65bc3da"
+    },
+    {
+      "file": "invalid.sim-outcome-missing-order_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing order_id in synthetic outcome.",
+      "sha256": "031b98fd1c34b796a9cf76a2d1475d676cfda2982a5d9fc5cdccafbb04ece3b1"
+    },
+    {
+      "file": "invalid.sim-outcome-bad-order_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad order_id in synthetic outcome.",
+      "sha256": "89b9ee33e8593a9f649105b8a886b38a9f90f5ff36b6f28d6f33a95c4725ad56"
+    },
+    {
+      "file": "invalid.sim-outcome-missing-status.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing status in synthetic outcome.",
+      "sha256": "141c317f1dad31a137446b35db03d07d3c1df568fbc75eda95f9ecc95d5346f4"
+    },
+    {
+      "file": "invalid.sim-outcome-bad-status.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "bad status in synthetic outcome.",
+      "sha256": "0a755b056746f02486a08372817904d2d4fd13f64705474e81c3f6f8abf51a81"
+    },
+    {
+      "file": "valid.md-tick.canonical.json",
+      "expect": "valid",
+      "rejected_by": null,
+      "error": null,
+      "reason": "First synthetic price level.",
+      "sha256": "04358d38794c59045d45c9c05afce760b37b524ced7e94d52fec7a7d79660849"
+    },
+    {
+      "file": "invalid.md-tick-missing-label.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing label in synthetic market tick.",
+      "sha256": "54ed642710a851f310f25c717cee1f71453eeccac48cc3cd7483c37ea49f0494"
+    },
+    {
+      "file": "invalid.md-tick-bad-label.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "bad label in synthetic market tick.",
+      "sha256": "6a4a07ddd3d458beae37bc371b6ed78dd8d105256b81c7c3fe48d96ca052f157"
+    },
+    {
+      "file": "invalid.md-tick-missing-instrument_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing instrument_id in synthetic market tick.",
+      "sha256": "63bf469cfb68eddb8ea1c5bfa277c9625c9d4d3b3f1aadcad04ab56d72a4b7a0"
+    },
+    {
+      "file": "invalid.md-tick-bad-instrument_id.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad instrument_id in synthetic market tick.",
+      "sha256": "fe345c28b9a3cd461a5ad2e82c23a605bc04938e8bff417e30bf170f6b85263f"
+    },
+    {
+      "file": "invalid.md-tick-missing-kind.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing kind in synthetic market tick.",
+      "sha256": "9b489a53c61041b9ff143f9cc2d6bfc3639b4b7c062aff9c926d0a085d26d902"
+    },
+    {
+      "file": "invalid.md-tick-bad-kind.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "bad kind in synthetic market tick.",
+      "sha256": "718d44cc75359130f95157b01eb360fad609088ce0702c0c80ad56819e9270ac"
+    },
+    {
+      "file": "invalid.md-tick-missing-side.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing side in synthetic market tick.",
+      "sha256": "e48bac4bef030c269af2a36f73172e96d55ab52e09c4bfab1afc9971c3efce98"
+    },
+    {
+      "file": "invalid.md-tick-bad-side.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_FORMAT",
+      "reason": "bad side in synthetic market tick.",
+      "sha256": "c02335c619c0800112fca1a50146b87365882be811483c2c781c2c4bc31acb9d"
+    },
+    {
+      "file": "invalid.md-tick-missing-price_ticks.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing price_ticks in synthetic market tick.",
+      "sha256": "a862113b2b4d65708aa710d65a152e4dd865ad234121036f8bef4a62df9db129"
+    },
+    {
+      "file": "invalid.md-tick-bad-price_ticks.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad price_ticks in synthetic market tick.",
+      "sha256": "0fb7d5fe15c5f7909be14da9b45c2b6e4ec105c67358928a74ba9e504fe6334b"
+    },
+    {
+      "file": "invalid.md-tick-missing-qty_units.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_MISSING",
+      "reason": "missing qty_units in synthetic market tick.",
+      "sha256": "c6ab649f11104dd6b0e139f643ed6b052b5c583b2de6de61630f502707d92bcb"
+    },
+    {
+      "file": "invalid.md-tick-bad-qty_units.json",
+      "expect": "invalid",
+      "rejected_by": "schema",
+      "error": "E_FIELD_RANGE",
+      "reason": "bad qty_units in synthetic market tick.",
+      "sha256": "90c69e6a7b6544651ad80f332591cf6d854a6f88172715d5f2b4a41f22173842"
+    }
+  ]
+}

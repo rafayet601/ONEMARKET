@@ -1,0 +1,141 @@
+{
+  "binary_hashes": {
+    "book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+    "receiptctl": "efcced184885267489082a7a1a5c5acc2db8232ddf72fd56ec89bb84c12b1f5c",
+    "reference": "6af15d274872099704ea72872d4ae21e378b21bbdcd586cb4e5f4f952e4a332d",
+    "risk": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+    "sessionctl": "e7e254047416a4513b55571d76de4fd8f34be67d7c9dc7123b6feabfcd634d61",
+    "settleportfolio": "965e95d0830d0345ebc084ad0d81f420240a80e6f1da09800edf629810864016"
+  },
+  "burst": 2,
+  "changing_revisions": 1023,
+  "distinct_legs": 1024,
+  "distinct_state_hashes": 1024,
+  "environment": "SIM",
+  "grouped_only": true,
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "arm",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "ram_bytes": "unknown",
+    "ram_speed": "unknown",
+    "topology": "Local serial SIM commands, private archives and C++ book and risk workers"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "method": "Fixed backlog offered at launch. Wall time sums command start through process exit, including source checks, durable writes and output. Grouped calls emit one final reply. Separate fresh processes measure full replay, final delivery retry and one-shot settlement. Nearest-rank medians are local observations. No live throughput claim. Revisions include one empty opening. Every subsequent delivery adds fresh legs. One also repeats a prior leg. Burst is the largest observed delivery. Grouped delivery only. Individual delivery performance was not measured.",
+  "one_shot_median_ns": 131888667,
+  "one_shot_ns": [
+    117833542,
+    201024084,
+    131888667
+  ],
+  "opening_revisions": 1,
+  "pairs": 3,
+  "portfolio_head": "26a94970a15d9460bb78ac1a528741f5fed6c814b70cfd773253a0c28ee249ef",
+  "receipt_head": "601014bbafdc3187271600148734d3abc1c9cd389d858473b390e4bed11ec3df",
+  "repeated_legs": 1,
+  "revisions": 1024,
+  "samples": [
+    {
+      "commands_ns": [
+        10680948083
+      ],
+      "delivery_ns": 10680948083,
+      "last_retry_ns": 786939834,
+      "mode": "grouped",
+      "pair": 1,
+      "replay_ns": 733889250
+    },
+    {
+      "commands_ns": [
+        11563505542
+      ],
+      "delivery_ns": 11563505542,
+      "last_retry_ns": 1342496709,
+      "mode": "reference_grouped",
+      "pair": 1,
+      "replay_ns": 1577302667
+    },
+    {
+      "commands_ns": [
+        12398072875
+      ],
+      "delivery_ns": 12398072875,
+      "last_retry_ns": 1285070166,
+      "mode": "reference_grouped",
+      "pair": 2,
+      "replay_ns": 1430454166
+    },
+    {
+      "commands_ns": [
+        10908063959
+      ],
+      "delivery_ns": 10908063959,
+      "last_retry_ns": 734416792,
+      "mode": "grouped",
+      "pair": 2,
+      "replay_ns": 731702500
+    },
+    {
+      "commands_ns": [
+        11602031125
+      ],
+      "delivery_ns": 11602031125,
+      "last_retry_ns": 711646709,
+      "mode": "grouped",
+      "pair": 3,
+      "replay_ns": 748568875
+    },
+    {
+      "commands_ns": [
+        10882510541
+      ],
+      "delivery_ns": 10882510541,
+      "last_retry_ns": 1372527709,
+      "mode": "reference_grouped",
+      "pair": 3,
+      "replay_ns": 1279872417
+    }
+  ],
+  "schema": "onemarket.sim.receipt-benchmark.v1",
+  "settlement_hash": "ea1a7c45d1a5a1c97a6b7c9a0d1a0243d1ffc8e3fd2ac0fbf0e1f93bb9c23267",
+  "summary": {
+    "grouped": {
+      "completed": 3072,
+      "elapsed_ns": 33191043167,
+      "invocations": 3,
+      "median": {
+        "delivery_ns": 10908063959,
+        "last_retry_ns": 734416792,
+        "replay_ns": 733889250
+      },
+      "offered": 3072,
+      "revisions_per_s": 92
+    },
+    "reference_grouped": {
+      "completed": 3072,
+      "elapsed_ns": 34844088958,
+      "invocations": 3,
+      "median": {
+        "delivery_ns": 11563505542,
+        "last_retry_ns": 1342496709,
+        "replay_ns": 1430454166
+      },
+      "offered": 3072,
+      "revisions_per_s": 88
+    }
+  },
+  "timestamp": "2026-12-16T07:10:06.700743+00:00",
+  "trades": 512
+}

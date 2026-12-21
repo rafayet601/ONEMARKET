@@ -1,0 +1,56 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "master_seed": 20261212,
+  "id_key_hex": "547296c13e357744643da92429d4a43368164564bef9d15b13852fd90193f99f",
+  "vectors": [
+    {
+      "domain": "event",
+      "source": "exchange-sim",
+      "seq": 918233,
+      "logical_time_ns": 1797048000123456789,
+      "uuid": "01a26868-5e7b-72d9-8278-ef6a8ae92cdb"
+    },
+    {
+      "domain": "event",
+      "source": "exchange-sim",
+      "seq": 918234,
+      "logical_time_ns": 1797048000123456789,
+      "uuid": "01a26868-5e7b-72da-be1e-0e1f236138bf"
+    },
+    {
+      "domain": "event",
+      "source": "exchange-sim",
+      "seq": 922329,
+      "logical_time_ns": 1797048000123456789,
+      "uuid": "01a26868-5e7b-72d9-b06e-08238fc97faa"
+    },
+    {
+      "domain": "correlation",
+      "source": "exchange-sim",
+      "seq": 918233,
+      "logical_time_ns": 1797048000123456789,
+      "uuid": "01a26868-5e7b-72d9-b383-53791211d0be"
+    },
+    {
+      "domain": "event",
+      "source": "oms",
+      "seq": 918233,
+      "logical_time_ns": 1797048000123456789,
+      "uuid": "01a26868-5e7b-72d9-bd22-f1286177cfaa"
+    },
+    {
+      "domain": "event",
+      "source": "exchange-sim",
+      "seq": 1,
+      "logical_time_ns": 0,
+      "uuid": "00000000-0000-7001-86b6-e0fb5d6be123"
+    },
+    {
+      "domain": "event",
+      "source": "exchange-sim",
+      "seq": 18446744073709551615,
+      "logical_time_ns": 1797048000124456789,
+      "uuid": "01a26868-5e7c-7fff-a598-384e5a302140"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+add_subdirectory(common)
+add_subdirectory(exchange_sim)
+add_subdirectory(risk_gateway)
+add_subdirectory(md_reconstructor)
+add_subdirectory(bench)

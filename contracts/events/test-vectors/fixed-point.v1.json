@@ -1,0 +1,461 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "notional": [
+    {
+      "price_ticks": 10425,
+      "qty_units": 500,
+      "tick_value_minor": 1,
+      "int128": 5212500,
+      "int64": 5212500
+    },
+    {
+      "price_ticks": 10425,
+      "qty_units": 500,
+      "tick_value_minor": 5,
+      "int128": 26062500,
+      "int64": 26062500
+    },
+    {
+      "price_ticks": 1,
+      "qty_units": 1,
+      "tick_value_minor": 1,
+      "int128": 1,
+      "int64": 1
+    },
+    {
+      "price_ticks": 9223372036854775807,
+      "qty_units": 9223372036854775807,
+      "tick_value_minor": 1,
+      "int128": 85070591730234615847396907784232501249,
+      "int64": "E_FP_OVERFLOW"
+    },
+    {
+      "price_ticks": 9223372036854775807,
+      "qty_units": 9223372036854775807,
+      "tick_value_minor": 2,
+      "int128": 170141183460469231694793815568465002498,
+      "int64": "E_FP_OVERFLOW"
+    },
+    {
+      "price_ticks": 9223372036854775807,
+      "qty_units": 9223372036854775807,
+      "tick_value_minor": 3,
+      "int128": "E_FP_OVERFLOW",
+      "int64": "E_FP_OVERFLOW"
+    },
+    {
+      "price_ticks": -9223372036854775808,
+      "qty_units": -9223372036854775808,
+      "tick_value_minor": 1,
+      "int128": 85070591730234615865843651857942052864,
+      "int64": "E_FP_OVERFLOW"
+    },
+    {
+      "price_ticks": -9223372036854775808,
+      "qty_units": -9223372036854775808,
+      "tick_value_minor": 2,
+      "int128": "E_FP_OVERFLOW",
+      "int64": "E_FP_OVERFLOW"
+    }
+  ],
+  "rounding": [
+    {
+      "n": 7,
+      "d": 2,
+      "DOWN": 3,
+      "UP": 4,
+      "FLOOR": 3,
+      "CEILING": 4,
+      "HALF_UP": 4,
+      "HALF_EVEN": 4
+    },
+    {
+      "n": -7,
+      "d": 2,
+      "DOWN": -3,
+      "UP": -4,
+      "FLOOR": -4,
+      "CEILING": -3,
+      "HALF_UP": -4,
+      "HALF_EVEN": -4
+    },
+    {
+      "n": 5,
+      "d": 2,
+      "DOWN": 2,
+      "UP": 3,
+      "FLOOR": 2,
+      "CEILING": 3,
+      "HALF_UP": 3,
+      "HALF_EVEN": 2
+    },
+    {
+      "n": -5,
+      "d": 2,
+      "DOWN": -2,
+      "UP": -3,
+      "FLOOR": -3,
+      "CEILING": -2,
+      "HALF_UP": -3,
+      "HALF_EVEN": -2
+    },
+    {
+      "n": 1,
+      "d": 3,
+      "DOWN": 0,
+      "UP": 1,
+      "FLOOR": 0,
+      "CEILING": 1,
+      "HALF_UP": 0,
+      "HALF_EVEN": 0
+    },
+    {
+      "n": -1,
+      "d": 3,
+      "DOWN": 0,
+      "UP": -1,
+      "FLOOR": -1,
+      "CEILING": 0,
+      "HALF_UP": 0,
+      "HALF_EVEN": 0
+    },
+    {
+      "n": 2,
+      "d": 3,
+      "DOWN": 0,
+      "UP": 1,
+      "FLOOR": 0,
+      "CEILING": 1,
+      "HALF_UP": 1,
+      "HALF_EVEN": 1
+    },
+    {
+      "n": -2,
+      "d": 3,
+      "DOWN": 0,
+      "UP": -1,
+      "FLOOR": -1,
+      "CEILING": 0,
+      "HALF_UP": -1,
+      "HALF_EVEN": -1
+    },
+    {
+      "n": 6,
+      "d": 3,
+      "DOWN": 2,
+      "UP": 2,
+      "FLOOR": 2,
+      "CEILING": 2,
+      "HALF_UP": 2,
+      "HALF_EVEN": 2
+    },
+    {
+      "n": -6,
+      "d": 3,
+      "DOWN": -2,
+      "UP": -2,
+      "FLOOR": -2,
+      "CEILING": -2,
+      "HALF_UP": -2,
+      "HALF_EVEN": -2
+    },
+    {
+      "n": 0,
+      "d": 5,
+      "DOWN": 0,
+      "UP": 0,
+      "FLOOR": 0,
+      "CEILING": 0,
+      "HALF_UP": 0,
+      "HALF_EVEN": 0
+    },
+    {
+      "n": 1172812500,
+      "d": 1000000,
+      "DOWN": 1172,
+      "UP": 1173,
+      "FLOOR": 1172,
+      "CEILING": 1173,
+      "HALF_UP": 1173,
+      "HALF_EVEN": 1173
+    },
+    {
+      "n": -1172812500,
+      "d": 1000000,
+      "DOWN": -1172,
+      "UP": -1173,
+      "FLOOR": -1173,
+      "CEILING": -1172,
+      "HALF_UP": -1173,
+      "HALF_EVEN": -1173
+    },
+    {
+      "n": 170141183460469231731687303715884105727,
+      "d": 2,
+      "DOWN": 85070591730234615865843651857942052863,
+      "UP": 85070591730234615865843651857942052864,
+      "FLOOR": 85070591730234615865843651857942052863,
+      "CEILING": 85070591730234615865843651857942052864,
+      "HALF_UP": 85070591730234615865843651857942052864,
+      "HALF_EVEN": 85070591730234615865843651857942052864
+    },
+    {
+      "n": -170141183460469231731687303715884105728,
+      "d": 1,
+      "DOWN": -170141183460469231731687303715884105728,
+      "UP": -170141183460469231731687303715884105728,
+      "FLOOR": -170141183460469231731687303715884105728,
+      "CEILING": -170141183460469231731687303715884105728,
+      "HALF_UP": -170141183460469231731687303715884105728,
+      "HALF_EVEN": -170141183460469231731687303715884105728
+    },
+    {
+      "n": -170141183460469231731687303715884105728,
+      "d": 170141183460469231731687303715884105727,
+      "DOWN": -1,
+      "UP": -2,
+      "FLOOR": -2,
+      "CEILING": -1,
+      "HALF_UP": -1,
+      "HALF_EVEN": -1
+    },
+    {
+      "n": 85070591730234615865843651857942052864,
+      "d": 170141183460469231731687303715884105727,
+      "DOWN": 0,
+      "UP": 1,
+      "FLOOR": 0,
+      "CEILING": 1,
+      "HALF_UP": 1,
+      "HALF_EVEN": 1
+    }
+  ],
+  "decimal": [
+    {
+      "text": "104.25",
+      "minor_exponent": 2,
+      "minor": 10425
+    },
+    {
+      "text": "104.2",
+      "minor_exponent": 2,
+      "minor": 10420
+    },
+    {
+      "text": "104",
+      "minor_exponent": 2,
+      "minor": 10400
+    },
+    {
+      "text": "0",
+      "minor_exponent": 2,
+      "minor": 0
+    },
+    {
+      "text": "0.01",
+      "minor_exponent": 2,
+      "minor": 1
+    },
+    {
+      "text": "-1.50",
+      "minor_exponent": 2,
+      "minor": -150
+    },
+    {
+      "text": "92233720368547758.07",
+      "minor_exponent": 2,
+      "minor": 9223372036854775807
+    },
+    {
+      "text": "92233720368547758.08",
+      "minor_exponent": 2,
+      "minor": "E_FP_OVERFLOW"
+    },
+    {
+      "text": "104.250",
+      "minor_exponent": 2,
+      "minor": "E_FP_PRECISION"
+    },
+    {
+      "text": "104.255",
+      "minor_exponent": 2,
+      "minor": "E_FP_PRECISION"
+    },
+    {
+      "text": "-0",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "-0.00",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "+1",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "01.00",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": ".5",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "5.",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "1e2",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": " 1",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "1,000",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "",
+      "minor_exponent": 2,
+      "minor": "E_FP_SYNTAX"
+    },
+    {
+      "text": "-92233720368547758.08",
+      "minor_exponent": 2,
+      "minor": -9223372036854775808
+    },
+    {
+      "text": "7",
+      "minor_exponent": 0,
+      "minor": 7
+    },
+    {
+      "text": "7.0",
+      "minor_exponent": 0,
+      "minor": "E_FP_PRECISION"
+    },
+    {
+      "text": "9.223372036854775807",
+      "minor_exponent": 18,
+      "minor": 9223372036854775807
+    },
+    {
+      "text": "10",
+      "minor_exponent": 18,
+      "minor": "E_FP_OVERFLOW"
+    },
+    {
+      "text": "1",
+      "minor_exponent": 19,
+      "minor": "E_FP_ARGUMENT"
+    }
+  ],
+  "ticks": [
+    {
+      "text": "104.25",
+      "minor_exponent": 2,
+      "tick_value_minor": 1,
+      "price_ticks": 10425
+    },
+    {
+      "text": "104.25",
+      "minor_exponent": 2,
+      "tick_value_minor": 5,
+      "price_ticks": 2085
+    },
+    {
+      "text": "104.23",
+      "minor_exponent": 2,
+      "tick_value_minor": 5,
+      "price_ticks": "E_FP_OFF_TICK"
+    },
+    {
+      "text": "104.20",
+      "minor_exponent": 2,
+      "tick_value_minor": 10,
+      "price_ticks": 1042
+    },
+    {
+      "text": "-1.50",
+      "minor_exponent": 2,
+      "tick_value_minor": 5,
+      "price_ticks": -30
+    }
+  ],
+  "rounding_errors": [
+    {
+      "n": 1,
+      "d": 0,
+      "mode": "DOWN",
+      "error": "E_FP_ARGUMENT"
+    },
+    {
+      "n": 1,
+      "d": -1,
+      "mode": "DOWN",
+      "error": "E_FP_ARGUMENT"
+    },
+    {
+      "n": 1,
+      "d": 1,
+      "mode": "half_up",
+      "error": "E_FP_ARGUMENT"
+    },
+    {
+      "n": 1,
+      "d": 1,
+      "mode": "",
+      "error": "E_FP_ARGUMENT"
+    }
+  ],
+  "currency": [
+    {
+      "text": "BDT",
+      "error": null
+    },
+    {
+      "text": "USD",
+      "error": null
+    },
+    {
+      "text": "ZZZ",
+      "error": null
+    },
+    {
+      "text": "bdt",
+      "error": "E_FP_CURRENCY"
+    },
+    {
+      "text": "BD",
+      "error": "E_FP_CURRENCY"
+    },
+    {
+      "text": "BDTX",
+      "error": "E_FP_CURRENCY"
+    },
+    {
+      "text": "B1T",
+      "error": "E_FP_CURRENCY"
+    },
+    {
+      "text": " BDT",
+      "error": "E_FP_CURRENCY"
+    },
+    {
+      "text": "",
+      "error": "E_FP_CURRENCY"
+    }
+  ]
+}

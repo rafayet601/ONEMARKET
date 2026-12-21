@@ -1,0 +1,15 @@
+{
+  "blocked_by": [
+    "U-006"
+  ],
+  "effective_from": "9999-12-31",
+  "label": "SYNTHETIC_REFERENCE",
+  "name": "syn-settlement-t1-inactive",
+  "requires": [],
+  "revision": 1,
+  "rules": {
+    "settlement_cycle_business_days": 1
+  },
+  "schema": "onemarket.rule_pack.v1",
+  "scope": "settlement"
+}

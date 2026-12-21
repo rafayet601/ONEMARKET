@@ -1,0 +1,9 @@
+<clickhouse>
+    <!-- Laptop limits. Not a performance configuration. -->
+    <max_server_memory_usage>734003200</max_server_memory_usage>
+    <mark_cache_size>67108864</mark_cache_size>
+    <index_mark_cache_size>16777216</index_mark_cache_size>
+    <uncompressed_cache_size>0</uncompressed_cache_size>
+    <max_concurrent_queries>16</max_concurrent_queries>
+    <logger><level>warning</level></logger>
+</clickhouse>

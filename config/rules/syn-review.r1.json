@@ -1,0 +1,19 @@
+{
+  "schema": "onemarket.rule_pack.v1",
+  "name": "syn-review",
+  "scope": "surveillance",
+  "revision": 1,
+  "label": "SYNTHETIC_REFERENCE",
+  "effective_from": "2026-01-01",
+  "requires": [
+    "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9"
+  ],
+  "blocked_by": [],
+  "rules": {
+    "window_ns": 50000000,
+    "large_qty_units": 100,
+    "layer_levels": 3,
+    "min_cancels": 4,
+    "cancel_ratio_bps": 8000
+  }
+}

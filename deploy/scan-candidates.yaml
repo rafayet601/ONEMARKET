@@ -1,0 +1,11 @@
+# Review candidates only. Same upstream versions, different builds and UIDs.
+# Screening grants no startup authority. See docs/architecture/image-remediation.md.
+candidates:
+  kafka:
+    image: ghcr.io/quenchworks/images/kafka:4.3.2@sha256:8f21de9664e553ddc8c2984c8ec8862a67ffe57553de69c2ea478331036dfb8b
+    amd64: sha256:a45056d11e0d84db572a7a7f6658a3610fdc05a8bcc0a044809a18e354fe7ecf
+    arm64: sha256:272fcdd8e12b87c90690f92bbfa3e6227e1c3eeb04b20131d458f41bcef3e8c0
+  postgres:
+    image: ghcr.io/quenchworks/images/postgresql:17.12@sha256:f35f2e2fe893deb7d4f01a8470d2c5b26823391effa4bf811d82a6ef329c1bcb
+    amd64: sha256:d5852207c7e10e809c4a0dacf0c500a71cebf477939238e0a208420e4e7e3753
+    arm64: sha256:e33e58e5e32f3677f5bf8055f8ac65106b509b7b5845736afa466692d79f11c9

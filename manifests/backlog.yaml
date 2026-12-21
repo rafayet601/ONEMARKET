@@ -1,0 +1,4366 @@
+generated_from: manifests/program.yaml
+tasks:
+- task_id: P00-E01-T01
+  project: P00
+  epic: BaselineInventory
+  class: ADR/design
+  milestone: M0
+  owner_role: platform-sre
+  status: READY
+  scope_note: Repo-local inventory + open U-001..U-010 register. DSE estate inventory is human work.
+  dependencies: []
+  unknowns: &id001 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: &id003
+  - chief-architect
+  - security
+- task_id: P00-E01-T02
+  project: P00
+  epic: BaselineInventory
+  class: implementation
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Repo-local inventory + open U-001..U-010 register. DSE estate inventory is human work.
+  dependencies:
+  - P00-E01-T01
+  unknowns: *id001
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: &id005
+  - qa-certification
+- task_id: P00-E01-T03
+  project: P00
+  epic: BaselineInventory
+  class: unit/property tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Repo-local inventory + open U-001..U-010 register. DSE estate inventory is human work.
+  dependencies:
+  - P00-E01-T02
+  unknowns: *id001
+  acceptance: &id002
+  - manifests/unknowns.yaml lists every gate with owner
+  production_access: false
+  required_reviews: &id006
+  - qa-certification
+- task_id: P00-E01-T04
+  project: P00
+  epic: BaselineInventory
+  class: integration/security/negative tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Repo-local inventory + open U-001..U-010 register. DSE estate inventory is human work.
+  dependencies:
+  - P00-E01-T03
+  unknowns: *id001
+  acceptance: *id002
+  production_access: false
+  required_reviews: &id008
+  - qa-certification
+  - security
+- task_id: P00-E01-T05
+  project: P00
+  epic: BaselineInventory
+  class: runbook/evidence
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Repo-local inventory + open U-001..U-010 register. DSE estate inventory is human work.
+  dependencies:
+  - P00-E01-T04
+  unknowns: *id001
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: &id009
+  - chief-architect
+- task_id: P00-E02-T01
+  project: P00
+  epic: CanonicalContracts
+  class: ADR/design
+  milestone: M0
+  owner_role: platform-sre
+  status: READY
+  scope_note: Event envelope, identifiers, fixed-point types, schema versioning.
+  dependencies: []
+  unknowns: &id004 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P00-E02-T02
+  project: P00
+  epic: CanonicalContracts
+  class: implementation
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Event envelope, identifiers, fixed-point types, schema versioning.
+  dependencies:
+  - P00-E02-T01
+  unknowns: *id004
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P00-E02-T03
+  project: P00
+  epic: CanonicalContracts
+  class: unit/property tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Event envelope, identifiers, fixed-point types, schema versioning.
+  dependencies:
+  - P00-E02-T02
+  unknowns: *id004
+  acceptance: &id007
+  - envelope schema validates golden sample
+  - no float type in money/price/qty schemas (lint)
+  production_access: false
+  required_reviews: *id006
+- task_id: P00-E02-T04
+  project: P00
+  epic: CanonicalContracts
+  class: integration/security/negative tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Event envelope, identifiers, fixed-point types, schema versioning.
+  dependencies:
+  - P00-E02-T03
+  unknowns: *id004
+  acceptance: *id007
+  production_access: false
+  required_reviews: *id008
+- task_id: P00-E02-T05
+  project: P00
+  epic: CanonicalContracts
+  class: runbook/evidence
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Event envelope, identifiers, fixed-point types, schema versioning.
+  dependencies:
+  - P00-E02-T04
+  unknowns: *id004
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P00-E03-T01
+  project: P00
+  epic: SecureSupplyChain
+  class: ADR/design
+  milestone: M0
+  owner_role: platform-sre
+  status: READY
+  scope_note: Pinned deps, SBOM, provenance in CI.
+  dependencies: []
+  unknowns: &id010 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P00-E03-T02
+  project: P00
+  epic: SecureSupplyChain
+  class: implementation
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Pinned deps, SBOM, provenance in CI.
+  dependencies:
+  - P00-E03-T01
+  unknowns: *id010
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P00-E03-T03
+  project: P00
+  epic: SecureSupplyChain
+  class: unit/property tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Pinned deps, SBOM, provenance in CI.
+  dependencies:
+  - P00-E03-T02
+  unknowns: *id010
+  acceptance: &id011
+  - CI emits SBOM + provenance (REQ-SC-001)
+  - no 'latest' tags
+  production_access: false
+  required_reviews: *id006
+- task_id: P00-E03-T04
+  project: P00
+  epic: SecureSupplyChain
+  class: integration/security/negative tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Pinned deps, SBOM, provenance in CI.
+  dependencies:
+  - P00-E03-T03
+  unknowns: *id010
+  acceptance: *id011
+  production_access: false
+  required_reviews: *id008
+- task_id: P00-E03-T05
+  project: P00
+  epic: SecureSupplyChain
+  class: runbook/evidence
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Pinned deps, SBOM, provenance in CI.
+  dependencies:
+  - P00-E03-T04
+  unknowns: *id010
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P00-E04-T01
+  project: P00
+  epic: ADRChangeControl
+  class: ADR/design
+  milestone: M0
+  owner_role: platform-sre
+  status: READY
+  scope_note: ADR template, immutability guard, change control.
+  dependencies: []
+  unknowns: &id012 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P00-E04-T02
+  project: P00
+  epic: ADRChangeControl
+  class: implementation
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: ADR template, immutability guard, change control.
+  dependencies:
+  - P00-E04-T01
+  unknowns: *id012
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P00-E04-T03
+  project: P00
+  epic: ADRChangeControl
+  class: unit/property tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: ADR template, immutability guard, change control.
+  dependencies:
+  - P00-E04-T02
+  unknowns: *id012
+  acceptance: &id013
+  - ADR-0001..0005 written
+  production_access: false
+  required_reviews: *id006
+- task_id: P00-E04-T04
+  project: P00
+  epic: ADRChangeControl
+  class: integration/security/negative tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: ADR template, immutability guard, change control.
+  dependencies:
+  - P00-E04-T03
+  unknowns: *id012
+  acceptance: *id013
+  production_access: false
+  required_reviews: *id008
+- task_id: P00-E04-T05
+  project: P00
+  epic: ADRChangeControl
+  class: runbook/evidence
+  milestone: M0
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: ADR template, immutability guard, change control.
+  dependencies:
+  - P00-E04-T04
+  unknowns: *id012
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P00-E05-T01
+  project: P00
+  epic: EnvironmentCertification
+  class: ADR/design
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Environment tiers + admission policy for SIM only.
+  dependencies: []
+  unknowns: &id014 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P00-E05-T02
+  project: P00
+  epic: EnvironmentCertification
+  class: implementation
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Environment tiers + admission policy for SIM only.
+  dependencies:
+  - P00-E05-T01
+  unknowns: *id014
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P00-E05-T03
+  project: P00
+  epic: EnvironmentCertification
+  class: unit/property tests
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Environment tiers + admission policy for SIM only.
+  dependencies:
+  - P00-E05-T02
+  unknowns: *id014
+  acceptance: &id015
+  - deployment admission rejects non-SIM (REQ-AUTH-001)
+  production_access: false
+  required_reviews: *id006
+- task_id: P00-E05-T04
+  project: P00
+  epic: EnvironmentCertification
+  class: integration/security/negative tests
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Environment tiers + admission policy for SIM only.
+  dependencies:
+  - P00-E05-T03
+  unknowns: *id014
+  acceptance: *id015
+  production_access: false
+  required_reviews: *id008
+- task_id: P00-E05-T05
+  project: P00
+  epic: EnvironmentCertification
+  class: runbook/evidence
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Environment tiers + admission policy for SIM only.
+  dependencies:
+  - P00-E05-T04
+  unknowns: *id014
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P01-E01-T01
+  project: P01
+  epic: ReferenceOrderBook
+  class: ADR/design
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id016 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P01-E01-T02
+  project: P01
+  epic: ReferenceOrderBook
+  class: implementation
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E01-T01
+  unknowns: *id016
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P01-E01-T03
+  project: P01
+  epic: ReferenceOrderBook
+  class: unit/property tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E01-T02
+  unknowns: *id016
+  acceptance: &id017
+  - price-time priority matches reference model
+  - executed+resting+canceled qty conserved
+  production_access: false
+  required_reviews: *id006
+- task_id: P01-E01-T04
+  project: P01
+  epic: ReferenceOrderBook
+  class: integration/security/negative tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E01-T03
+  unknowns: *id016
+  acceptance: *id017
+  production_access: false
+  required_reviews: *id008
+- task_id: P01-E01-T05
+  project: P01
+  epic: ReferenceOrderBook
+  class: runbook/evidence
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E01-T04
+  unknowns: *id016
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P01-E02-T01
+  project: P01
+  epic: SimulatorGateway
+  class: ADR/design
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Simulator protocol only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id018 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P01-E02-T02
+  project: P01
+  epic: SimulatorGateway
+  class: implementation
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Simulator protocol only.
+  dependencies:
+  - P01-E02-T01
+  unknowns: *id018
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P01-E02-T03
+  project: P01
+  epic: SimulatorGateway
+  class: unit/property tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Simulator protocol only.
+  dependencies:
+  - P01-E02-T02
+  unknowns: *id018
+  acceptance: &id019
+  - gateway rejects malformed/duplicate commands deterministically
+  production_access: false
+  required_reviews: *id006
+- task_id: P01-E02-T04
+  project: P01
+  epic: SimulatorGateway
+  class: integration/security/negative tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Simulator protocol only.
+  dependencies:
+  - P01-E02-T03
+  unknowns: *id018
+  acceptance: *id019
+  production_access: false
+  required_reviews: *id008
+- task_id: P01-E02-T05
+  project: P01
+  epic: SimulatorGateway
+  class: runbook/evidence
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Simulator protocol only.
+  dependencies:
+  - P01-E02-T04
+  unknowns: *id018
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P01-E03-T01
+  project: P01
+  epic: JournalReplay
+  class: ADR/design
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id020 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P01-E03-T02
+  project: P01
+  epic: JournalReplay
+  class: implementation
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E03-T01
+  unknowns: *id020
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P01-E03-T03
+  project: P01
+  epic: JournalReplay
+  class: unit/property tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E03-T02
+  unknowns: *id020
+  acceptance: &id021
+  - same seed -> identical journal SHA-256 (REQ-DET-001)
+  - kill before/after durable accept -> identical replayed state
+  production_access: false
+  required_reviews: *id006
+- task_id: P01-E03-T04
+  project: P01
+  epic: JournalReplay
+  class: integration/security/negative tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E03-T03
+  unknowns: *id020
+  acceptance: *id021
+  production_access: false
+  required_reviews: *id008
+- task_id: P01-E03-T05
+  project: P01
+  epic: JournalReplay
+  class: runbook/evidence
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P01-E03-T04
+  unknowns: *id020
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P01-E04-T01
+  project: P01
+  epic: AuthorizedAdapterAbstraction
+  class: ADR/design
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Interface + stub only until U-001 clears.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id022
+  - U-001
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P01-E04-T02
+  project: P01
+  epic: AuthorizedAdapterAbstraction
+  class: implementation
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Interface + stub only until U-001 clears.
+  dependencies:
+  - P01-E04-T01
+  unknowns: *id022
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P01-E04-T03
+  project: P01
+  epic: AuthorizedAdapterAbstraction
+  class: unit/property tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Interface + stub only until U-001 clears.
+  dependencies:
+  - P01-E04-T02
+  unknowns: *id022
+  acceptance: &id023
+  - adapter interface compiles against sim; real adapter absent
+  production_access: false
+  required_reviews: *id006
+- task_id: P01-E04-T04
+  project: P01
+  epic: AuthorizedAdapterAbstraction
+  class: integration/security/negative tests
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Interface + stub only until U-001 clears.
+  dependencies:
+  - P01-E04-T03
+  unknowns: *id022
+  acceptance: *id023
+  production_access: false
+  required_reviews: *id008
+- task_id: P01-E04-T05
+  project: P01
+  epic: AuthorizedAdapterAbstraction
+  class: runbook/evidence
+  milestone: M1
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Interface + stub only until U-001 clears.
+  dependencies:
+  - P01-E04-T04
+  unknowns: *id022
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P01-E05-T01
+  project: P01
+  epic: VendorAcceptanceHarness
+  class: ADR/design
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic acceptance harness only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id024
+  - U-002
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P01-E05-T02
+  project: P01
+  epic: VendorAcceptanceHarness
+  class: implementation
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic acceptance harness only.
+  dependencies:
+  - P01-E05-T01
+  unknowns: *id024
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P01-E05-T03
+  project: P01
+  epic: VendorAcceptanceHarness
+  class: unit/property tests
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic acceptance harness only.
+  dependencies:
+  - P01-E05-T02
+  unknowns: *id024
+  acceptance: &id025
+  - harness runs full fixture suite against sim
+  production_access: false
+  required_reviews: *id006
+- task_id: P01-E05-T04
+  project: P01
+  epic: VendorAcceptanceHarness
+  class: integration/security/negative tests
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic acceptance harness only.
+  dependencies:
+  - P01-E05-T03
+  unknowns: *id024
+  acceptance: *id025
+  production_access: false
+  required_reviews: *id008
+- task_id: P01-E05-T05
+  project: P01
+  epic: VendorAcceptanceHarness
+  class: runbook/evidence
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic acceptance harness only.
+  dependencies:
+  - P01-E05-T04
+  unknowns: *id024
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P02-E01-T01
+  project: P02
+  epic: OrderLifecycle
+  class: ADR/design
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id026 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P02-E01-T02
+  project: P02
+  epic: OrderLifecycle
+  class: implementation
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E01-T01
+  unknowns: *id026
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P02-E01-T03
+  project: P02
+  epic: OrderLifecycle
+  class: unit/property tests
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E01-T02
+  unknowns: *id026
+  acceptance: &id027
+  - idempotent client commands (REQ-IDEM-001)
+  - UNKNOWN_PENDING_RECONCILIATION on post-route disconnect
+  production_access: false
+  required_reviews: *id006
+- task_id: P02-E01-T04
+  project: P02
+  epic: OrderLifecycle
+  class: integration/security/negative tests
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E01-T03
+  unknowns: *id026
+  acceptance: *id027
+  production_access: false
+  required_reviews: *id008
+- task_id: P02-E01-T05
+  project: P02
+  epic: OrderLifecycle
+  class: runbook/evidence
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E01-T04
+  unknowns: *id026
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P02-E02-T01
+  project: P02
+  epic: CashPositionReservations
+  class: ADR/design
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id028 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P02-E02-T02
+  project: P02
+  epic: CashPositionReservations
+  class: implementation
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E02-T01
+  unknowns: *id028
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P02-E02-T03
+  project: P02
+  epic: CashPositionReservations
+  class: unit/property tests
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E02-T02
+  unknowns: *id028
+  acceptance: &id029
+  - cash/qty reservation conservation across fill/cancel/expiry (RI-07)
+  production_access: false
+  required_reviews: *id006
+- task_id: P02-E02-T04
+  project: P02
+  epic: CashPositionReservations
+  class: integration/security/negative tests
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E02-T03
+  unknowns: *id028
+  acceptance: *id029
+  production_access: false
+  required_reviews: *id008
+- task_id: P02-E02-T05
+  project: P02
+  epic: CashPositionReservations
+  class: runbook/evidence
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E02-T04
+  unknowns: *id028
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P02-E03-T01
+  project: P02
+  epic: ExchangeRoutingDropCopy
+  class: ADR/design
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Route to simulator; drop copy from simulator.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id030 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P02-E03-T02
+  project: P02
+  epic: ExchangeRoutingDropCopy
+  class: implementation
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Route to simulator; drop copy from simulator.
+  dependencies:
+  - P02-E03-T01
+  unknowns: *id030
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P02-E03-T03
+  project: P02
+  epic: ExchangeRoutingDropCopy
+  class: unit/property tests
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Route to simulator; drop copy from simulator.
+  dependencies:
+  - P02-E03-T02
+  unknowns: *id030
+  acceptance: &id031
+  - duplicate execution booked once
+  production_access: false
+  required_reviews: *id006
+- task_id: P02-E03-T04
+  project: P02
+  epic: ExchangeRoutingDropCopy
+  class: integration/security/negative tests
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Route to simulator; drop copy from simulator.
+  dependencies:
+  - P02-E03-T03
+  unknowns: *id030
+  acceptance: *id031
+  production_access: false
+  required_reviews: *id008
+- task_id: P02-E03-T05
+  project: P02
+  epic: ExchangeRoutingDropCopy
+  class: runbook/evidence
+  milestone: M2
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Route to simulator; drop copy from simulator.
+  dependencies:
+  - P02-E03-T04
+  unknowns: *id030
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P02-E04-T01
+  project: P02
+  epic: PortfolioBackOfficeReconciliation
+  class: ADR/design
+  milestone: M4
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id032 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P02-E04-T02
+  project: P02
+  epic: PortfolioBackOfficeReconciliation
+  class: implementation
+  milestone: M4
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E04-T01
+  unknowns: *id032
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P02-E04-T03
+  project: P02
+  epic: PortfolioBackOfficeReconciliation
+  class: unit/property tests
+  milestone: M4
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E04-T02
+  unknowns: *id032
+  acceptance: &id033
+  - end-of-session reconciliation clean on all fixtures
+  production_access: false
+  required_reviews: *id006
+- task_id: P02-E04-T04
+  project: P02
+  epic: PortfolioBackOfficeReconciliation
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E04-T03
+  unknowns: *id032
+  acceptance: *id033
+  production_access: false
+  required_reviews: *id008
+- task_id: P02-E04-T05
+  project: P02
+  epic: PortfolioBackOfficeReconciliation
+  class: runbook/evidence
+  milestone: M4
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P02-E04-T04
+  unknowns: *id032
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P02-E05-T01
+  project: P02
+  epic: BrokerAdminClientTerminal
+  class: ADR/design
+  milestone: M6
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Minimal admin/terminal for demo.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id034 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P02-E05-T02
+  project: P02
+  epic: BrokerAdminClientTerminal
+  class: implementation
+  milestone: M6
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Minimal admin/terminal for demo.
+  dependencies:
+  - P02-E05-T01
+  unknowns: *id034
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P02-E05-T03
+  project: P02
+  epic: BrokerAdminClientTerminal
+  class: unit/property tests
+  milestone: M6
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Minimal admin/terminal for demo.
+  dependencies:
+  - P02-E05-T02
+  unknowns: *id034
+  acceptance: &id035 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P02-E05-T04
+  project: P02
+  epic: BrokerAdminClientTerminal
+  class: integration/security/negative tests
+  milestone: M6
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Minimal admin/terminal for demo.
+  dependencies:
+  - P02-E05-T03
+  unknowns: *id034
+  acceptance: *id035
+  production_access: false
+  required_reviews: *id008
+- task_id: P02-E05-T05
+  project: P02
+  epic: BrokerAdminClientTerminal
+  class: runbook/evidence
+  milestone: M6
+  owner_role: broker-oms
+  status: BACKLOG
+  scope_note: Minimal admin/terminal for demo.
+  dependencies:
+  - P02-E05-T04
+  unknowns: *id034
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P02-E06-T01
+  project: P02
+  epic: LegacyMigration
+  class: ADR/design
+  milestone: DEFERRED
+  owner_role: broker-oms
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id036
+  - U-003
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P02-E06-T02
+  project: P02
+  epic: LegacyMigration
+  class: implementation
+  milestone: DEFERRED
+  owner_role: broker-oms
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P02-E06-T01
+  unknowns: *id036
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P02-E06-T03
+  project: P02
+  epic: LegacyMigration
+  class: unit/property tests
+  milestone: DEFERRED
+  owner_role: broker-oms
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P02-E06-T02
+  unknowns: *id036
+  acceptance: &id037 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P02-E06-T04
+  project: P02
+  epic: LegacyMigration
+  class: integration/security/negative tests
+  milestone: DEFERRED
+  owner_role: broker-oms
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P02-E06-T03
+  unknowns: *id036
+  acceptance: *id037
+  production_access: false
+  required_reviews: *id008
+- task_id: P02-E06-T05
+  project: P02
+  epic: LegacyMigration
+  class: runbook/evidence
+  milestone: DEFERRED
+  owner_role: broker-oms
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P02-E06-T04
+  unknowns: *id036
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P03-E01-T01
+  project: P03
+  epic: LicensedFIXSession
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id038 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P03-E01-T02
+  project: P03
+  epic: LicensedFIXSession
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E01-T01
+  unknowns: *id038
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P03-E01-T03
+  project: P03
+  epic: LicensedFIXSession
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E01-T02
+  unknowns: *id038
+  acceptance: &id039 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P03-E01-T04
+  project: P03
+  epic: LicensedFIXSession
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E01-T03
+  unknowns: *id038
+  acceptance: *id039
+  production_access: false
+  required_reviews: *id008
+- task_id: P03-E01-T05
+  project: P03
+  epic: LicensedFIXSession
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E01-T04
+  unknowns: *id038
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P03-E02-T01
+  project: P03
+  epic: DMAControls
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id040 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P03-E02-T02
+  project: P03
+  epic: DMAControls
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E02-T01
+  unknowns: *id040
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P03-E02-T03
+  project: P03
+  epic: DMAControls
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E02-T02
+  unknowns: *id040
+  acceptance: &id041 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P03-E02-T04
+  project: P03
+  epic: DMAControls
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E02-T03
+  unknowns: *id040
+  acceptance: *id041
+  production_access: false
+  required_reviews: *id008
+- task_id: P03-E02-T05
+  project: P03
+  epic: DMAControls
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E02-T04
+  unknowns: *id040
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P03-E03-T01
+  project: P03
+  epic: DropCopyRecovery
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id042 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P03-E03-T02
+  project: P03
+  epic: DropCopyRecovery
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E03-T01
+  unknowns: *id042
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P03-E03-T03
+  project: P03
+  epic: DropCopyRecovery
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E03-T02
+  unknowns: *id042
+  acceptance: &id043 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P03-E03-T04
+  project: P03
+  epic: DropCopyRecovery
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E03-T03
+  unknowns: *id042
+  acceptance: *id043
+  production_access: false
+  required_reviews: *id008
+- task_id: P03-E03-T05
+  project: P03
+  epic: DropCopyRecovery
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E03-T04
+  unknowns: *id042
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P03-E04-T01
+  project: P03
+  epic: ReferenceAlgos
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id044 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P03-E04-T02
+  project: P03
+  epic: ReferenceAlgos
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E04-T01
+  unknowns: *id044
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P03-E04-T03
+  project: P03
+  epic: ReferenceAlgos
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E04-T02
+  unknowns: *id044
+  acceptance: &id045 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P03-E04-T04
+  project: P03
+  epic: ReferenceAlgos
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E04-T03
+  unknowns: *id044
+  acceptance: *id045
+  production_access: false
+  required_reviews: *id008
+- task_id: P03-E04-T05
+  project: P03
+  epic: ReferenceAlgos
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E04-T04
+  unknowns: *id044
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P03-E05-T01
+  project: P03
+  epic: FairAccessLatency
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id046 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P03-E05-T02
+  project: P03
+  epic: FairAccessLatency
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E05-T01
+  unknowns: *id046
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P03-E05-T03
+  project: P03
+  epic: FairAccessLatency
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E05-T02
+  unknowns: *id046
+  acceptance: &id047 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P03-E05-T04
+  project: P03
+  epic: FairAccessLatency
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E05-T03
+  unknowns: *id046
+  acceptance: *id047
+  production_access: false
+  required_reviews: *id008
+- task_id: P03-E05-T05
+  project: P03
+  epic: FairAccessLatency
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P03-E05-T04
+  unknowns: *id046
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P04-E01-T01
+  project: P04
+  epic: FeedAdapter
+  class: ADR/design
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic sequenced feed from simulator only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id048 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P04-E01-T02
+  project: P04
+  epic: FeedAdapter
+  class: implementation
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic sequenced feed from simulator only.
+  dependencies:
+  - P04-E01-T01
+  unknowns: *id048
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P04-E01-T03
+  project: P04
+  epic: FeedAdapter
+  class: unit/property tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic sequenced feed from simulator only.
+  dependencies:
+  - P04-E01-T02
+  unknowns: *id048
+  acceptance: &id049 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P04-E01-T04
+  project: P04
+  epic: FeedAdapter
+  class: integration/security/negative tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic sequenced feed from simulator only.
+  dependencies:
+  - P04-E01-T03
+  unknowns: *id048
+  acceptance: *id049
+  production_access: false
+  required_reviews: *id008
+- task_id: P04-E01-T05
+  project: P04
+  epic: FeedAdapter
+  class: runbook/evidence
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic sequenced feed from simulator only.
+  dependencies:
+  - P04-E01-T04
+  unknowns: *id048
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P04-E02-T01
+  project: P04
+  epic: NormalizerSequencer
+  class: ADR/design
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id050 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P04-E02-T02
+  project: P04
+  epic: NormalizerSequencer
+  class: implementation
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E02-T01
+  unknowns: *id050
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P04-E02-T03
+  project: P04
+  epic: NormalizerSequencer
+  class: unit/property tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E02-T02
+  unknowns: *id050
+  acceptance: &id051
+  - no sequence regression (REQ-ORD-001)
+  - bounded reorder buffer
+  production_access: false
+  required_reviews: *id006
+- task_id: P04-E02-T04
+  project: P04
+  epic: NormalizerSequencer
+  class: integration/security/negative tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E02-T03
+  unknowns: *id050
+  acceptance: *id051
+  production_access: false
+  required_reviews: *id008
+- task_id: P04-E02-T05
+  project: P04
+  epic: NormalizerSequencer
+  class: runbook/evidence
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E02-T04
+  unknowns: *id050
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P04-E03-T01
+  project: P04
+  epic: BookRecovery
+  class: ADR/design
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id052 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P04-E03-T02
+  project: P04
+  epic: BookRecovery
+  class: implementation
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E03-T01
+  unknowns: *id052
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P04-E03-T03
+  project: P04
+  epic: BookRecovery
+  class: unit/property tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E03-T02
+  unknowns: *id052
+  acceptance: &id053
+  - 100% injected-gap detection (REQ-MD-001)
+  - reconstructed state == golden hash
+  - invalid book never silently valid
+  production_access: false
+  required_reviews: *id006
+- task_id: P04-E03-T04
+  project: P04
+  epic: BookRecovery
+  class: integration/security/negative tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E03-T03
+  unknowns: *id052
+  acceptance: *id053
+  production_access: false
+  required_reviews: *id008
+- task_id: P04-E03-T05
+  project: P04
+  epic: BookRecovery
+  class: runbook/evidence
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P04-E03-T04
+  unknowns: *id052
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P04-E04-T01
+  project: P04
+  epic: HistoricalWarehouse
+  class: ADR/design
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: ClickHouse local.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id054 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P04-E04-T02
+  project: P04
+  epic: HistoricalWarehouse
+  class: implementation
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: ClickHouse local.
+  dependencies:
+  - P04-E04-T01
+  unknowns: *id054
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P04-E04-T03
+  project: P04
+  epic: HistoricalWarehouse
+  class: unit/property tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: ClickHouse local.
+  dependencies:
+  - P04-E04-T02
+  unknowns: *id054
+  acceptance: &id055
+  - history replay reproduces book hash
+  production_access: false
+  required_reviews: *id006
+- task_id: P04-E04-T04
+  project: P04
+  epic: HistoricalWarehouse
+  class: integration/security/negative tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: ClickHouse local.
+  dependencies:
+  - P04-E04-T03
+  unknowns: *id054
+  acceptance: *id055
+  production_access: false
+  required_reviews: *id008
+- task_id: P04-E04-T05
+  project: P04
+  epic: HistoricalWarehouse
+  class: runbook/evidence
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: ClickHouse local.
+  dependencies:
+  - P04-E04-T04
+  unknowns: *id054
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P04-E05-T01
+  project: P04
+  epic: ReplayEntitlements
+  class: ADR/design
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic entitlements; no redistribution.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id056
+  - U-009
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P04-E05-T02
+  project: P04
+  epic: ReplayEntitlements
+  class: implementation
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic entitlements; no redistribution.
+  dependencies:
+  - P04-E05-T01
+  unknowns: *id056
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P04-E05-T03
+  project: P04
+  epic: ReplayEntitlements
+  class: unit/property tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic entitlements; no redistribution.
+  dependencies:
+  - P04-E05-T02
+  unknowns: *id056
+  acceptance: &id057 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P04-E05-T04
+  project: P04
+  epic: ReplayEntitlements
+  class: integration/security/negative tests
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic entitlements; no redistribution.
+  dependencies:
+  - P04-E05-T03
+  unknowns: *id056
+  acceptance: *id057
+  production_access: false
+  required_reviews: *id008
+- task_id: P04-E05-T05
+  project: P04
+  epic: ReplayEntitlements
+  class: runbook/evidence
+  milestone: M3
+  owner_role: cpp-hotpath
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Synthetic entitlements; no redistribution.
+  dependencies:
+  - P04-E05-T04
+  unknowns: *id056
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P05-E01-T01
+  project: P05
+  epic: AssetTopologyCMDB
+  class: ADR/design
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id058
+  - U-004
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P05-E01-T02
+  project: P05
+  epic: AssetTopologyCMDB
+  class: implementation
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E01-T01
+  unknowns: *id058
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P05-E01-T03
+  project: P05
+  epic: AssetTopologyCMDB
+  class: unit/property tests
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E01-T02
+  unknowns: *id058
+  acceptance: &id059 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P05-E01-T04
+  project: P05
+  epic: AssetTopologyCMDB
+  class: integration/security/negative tests
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E01-T03
+  unknowns: *id058
+  acceptance: *id059
+  production_access: false
+  required_reviews: *id008
+- task_id: P05-E01-T05
+  project: P05
+  epic: AssetTopologyCMDB
+  class: runbook/evidence
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E01-T04
+  unknowns: *id058
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P05-E02-T01
+  project: P05
+  epic: NetworkPTPRedundancy
+  class: ADR/design
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id060
+  - U-004
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P05-E02-T02
+  project: P05
+  epic: NetworkPTPRedundancy
+  class: implementation
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E02-T01
+  unknowns: *id060
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P05-E02-T03
+  project: P05
+  epic: NetworkPTPRedundancy
+  class: unit/property tests
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E02-T02
+  unknowns: *id060
+  acceptance: &id061 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P05-E02-T04
+  project: P05
+  epic: NetworkPTPRedundancy
+  class: integration/security/negative tests
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E02-T03
+  unknowns: *id060
+  acceptance: *id061
+  production_access: false
+  required_reviews: *id008
+- task_id: P05-E02-T05
+  project: P05
+  epic: NetworkPTPRedundancy
+  class: runbook/evidence
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E02-T04
+  unknowns: *id060
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P05-E03-T01
+  project: P05
+  epic: HardenedLinuxIAM
+  class: ADR/design
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Local hardening baseline + service identities only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id062 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P05-E03-T02
+  project: P05
+  epic: HardenedLinuxIAM
+  class: implementation
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Local hardening baseline + service identities only.
+  dependencies:
+  - P05-E03-T01
+  unknowns: *id062
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P05-E03-T03
+  project: P05
+  epic: HardenedLinuxIAM
+  class: unit/property tests
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Local hardening baseline + service identities only.
+  dependencies:
+  - P05-E03-T02
+  unknowns: *id062
+  acceptance: &id063 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P05-E03-T04
+  project: P05
+  epic: HardenedLinuxIAM
+  class: integration/security/negative tests
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Local hardening baseline + service identities only.
+  dependencies:
+  - P05-E03-T03
+  unknowns: *id062
+  acceptance: *id063
+  production_access: false
+  required_reviews: *id008
+- task_id: P05-E03-T05
+  project: P05
+  epic: HardenedLinuxIAM
+  class: runbook/evidence
+  milestone: M6
+  owner_role: platform-sre
+  status: BACKLOG
+  scope_note: Local hardening baseline + service identities only.
+  dependencies:
+  - P05-E03-T04
+  unknowns: *id062
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P05-E04-T01
+  project: P05
+  epic: DRFencingReplication
+  class: ADR/design
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id064
+  - U-002
+  - U-004
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P05-E04-T02
+  project: P05
+  epic: DRFencingReplication
+  class: implementation
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E04-T01
+  unknowns: *id064
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P05-E04-T03
+  project: P05
+  epic: DRFencingReplication
+  class: unit/property tests
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E04-T02
+  unknowns: *id064
+  acceptance: &id065 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P05-E04-T04
+  project: P05
+  epic: DRFencingReplication
+  class: integration/security/negative tests
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E04-T03
+  unknowns: *id064
+  acceptance: *id065
+  production_access: false
+  required_reviews: *id008
+- task_id: P05-E04-T05
+  project: P05
+  epic: DRFencingReplication
+  class: runbook/evidence
+  milestone: DEFERRED
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P05-E04-T04
+  unknowns: *id064
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P05-E05-T01
+  project: P05
+  epic: ObservabilityBackupSOC
+  class: ADR/design
+  milestone: M0
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Local OTel/Prometheus/Grafana only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id066
+  - U-010
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P05-E05-T02
+  project: P05
+  epic: ObservabilityBackupSOC
+  class: implementation
+  milestone: M0
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Local OTel/Prometheus/Grafana only.
+  dependencies:
+  - P05-E05-T01
+  unknowns: *id066
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P05-E05-T03
+  project: P05
+  epic: ObservabilityBackupSOC
+  class: unit/property tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Local OTel/Prometheus/Grafana only.
+  dependencies:
+  - P05-E05-T02
+  unknowns: *id066
+  acceptance: &id067
+  - every service exports metrics + structured logs
+  production_access: false
+  required_reviews: *id006
+- task_id: P05-E05-T04
+  project: P05
+  epic: ObservabilityBackupSOC
+  class: integration/security/negative tests
+  milestone: M0
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Local OTel/Prometheus/Grafana only.
+  dependencies:
+  - P05-E05-T03
+  unknowns: *id066
+  acceptance: *id067
+  production_access: false
+  required_reviews: *id008
+- task_id: P05-E05-T05
+  project: P05
+  epic: ObservabilityBackupSOC
+  class: runbook/evidence
+  milestone: M0
+  owner_role: platform-sre
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Local OTel/Prometheus/Grafana only.
+  dependencies:
+  - P05-E05-T04
+  unknowns: *id066
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P06-E01-T01
+  project: P06
+  epic: CanonicalTradeObligation
+  class: ADR/design
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id068 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P06-E01-T02
+  project: P06
+  epic: CanonicalTradeObligation
+  class: implementation
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E01-T01
+  unknowns: *id068
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P06-E01-T03
+  project: P06
+  epic: CanonicalTradeObligation
+  class: unit/property tests
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E01-T02
+  unknowns: *id068
+  acceptance: &id069
+  - every execution -> exactly one obligation or exemption (REQ-SET-001)
+  production_access: false
+  required_reviews: *id006
+- task_id: P06-E01-T04
+  project: P06
+  epic: CanonicalTradeObligation
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E01-T03
+  unknowns: *id068
+  acceptance: *id069
+  production_access: false
+  required_reviews: *id008
+- task_id: P06-E01-T05
+  project: P06
+  epic: CanonicalTradeObligation
+  class: runbook/evidence
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E01-T04
+  unknowns: *id068
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P06-E02-T01
+  project: P06
+  epic: NettingRuleEngine
+  class: ADR/design
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: T+2/T+3 active; T+1 and netting packs inactive.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id070 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P06-E02-T02
+  project: P06
+  epic: NettingRuleEngine
+  class: implementation
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: T+2/T+3 active; T+1 and netting packs inactive.
+  dependencies:
+  - P06-E02-T01
+  unknowns: *id070
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P06-E02-T03
+  project: P06
+  epic: NettingRuleEngine
+  class: unit/property tests
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: T+2/T+3 active; T+1 and netting packs inactive.
+  dependencies:
+  - P06-E02-T02
+  unknowns: *id070
+  acceptance: &id071
+  - recompute from same events+rule pack -> identical hash
+  - inactive packs cannot activate without approval artifact
+  production_access: false
+  required_reviews: *id006
+- task_id: P06-E02-T04
+  project: P06
+  epic: NettingRuleEngine
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: T+2/T+3 active; T+1 and netting packs inactive.
+  dependencies:
+  - P06-E02-T03
+  unknowns: *id070
+  acceptance: *id071
+  production_access: false
+  required_reviews: *id008
+- task_id: P06-E02-T05
+  project: P06
+  epic: NettingRuleEngine
+  class: runbook/evidence
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: T+2/T+3 active; T+1 and netting packs inactive.
+  dependencies:
+  - P06-E02-T04
+  unknowns: *id070
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P06-E03-T01
+  project: P06
+  epic: CDBLAdapter
+  class: ADR/design
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id072
+  - U-005
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P06-E03-T02
+  project: P06
+  epic: CDBLAdapter
+  class: implementation
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E03-T01
+  unknowns: *id072
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P06-E03-T03
+  project: P06
+  epic: CDBLAdapter
+  class: unit/property tests
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E03-T02
+  unknowns: *id072
+  acceptance: &id073 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P06-E03-T04
+  project: P06
+  epic: CDBLAdapter
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E03-T03
+  unknowns: *id072
+  acceptance: *id073
+  production_access: false
+  required_reviews: *id008
+- task_id: P06-E03-T05
+  project: P06
+  epic: CDBLAdapter
+  class: runbook/evidence
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E03-T04
+  unknowns: *id072
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P06-E04-T01
+  project: P06
+  epic: BankCustodianESS
+  class: ADR/design
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id074
+  - U-006
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P06-E04-T02
+  project: P06
+  epic: BankCustodianESS
+  class: implementation
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E04-T01
+  unknowns: *id074
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P06-E04-T03
+  project: P06
+  epic: BankCustodianESS
+  class: unit/property tests
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E04-T02
+  unknowns: *id074
+  acceptance: &id075 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P06-E04-T04
+  project: P06
+  epic: BankCustodianESS
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E04-T03
+  unknowns: *id074
+  acceptance: *id075
+  production_access: false
+  required_reviews: *id008
+- task_id: P06-E04-T05
+  project: P06
+  epic: BankCustodianESS
+  class: runbook/evidence
+  milestone: M4
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stub only.
+  dependencies:
+  - P06-E04-T04
+  unknowns: *id074
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P06-E05-T01
+  project: P06
+  epic: ExceptionReconciliation
+  class: ADR/design
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id076 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P06-E05-T02
+  project: P06
+  epic: ExceptionReconciliation
+  class: implementation
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E05-T01
+  unknowns: *id076
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P06-E05-T03
+  project: P06
+  epic: ExceptionReconciliation
+  class: unit/property tests
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E05-T02
+  unknowns: *id076
+  acceptance: &id077
+  - settlement-failure fixture produces exception case
+  production_access: false
+  required_reviews: *id006
+- task_id: P06-E05-T04
+  project: P06
+  epic: ExceptionReconciliation
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E05-T03
+  unknowns: *id076
+  acceptance: *id077
+  production_access: false
+  required_reviews: *id008
+- task_id: P06-E05-T05
+  project: P06
+  epic: ExceptionReconciliation
+  class: runbook/evidence
+  milestone: M4
+  owner_role: posttrade
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P06-E05-T04
+  unknowns: *id076
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P06-E06-T01
+  project: P06
+  epic: T1NettingCertification
+  class: ADR/design
+  milestone: DEFERRED
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id078
+  - U-006
+  - U-007
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P06-E06-T02
+  project: P06
+  epic: T1NettingCertification
+  class: implementation
+  milestone: DEFERRED
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P06-E06-T01
+  unknowns: *id078
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P06-E06-T03
+  project: P06
+  epic: T1NettingCertification
+  class: unit/property tests
+  milestone: DEFERRED
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P06-E06-T02
+  unknowns: *id078
+  acceptance: &id079 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P06-E06-T04
+  project: P06
+  epic: T1NettingCertification
+  class: integration/security/negative tests
+  milestone: DEFERRED
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P06-E06-T03
+  unknowns: *id078
+  acceptance: *id079
+  production_access: false
+  required_reviews: *id008
+- task_id: P06-E06-T05
+  project: P06
+  epic: T1NettingCertification
+  class: runbook/evidence
+  milestone: DEFERRED
+  owner_role: posttrade
+  status: BLOCKED-STAKEHOLDER
+  scope_note: null
+  dependencies:
+  - P06-E06-T04
+  unknowns: *id078
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P07-E01-T01
+  project: P07
+  epic: RiskInvariantLibrary
+  class: ADR/design
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id080 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P07-E01-T02
+  project: P07
+  epic: RiskInvariantLibrary
+  class: implementation
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E01-T01
+  unknowns: *id080
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P07-E01-T03
+  project: P07
+  epic: RiskInvariantLibrary
+  class: unit/property tests
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E01-T02
+  unknowns: *id080
+  acceptance: &id081
+  - RI-01..RI-10 each have a property test
+  - fail closed when risk unavailable (REQ-RISK-001)
+  production_access: false
+  required_reviews: *id006
+- task_id: P07-E01-T04
+  project: P07
+  epic: RiskInvariantLibrary
+  class: integration/security/negative tests
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E01-T03
+  unknowns: *id080
+  acceptance: *id081
+  production_access: false
+  required_reviews: *id008
+- task_id: P07-E01-T05
+  project: P07
+  epic: RiskInvariantLibrary
+  class: runbook/evidence
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E01-T04
+  unknowns: *id080
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P07-E02-T01
+  project: P07
+  epic: RuleConfigApproval
+  class: ADR/design
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Effective-dated, content-addressed rule sets.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id082 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P07-E02-T02
+  project: P07
+  epic: RuleConfigApproval
+  class: implementation
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Effective-dated, content-addressed rule sets.
+  dependencies:
+  - P07-E02-T01
+  unknowns: *id082
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P07-E02-T03
+  project: P07
+  epic: RuleConfigApproval
+  class: unit/property tests
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Effective-dated, content-addressed rule sets.
+  dependencies:
+  - P07-E02-T02
+  unknowns: *id082
+  acceptance: &id083
+  - activated rule set immutable
+  - every decision records rule_set_id
+  production_access: false
+  required_reviews: *id006
+- task_id: P07-E02-T04
+  project: P07
+  epic: RuleConfigApproval
+  class: integration/security/negative tests
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Effective-dated, content-addressed rule sets.
+  dependencies:
+  - P07-E02-T03
+  unknowns: *id082
+  acceptance: *id083
+  production_access: false
+  required_reviews: *id008
+- task_id: P07-E02-T05
+  project: P07
+  epic: RuleConfigApproval
+  class: runbook/evidence
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Effective-dated, content-addressed rule sets.
+  dependencies:
+  - P07-E02-T04
+  unknowns: *id082
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P07-E03-T01
+  project: P07
+  epic: KillSTPRateControl
+  class: ADR/design
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id084 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P07-E03-T02
+  project: P07
+  epic: KillSTPRateControl
+  class: implementation
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E03-T01
+  unknowns: *id084
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P07-E03-T03
+  project: P07
+  epic: KillSTPRateControl
+  class: unit/property tests
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E03-T02
+  unknowns: *id084
+  acceptance: &id085
+  - kill switch atomic by scope
+  - deterministic STP when enabled
+  production_access: false
+  required_reviews: *id006
+- task_id: P07-E03-T04
+  project: P07
+  epic: KillSTPRateControl
+  class: integration/security/negative tests
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E03-T03
+  unknowns: *id084
+  acceptance: *id085
+  production_access: false
+  required_reviews: *id008
+- task_id: P07-E03-T05
+  project: P07
+  epic: KillSTPRateControl
+  class: runbook/evidence
+  milestone: M2
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E03-T04
+  unknowns: *id084
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P07-E04-T01
+  project: P07
+  epic: SurveillanceRules
+  class: ADR/design
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic labeled abuse suite.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id086 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P07-E04-T02
+  project: P07
+  epic: SurveillanceRules
+  class: implementation
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic labeled abuse suite.
+  dependencies:
+  - P07-E04-T01
+  unknowns: *id086
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P07-E04-T03
+  project: P07
+  epic: SurveillanceRules
+  class: unit/property tests
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic labeled abuse suite.
+  dependencies:
+  - P07-E04-T02
+  unknowns: *id086
+  acceptance: &id087
+  - spoofing/layering/wash/excess-cancel fixtures detected
+  production_access: false
+  required_reviews: *id006
+- task_id: P07-E04-T04
+  project: P07
+  epic: SurveillanceRules
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic labeled abuse suite.
+  dependencies:
+  - P07-E04-T03
+  unknowns: *id086
+  acceptance: *id087
+  production_access: false
+  required_reviews: *id008
+- task_id: P07-E04-T05
+  project: P07
+  epic: SurveillanceRules
+  class: runbook/evidence
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: Synthetic labeled abuse suite.
+  dependencies:
+  - P07-E04-T04
+  unknowns: *id086
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P07-E05-T01
+  project: P07
+  epic: EvidenceCases
+  class: ADR/design
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id088 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P07-E05-T02
+  project: P07
+  epic: EvidenceCases
+  class: implementation
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E05-T01
+  unknowns: *id088
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P07-E05-T03
+  project: P07
+  epic: EvidenceCases
+  class: unit/property tests
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E05-T02
+  unknowns: *id088
+  acceptance: &id089
+  - alerts produce evidence, never sanctions (RI-10)
+  production_access: false
+  required_reviews: *id006
+- task_id: P07-E05-T04
+  project: P07
+  epic: EvidenceCases
+  class: integration/security/negative tests
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E05-T03
+  unknowns: *id088
+  acceptance: *id089
+  production_access: false
+  required_reviews: *id008
+- task_id: P07-E05-T05
+  project: P07
+  epic: EvidenceCases
+  class: runbook/evidence
+  milestone: M4
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E05-T04
+  unknowns: *id088
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P07-E06-T01
+  project: P07
+  epic: ModelGovernance
+  class: ADR/design
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id090 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P07-E06-T02
+  project: P07
+  epic: ModelGovernance
+  class: implementation
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E06-T01
+  unknowns: *id090
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P07-E06-T03
+  project: P07
+  epic: ModelGovernance
+  class: unit/property tests
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E06-T02
+  unknowns: *id090
+  acceptance: &id091 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P07-E06-T04
+  project: P07
+  epic: ModelGovernance
+  class: integration/security/negative tests
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E06-T03
+  unknowns: *id090
+  acceptance: *id091
+  production_access: false
+  required_reviews: *id008
+- task_id: P07-E06-T05
+  project: P07
+  epic: ModelGovernance
+  class: runbook/evidence
+  milestone: M6
+  owner_role: cpp-hotpath
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P07-E06-T04
+  unknowns: *id090
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P08-E01-T01
+  project: P08
+  epic: ApplicantWorkflow
+  class: ADR/design
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id092 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P08-E01-T02
+  project: P08
+  epic: ApplicantWorkflow
+  class: implementation
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E01-T01
+  unknowns: *id092
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P08-E01-T03
+  project: P08
+  epic: ApplicantWorkflow
+  class: unit/property tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E01-T02
+  unknowns: *id092
+  acceptance: &id093
+  - APPROVED only via authoritative callback (REQ-ONB-001)
+  production_access: false
+  required_reviews: *id006
+- task_id: P08-E01-T04
+  project: P08
+  epic: ApplicantWorkflow
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E01-T03
+  unknowns: *id092
+  acceptance: *id093
+  production_access: false
+  required_reviews: *id008
+- task_id: P08-E01-T05
+  project: P08
+  epic: ApplicantWorkflow
+  class: runbook/evidence
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E01-T04
+  unknowns: *id092
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P08-E02-T01
+  project: P08
+  epic: ConsentDocumentVault
+  class: ADR/design
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Synthetic PII only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id094 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P08-E02-T02
+  project: P08
+  epic: ConsentDocumentVault
+  class: implementation
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Synthetic PII only.
+  dependencies:
+  - P08-E02-T01
+  unknowns: *id094
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P08-E02-T03
+  project: P08
+  epic: ConsentDocumentVault
+  class: unit/property tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Synthetic PII only.
+  dependencies:
+  - P08-E02-T02
+  unknowns: *id094
+  acceptance: &id095 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P08-E02-T04
+  project: P08
+  epic: ConsentDocumentVault
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Synthetic PII only.
+  dependencies:
+  - P08-E02-T03
+  unknowns: *id094
+  acceptance: *id095
+  production_access: false
+  required_reviews: *id008
+- task_id: P08-E02-T05
+  project: P08
+  epic: ConsentDocumentVault
+  class: runbook/evidence
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Synthetic PII only.
+  dependencies:
+  - P08-E02-T04
+  unknowns: *id094
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P08-E03-T01
+  project: P08
+  epic: AD-NITAAdapter
+  class: ADR/design
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Stub AD/NITA.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id096 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P08-E03-T02
+  project: P08
+  epic: AD-NITAAdapter
+  class: implementation
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Stub AD/NITA.
+  dependencies:
+  - P08-E03-T01
+  unknowns: *id096
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P08-E03-T03
+  project: P08
+  epic: AD-NITAAdapter
+  class: unit/property tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Stub AD/NITA.
+  dependencies:
+  - P08-E03-T02
+  unknowns: *id096
+  acceptance: &id097 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P08-E03-T04
+  project: P08
+  epic: AD-NITAAdapter
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Stub AD/NITA.
+  dependencies:
+  - P08-E03-T03
+  unknowns: *id096
+  acceptance: *id097
+  production_access: false
+  required_reviews: *id008
+- task_id: P08-E03-T05
+  project: P08
+  epic: AD-NITAAdapter
+  class: runbook/evidence
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: Stub AD/NITA.
+  dependencies:
+  - P08-E03-T04
+  unknowns: *id096
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P08-E04-T01
+  project: P08
+  epic: BO-CustodianBrokerAdapters
+  class: ADR/design
+  milestone: M5
+  owner_role: investor-access
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stubs.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id098
+  - U-005
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P08-E04-T02
+  project: P08
+  epic: BO-CustodianBrokerAdapters
+  class: implementation
+  milestone: M5
+  owner_role: investor-access
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stubs.
+  dependencies:
+  - P08-E04-T01
+  unknowns: *id098
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P08-E04-T03
+  project: P08
+  epic: BO-CustodianBrokerAdapters
+  class: unit/property tests
+  milestone: M5
+  owner_role: investor-access
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stubs.
+  dependencies:
+  - P08-E04-T02
+  unknowns: *id098
+  acceptance: &id099 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P08-E04-T04
+  project: P08
+  epic: BO-CustodianBrokerAdapters
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: investor-access
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stubs.
+  dependencies:
+  - P08-E04-T03
+  unknowns: *id098
+  acceptance: *id099
+  production_access: false
+  required_reviews: *id008
+- task_id: P08-E04-T05
+  project: P08
+  epic: BO-CustodianBrokerAdapters
+  class: runbook/evidence
+  milestone: M5
+  owner_role: investor-access
+  status: BLOCKED-STAKEHOLDER
+  scope_note: Stubs.
+  dependencies:
+  - P08-E04-T04
+  unknowns: *id098
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P08-E05-T01
+  project: P08
+  epic: FXRepatriationStatus
+  class: ADR/design
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id100 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P08-E05-T02
+  project: P08
+  epic: FXRepatriationStatus
+  class: implementation
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E05-T01
+  unknowns: *id100
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P08-E05-T03
+  project: P08
+  epic: FXRepatriationStatus
+  class: unit/property tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E05-T02
+  unknowns: *id100
+  acceptance: &id101
+  - every FX/repatriation request has owner/status/timestamps
+  production_access: false
+  required_reviews: *id006
+- task_id: P08-E05-T04
+  project: P08
+  epic: FXRepatriationStatus
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E05-T03
+  unknowns: *id100
+  acceptance: *id101
+  production_access: false
+  required_reviews: *id008
+- task_id: P08-E05-T05
+  project: P08
+  epic: FXRepatriationStatus
+  class: runbook/evidence
+  milestone: M5
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E05-T04
+  unknowns: *id100
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P08-E06-T01
+  project: P08
+  epic: AccessibilityAnalytics
+  class: ADR/design
+  milestone: M6
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id102 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P08-E06-T02
+  project: P08
+  epic: AccessibilityAnalytics
+  class: implementation
+  milestone: M6
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E06-T01
+  unknowns: *id102
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P08-E06-T03
+  project: P08
+  epic: AccessibilityAnalytics
+  class: unit/property tests
+  milestone: M6
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E06-T02
+  unknowns: *id102
+  acceptance: &id103 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P08-E06-T04
+  project: P08
+  epic: AccessibilityAnalytics
+  class: integration/security/negative tests
+  milestone: M6
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E06-T03
+  unknowns: *id102
+  acceptance: *id103
+  production_access: false
+  required_reviews: *id008
+- task_id: P08-E06-T05
+  project: P08
+  epic: AccessibilityAnalytics
+  class: runbook/evidence
+  milestone: M6
+  owner_role: investor-access
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P08-E06-T04
+  unknowns: *id102
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P09-E01-T01
+  project: P09
+  epic: IssuerIdentityFiling
+  class: ADR/design
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id104 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P09-E01-T02
+  project: P09
+  epic: IssuerIdentityFiling
+  class: implementation
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E01-T01
+  unknowns: *id104
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P09-E01-T03
+  project: P09
+  epic: IssuerIdentityFiling
+  class: unit/property tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E01-T02
+  unknowns: *id104
+  acceptance: &id105 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P09-E01-T04
+  project: P09
+  epic: IssuerIdentityFiling
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E01-T03
+  unknowns: *id104
+  acceptance: *id105
+  production_access: false
+  required_reviews: *id008
+- task_id: P09-E01-T05
+  project: P09
+  epic: IssuerIdentityFiling
+  class: runbook/evidence
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E01-T04
+  unknowns: *id104
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P09-E02-T01
+  project: P09
+  epic: XBRLValidation
+  class: ADR/design
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id106 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P09-E02-T02
+  project: P09
+  epic: XBRLValidation
+  class: implementation
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy.
+  dependencies:
+  - P09-E02-T01
+  unknowns: *id106
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P09-E02-T03
+  project: P09
+  epic: XBRLValidation
+  class: unit/property tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy.
+  dependencies:
+  - P09-E02-T02
+  unknowns: *id106
+  acceptance: &id107 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P09-E02-T04
+  project: P09
+  epic: XBRLValidation
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy.
+  dependencies:
+  - P09-E02-T03
+  unknowns: *id106
+  acceptance: *id107
+  production_access: false
+  required_reviews: *id008
+- task_id: P09-E02-T05
+  project: P09
+  epic: XBRLValidation
+  class: runbook/evidence
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy.
+  dependencies:
+  - P09-E02-T04
+  unknowns: *id106
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P09-E03-T01
+  project: P09
+  epic: TaxonomyGovernance
+  class: ADR/design
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy governance only.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id108 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P09-E03-T02
+  project: P09
+  epic: TaxonomyGovernance
+  class: implementation
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy governance only.
+  dependencies:
+  - P09-E03-T01
+  unknowns: *id108
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P09-E03-T03
+  project: P09
+  epic: TaxonomyGovernance
+  class: unit/property tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy governance only.
+  dependencies:
+  - P09-E03-T02
+  unknowns: *id108
+  acceptance: &id109 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P09-E03-T04
+  project: P09
+  epic: TaxonomyGovernance
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy governance only.
+  dependencies:
+  - P09-E03-T03
+  unknowns: *id108
+  acceptance: *id109
+  production_access: false
+  required_reviews: *id008
+- task_id: P09-E03-T05
+  project: P09
+  epic: TaxonomyGovernance
+  class: runbook/evidence
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: Synthetic taxonomy governance only.
+  dependencies:
+  - P09-E03-T04
+  unknowns: *id108
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P09-E04-T01
+  project: P09
+  epic: AmendmentLineage
+  class: ADR/design
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id110 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P09-E04-T02
+  project: P09
+  epic: AmendmentLineage
+  class: implementation
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E04-T01
+  unknowns: *id110
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P09-E04-T03
+  project: P09
+  epic: AmendmentLineage
+  class: unit/property tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E04-T02
+  unknowns: *id110
+  acceptance: &id111
+  - originals immutable; amendments linked (REQ-DISC-001)
+  production_access: false
+  required_reviews: *id006
+- task_id: P09-E04-T04
+  project: P09
+  epic: AmendmentLineage
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E04-T03
+  unknowns: *id110
+  acceptance: *id111
+  production_access: false
+  required_reviews: *id008
+- task_id: P09-E04-T05
+  project: P09
+  epic: AmendmentLineage
+  class: runbook/evidence
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E04-T04
+  unknowns: *id110
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P09-E05-T01
+  project: P09
+  epic: BilingualPublicationAPI
+  class: ADR/design
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id112 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P09-E05-T02
+  project: P09
+  epic: BilingualPublicationAPI
+  class: implementation
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E05-T01
+  unknowns: *id112
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P09-E05-T03
+  project: P09
+  epic: BilingualPublicationAPI
+  class: unit/property tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E05-T02
+  unknowns: *id112
+  acceptance: &id113 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P09-E05-T04
+  project: P09
+  epic: BilingualPublicationAPI
+  class: integration/security/negative tests
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E05-T03
+  unknowns: *id112
+  acceptance: *id113
+  production_access: false
+  required_reviews: *id008
+- task_id: P09-E05-T05
+  project: P09
+  epic: BilingualPublicationAPI
+  class: runbook/evidence
+  milestone: M5
+  owner_role: issuer-data
+  status: BACKLOG
+  scope_note: null
+  dependencies:
+  - P09-E05-T04
+  unknowns: *id112
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P10-E01-T01
+  project: P10
+  epic: MarketQualityBaseline
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id114 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P10-E01-T02
+  project: P10
+  epic: MarketQualityBaseline
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E01-T01
+  unknowns: *id114
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P10-E01-T03
+  project: P10
+  epic: MarketQualityBaseline
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E01-T02
+  unknowns: *id114
+  acceptance: &id115 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P10-E01-T04
+  project: P10
+  epic: MarketQualityBaseline
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E01-T03
+  unknowns: *id114
+  acceptance: *id115
+  production_access: false
+  required_reviews: *id008
+- task_id: P10-E01-T05
+  project: P10
+  epic: MarketQualityBaseline
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E01-T04
+  unknowns: *id114
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P10-E02-T01
+  project: P10
+  epic: MakerObligationMonitor
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id116 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P10-E02-T02
+  project: P10
+  epic: MakerObligationMonitor
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E02-T01
+  unknowns: *id116
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P10-E02-T03
+  project: P10
+  epic: MakerObligationMonitor
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E02-T02
+  unknowns: *id116
+  acceptance: &id117 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P10-E02-T04
+  project: P10
+  epic: MakerObligationMonitor
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E02-T03
+  unknowns: *id116
+  acceptance: *id117
+  production_access: false
+  required_reviews: *id008
+- task_id: P10-E02-T05
+  project: P10
+  epic: MakerObligationMonitor
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E02-T04
+  unknowns: *id116
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P10-E03-T01
+  project: P10
+  epic: ProductApprovalRegistry
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id118 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P10-E03-T02
+  project: P10
+  epic: ProductApprovalRegistry
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E03-T01
+  unknowns: *id118
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P10-E03-T03
+  project: P10
+  epic: ProductApprovalRegistry
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E03-T02
+  unknowns: *id118
+  acceptance: &id119 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P10-E03-T04
+  project: P10
+  epic: ProductApprovalRegistry
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E03-T03
+  unknowns: *id118
+  acceptance: *id119
+  production_access: false
+  required_reviews: *id008
+- task_id: P10-E03-T05
+  project: P10
+  epic: ProductApprovalRegistry
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E03-T04
+  unknowns: *id118
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P10-E04-T01
+  project: P10
+  epic: ETFFixedIncomeDerivativeSandbox
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id120 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P10-E04-T02
+  project: P10
+  epic: ETFFixedIncomeDerivativeSandbox
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E04-T01
+  unknowns: *id120
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P10-E04-T03
+  project: P10
+  epic: ETFFixedIncomeDerivativeSandbox
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E04-T02
+  unknowns: *id120
+  acceptance: &id121 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P10-E04-T04
+  project: P10
+  epic: ETFFixedIncomeDerivativeSandbox
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E04-T03
+  unknowns: *id120
+  acceptance: *id121
+  production_access: false
+  required_reviews: *id008
+- task_id: P10-E04-T05
+  project: P10
+  epic: ETFFixedIncomeDerivativeSandbox
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E04-T04
+  unknowns: *id120
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009
+- task_id: P10-E05-T01
+  project: P10
+  epic: FeeIncentiveSimulator
+  class: ADR/design
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P00-E02-T02
+  unknowns: &id122 []
+  acceptance:
+  - ADR accepted by the human owner
+  production_access: false
+  required_reviews: *id003
+- task_id: P10-E05-T02
+  project: P10
+  epic: FeeIncentiveSimulator
+  class: implementation
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E05-T01
+  unknowns: *id122
+  acceptance:
+  - builds clean; no float in money/price/qty paths
+  production_access: false
+  required_reviews: *id005
+- task_id: P10-E05-T03
+  project: P10
+  epic: FeeIncentiveSimulator
+  class: unit/property tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E05-T02
+  unknowns: *id122
+  acceptance: &id123 []
+  production_access: false
+  required_reviews: *id006
+- task_id: P10-E05-T04
+  project: P10
+  epic: FeeIncentiveSimulator
+  class: integration/security/negative tests
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E05-T03
+  unknowns: *id122
+  acceptance: *id123
+  production_access: false
+  required_reviews: *id008
+- task_id: P10-E05-T05
+  project: P10
+  epic: FeeIncentiveSimulator
+  class: runbook/evidence
+  milestone: OUT_OF_PHASE
+  owner_role: market-structure
+  status: BACKLOG
+  scope_note: Project out of scope for SIMULATOR_ONLY.
+  dependencies:
+  - P10-E05-T04
+  unknowns: *id122
+  acceptance:
+  - runbook + evidence linked in status.json
+  production_access: false
+  required_reviews: *id009

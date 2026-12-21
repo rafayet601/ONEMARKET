@@ -1,0 +1,493 @@
+{
+  "binary_hashes": {
+    "book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+    "receiptctl": "6af15d274872099704ea72872d4ae21e378b21bbdcd586cb4e5f4f952e4a332d",
+    "reference": "5a07b4da7106726907f1d672ee95743f072a3f77f4287e217532518dee356b59",
+    "risk": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+    "sessionctl": "b6be636e589c39990415f74426151e35790f4aee0b6d9006ce2ed2f0bd568a67",
+    "settleportfolio": "39aa4ed5e230cd476a76f8d5b391d9571321fd31dbcebffdd3314e0e38537236"
+  },
+  "burst": 15,
+  "distinct_legs": 256,
+  "environment": "SIM",
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "arm",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "ram_bytes": "unknown",
+    "ram_speed": "unknown",
+    "topology": "Local serial SIM commands, private archives and C++ book and risk workers"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "method": "Fixed backlog offered at launch. Wall time sums command start through process exit, including source checks, durable writes and output. Grouped calls emit one final reply. Separate fresh processes measure full replay, final delivery retry and one-shot settlement. Nearest-rank medians are local observations. No live throughput claim.",
+  "one_shot_median_ns": 36810625,
+  "one_shot_ns": [
+    40876292,
+    36810625,
+    37592792,
+    35483917,
+    35741709
+  ],
+  "pairs": 5,
+  "portfolio_head": "c6b4051215fe407994b146a0a0b127dcde6c8af0ddcd1c251186abe51fb26aec",
+  "receipt_head": "8a8086b74e786e7f4fb1dd9350336dfb65e2d92ff47daeb1555989727feb510c",
+  "repeated_legs": 15,
+  "revisions": 20,
+  "samples": [
+    {
+      "commands_ns": [
+        46519583,
+        48005708,
+        43820875,
+        43973625,
+        47124042,
+        44221000,
+        46202250,
+        44351292,
+        44738584,
+        48032208,
+        45007209,
+        46821709,
+        50363125,
+        54926792,
+        52627416,
+        45948583,
+        54512750,
+        106081083,
+        52056500,
+        50954708
+      ],
+      "delivery_ns": 1016289042,
+      "last_retry_ns": 46229875,
+      "mode": "single",
+      "pair": 1,
+      "replay_ns": 44365542
+    },
+    {
+      "commands_ns": [
+        49024666,
+        53271209,
+        48981375,
+        52648708,
+        50800667,
+        56085000,
+        56354000,
+        55839542,
+        59543250,
+        57855500,
+        59199334,
+        66287292,
+        66526333,
+        69275375,
+        74319667,
+        90030666,
+        77361417,
+        86705167,
+        74505166,
+        83711666
+      ],
+      "delivery_ns": 1288326000,
+      "last_retry_ns": 80301750,
+      "mode": "reference_single",
+      "pair": 1,
+      "replay_ns": 90889833
+    },
+    {
+      "commands_ns": [
+        181169000
+      ],
+      "delivery_ns": 181169000,
+      "last_retry_ns": 40524000,
+      "mode": "grouped",
+      "pair": 1,
+      "replay_ns": 49429667
+    },
+    {
+      "commands_ns": [
+        182257375
+      ],
+      "delivery_ns": 182257375,
+      "last_retry_ns": 67366917,
+      "mode": "reference_grouped",
+      "pair": 1,
+      "replay_ns": 76434792
+    },
+    {
+      "commands_ns": [
+        223743542
+      ],
+      "delivery_ns": 223743542,
+      "last_retry_ns": 64180875,
+      "mode": "reference_grouped",
+      "pair": 2,
+      "replay_ns": 72917708
+    },
+    {
+      "commands_ns": [
+        165097291
+      ],
+      "delivery_ns": 165097291,
+      "last_retry_ns": 40524292,
+      "mode": "grouped",
+      "pair": 2,
+      "replay_ns": 56105042
+    },
+    {
+      "commands_ns": [
+        43612792,
+        41118500,
+        49915209,
+        52165250,
+        46261667,
+        48956208,
+        49044875,
+        54381333,
+        65737666,
+        70115917,
+        58665417,
+        59045542,
+        63034250,
+        62689291,
+        63862958,
+        64989916,
+        69973041,
+        69830375,
+        71989667,
+        71886667
+      ],
+      "delivery_ns": 1177276541,
+      "last_retry_ns": 66772166,
+      "mode": "reference_single",
+      "pair": 2,
+      "replay_ns": 69790625
+    },
+    {
+      "commands_ns": [
+        40764833,
+        41999875,
+        40272291,
+        39173834,
+        41166250,
+        42149125,
+        42946666,
+        42891417,
+        52285667,
+        45671708,
+        44087917,
+        43762333,
+        43882542,
+        45974625,
+        55583875,
+        49470000,
+        45786083,
+        46836833,
+        49002292,
+        51034167
+      ],
+      "delivery_ns": 904742333,
+      "last_retry_ns": 53816125,
+      "mode": "single",
+      "pair": 2,
+      "replay_ns": 47601291
+    },
+    {
+      "commands_ns": [
+        40379042,
+        41953750,
+        41107250,
+        43946958,
+        39479750,
+        41482500,
+        41745375,
+        41970834,
+        41944333,
+        47075875,
+        42663375,
+        43126209,
+        99755000,
+        54434417,
+        49860583,
+        50712500,
+        51242583,
+        54125292,
+        49624292,
+        52209959
+      ],
+      "delivery_ns": 968839877,
+      "last_retry_ns": 38680209,
+      "mode": "single",
+      "pair": 3,
+      "replay_ns": 43843041
+    },
+    {
+      "commands_ns": [
+        44674917,
+        46653041,
+        70840125,
+        44162792,
+        50857667,
+        58627125,
+        50186625,
+        52871583,
+        54227875,
+        76975208,
+        59113750,
+        63774042,
+        68918209,
+        63695834,
+        67026792,
+        70733417,
+        67867584,
+        67852958,
+        71670708,
+        71084375
+      ],
+      "delivery_ns": 1221814627,
+      "last_retry_ns": 66578458,
+      "mode": "reference_single",
+      "pair": 3,
+      "replay_ns": 71468917
+    },
+    {
+      "commands_ns": [
+        165342458
+      ],
+      "delivery_ns": 165342458,
+      "last_retry_ns": 43424667,
+      "mode": "grouped",
+      "pair": 3,
+      "replay_ns": 53824209
+    },
+    {
+      "commands_ns": [
+        217352958
+      ],
+      "delivery_ns": 217352958,
+      "last_retry_ns": 66670917,
+      "mode": "reference_grouped",
+      "pair": 3,
+      "replay_ns": 83716166
+    },
+    {
+      "commands_ns": [
+        240358917
+      ],
+      "delivery_ns": 240358917,
+      "last_retry_ns": 66516125,
+      "mode": "reference_grouped",
+      "pair": 4,
+      "replay_ns": 72307625
+    },
+    {
+      "commands_ns": [
+        156827333
+      ],
+      "delivery_ns": 156827333,
+      "last_retry_ns": 46655291,
+      "mode": "grouped",
+      "pair": 4,
+      "replay_ns": 51259000
+    },
+    {
+      "commands_ns": [
+        45655042,
+        47973583,
+        43143542,
+        52225375,
+        49744167,
+        54982958,
+        63630209,
+        65276000,
+        60022500,
+        57816458,
+        62180583,
+        62883708,
+        66200542,
+        75325375,
+        81911584,
+        94123375,
+        75546833,
+        71761583,
+        74946166,
+        74956125
+      ],
+      "delivery_ns": 1280305708,
+      "last_retry_ns": 64741167,
+      "mode": "reference_single",
+      "pair": 4,
+      "replay_ns": 71287125
+    },
+    {
+      "commands_ns": [
+        38707542,
+        43044750,
+        43149958,
+        55014208,
+        42797084,
+        40303959,
+        45458542,
+        48941166,
+        46559333,
+        50316917,
+        63785042,
+        57180334,
+        51730750,
+        48070333,
+        50063000,
+        47676208,
+        48947625,
+        47906333,
+        48044333,
+        51918125
+      ],
+      "delivery_ns": 969615542,
+      "last_retry_ns": 41669458,
+      "mode": "single",
+      "pair": 4,
+      "replay_ns": 42565333
+    },
+    {
+      "commands_ns": [
+        39548500,
+        41379875,
+        41309666,
+        40929000,
+        55870292,
+        44164750,
+        40555250,
+        42715666,
+        41928875,
+        42991333,
+        45091958,
+        44846667,
+        47820791,
+        48076875,
+        45810750,
+        46008375,
+        46840959,
+        48029709,
+        47936792,
+        48900041
+      ],
+      "delivery_ns": 900756124,
+      "last_retry_ns": 39928625,
+      "mode": "single",
+      "pair": 5,
+      "replay_ns": 40835125
+    },
+    {
+      "commands_ns": [
+        40417375,
+        43423625,
+        47889000,
+        44995500,
+        76647416,
+        51607875,
+        54733875,
+        51733500,
+        53993875,
+        55978458,
+        57941584,
+        59912542,
+        59997667,
+        62407833,
+        66304917,
+        68037667,
+        67809125,
+        66873833,
+        71563125,
+        74291250
+      ],
+      "delivery_ns": 1176560042,
+      "last_retry_ns": 67143166,
+      "mode": "reference_single",
+      "pair": 5,
+      "replay_ns": 67592084
+    },
+    {
+      "commands_ns": [
+        149018250
+      ],
+      "delivery_ns": 149018250,
+      "last_retry_ns": 40313000,
+      "mode": "grouped",
+      "pair": 5,
+      "replay_ns": 46376042
+    },
+    {
+      "commands_ns": [
+        179097542
+      ],
+      "delivery_ns": 179097542,
+      "last_retry_ns": 64298334,
+      "mode": "reference_grouped",
+      "pair": 5,
+      "replay_ns": 70878791
+    }
+  ],
+  "schema": "onemarket.sim.receipt-benchmark.v1",
+  "settlement_hash": "49f6dffed7a8f7f52e66f874c33b668f3217c449a2863c97cf5139b9e152a306",
+  "summary": {
+    "grouped": {
+      "completed": 100,
+      "elapsed_ns": 817454332,
+      "invocations": 5,
+      "median": {
+        "delivery_ns": 165097291,
+        "last_retry_ns": 40524292,
+        "replay_ns": 51259000
+      },
+      "offered": 100,
+      "revisions_per_s": 122
+    },
+    "reference_grouped": {
+      "completed": 100,
+      "elapsed_ns": 1042810334,
+      "invocations": 5,
+      "median": {
+        "delivery_ns": 217352958,
+        "last_retry_ns": 66516125,
+        "replay_ns": 72917708
+      },
+      "offered": 100,
+      "revisions_per_s": 95
+    },
+    "reference_single": {
+      "completed": 100,
+      "elapsed_ns": 6144282918,
+      "invocations": 100,
+      "median": {
+        "delivery_ns": 1221814627,
+        "last_retry_ns": 66772166,
+        "replay_ns": 71287125
+      },
+      "offered": 100,
+      "revisions_per_s": 16
+    },
+    "single": {
+      "completed": 100,
+      "elapsed_ns": 4760242918,
+      "invocations": 100,
+      "median": {
+        "delivery_ns": 968839877,
+        "last_retry_ns": 41669458,
+        "replay_ns": 43843041
+      },
+      "offered": 100,
+      "revisions_per_s": 21
+    }
+  },
+  "timestamp": "2026-12-15T16:11:37.811815+00:00",
+  "trades": 128
+}

@@ -1,0 +1,7 @@
+{
+  "schema":"onemarket.rule_pack.v1","name":"syn-book","revision":1,
+  "scope":"market","label":"SYNTHETIC_REFERENCE","effective_from":"2026-01-01",
+  "blocked_by":[],"requires":[],
+  "rules":{"matching":"PRICE_TIME","pricing":"RESTING","replace":"RESET_PRIORITY",
+           "min_price_ticks":100,"max_price_ticks":20000,"tick":5,"lot":10,"max_qty_units":100000}
+}

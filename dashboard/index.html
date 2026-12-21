@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>OneMarket · Trading workspace</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header>
+  <div class="frame bar">
+    <div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <path fill="var(--brand)" d="M17 1 33 10v8l-7-4V14L17 9 8 14v9l9 5v8L1 27V10z"/>
+      <path fill="var(--brand2)" d="m19 36 15-9v-7L18 11l-7 4 15 9-7 4z"/>
+      <path fill="var(--brand2)" d="m10 17 7 4v5l-7-4z"/></svg>OneMarket</div>
+    <nav aria-label="Workspaces" id="nav"></nav>
+    <div class="utility">
+      <a class="markets-open" href="Markets.html" target="_blank" rel="noopener noreferrer" aria-label="Open read-only Markets replay in a new tab">Markets <span aria-hidden="true">↗</span></a>
+      <button class="mode" data-do="info" aria-label="Simulation details"><i></i><span id="modeName">Simulation</span></button>
+      <button class="icon" id="theme" data-do="theme" title="Switch color theme" aria-label="Switch color theme"></button>
+      <button class="avatar" data-do="account" title="Practice account" aria-label="Practice account">TR</button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <article id="startup" class="panel below" role="status">
+    <div class="sectionhead"><h2>Practice snapshot · BDT</h2><small>Read only</small></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Instrument</th><th>Last price</th><th>Bid</th><th>Ask</th><th>Volume</th></tr></thead>
+      <tbody>__SNAPSHOT__</tbody>
+    </table></div>
+    <p class="detail note">Opening the trading workspace. If this snapshot stays visible, open the complete HTML file in a current browser with JavaScript enabled.</p>
+  </article>
+  <section id="watch" aria-label="Market watchlist"></section>
+  <section id="session" class="panel" hidden aria-label="Practice session controls"></section>
+  <div id="trade" hidden>
+    <section class="workspace">
+      <article id="chartPanel" class="panel">
+        <div id="quote"></div>
+        <div id="chartActions"></div>
+        <div id="plot"></div>
+      </article>
+      <article id="book" class="panel"></article>
+      <article id="ticket" class="panel"></article>
+    </section>
+    <article id="holdings" class="panel below"></article>
+  </div>
+  <section id="portfolio" hidden></section>
+  <section id="flow" hidden aria-label="Order flow simulation"></section>
+  <section id="drill" hidden aria-label="Order lifecycle exercise"></section>
+  <section id="replay" hidden></section>
+  <footer><span><i></i> SYNTHETIC_REFERENCE</span><span id="source"></span><button data-do="info">Session details</button></footer>
+</main>
+<dialog id="dialog"></dialog>
+<div id="announce" role="status" aria-live="polite"></div>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>/*__DRILL__*/
+/*__FEED__*/
+/*__AMEND__*/
+/*__FLOW__*/
+/*__ORDER_HISTORY__*/
+/*__APP__*/</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+SYNTHETIC_REFERENCE  SIM  darwin/arm64  Apple M2  Go 1.27.5
+Five alternating samples per implementation, grouped here by version.
+
+23d900e
+BenchmarkReceiptProjection512-8   	      20	  21158229 ns/op	24568242 B/op	   48157 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  21300488 ns/op	24568510 B/op	   48158 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  20836219 ns/op	24568655 B/op	   48160 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  21647773 ns/op	24568369 B/op	   48158 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  20867919 ns/op	24568232 B/op	   48156 allocs/op
+
+indexed legs and ordered receipts
+BenchmarkReceiptProjection512-8   	      20	  11880965 ns/op	 5470551 B/op	     833 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  12903335 ns/op	 5470415 B/op	     832 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  11784140 ns/op	 5470053 B/op	     830 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  12479600 ns/op	 5470418 B/op	     831 allocs/op
+BenchmarkReceiptProjection512-8   	      20	  11813404 ns/op	 5470320 B/op	     831 allocs/op

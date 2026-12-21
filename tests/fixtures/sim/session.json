@@ -1,0 +1,123 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "master_seed": 20261212,
+  "business_date": "2026-12-12",
+  "start_time_ns": 1797048000000000000,
+  "step_ns": 1000000,
+  "instrument_id": 123456,
+  "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+  "commands": [
+    {
+      "command_id": 1,
+      "order_id": 1,
+      "action": "SELL",
+      "price_ticks": 1010,
+      "qty_units": 40
+    },
+    {
+      "command_id": 2,
+      "order_id": 2,
+      "action": "SELL",
+      "price_ticks": 1000,
+      "qty_units": 60
+    },
+    {
+      "command_id": 3,
+      "order_id": 3,
+      "action": "SELL",
+      "price_ticks": 1000,
+      "qty_units": 50
+    },
+    {
+      "command_id": 4,
+      "order_id": 4,
+      "action": "BUY",
+      "price_ticks": 1010,
+      "qty_units": 80
+    },
+    {
+      "command_id": 4,
+      "order_id": 4,
+      "action": "BUY",
+      "price_ticks": 1010,
+      "qty_units": 80
+    },
+    {
+      "command_id": 4,
+      "order_id": 4,
+      "action": "BUY",
+      "price_ticks": 1010,
+      "qty_units": 90
+    },
+    {
+      "command_id": 5,
+      "order_id": 1,
+      "action": "REPLACE",
+      "price_ticks": 1000,
+      "qty_units": 20
+    },
+    {
+      "command_id": 6,
+      "order_id": 5,
+      "action": "BUY",
+      "price_ticks": 1000,
+      "qty_units": 40
+    },
+    {
+      "command_id": 7,
+      "order_id": 1,
+      "action": "CANCEL",
+      "price_ticks": 0,
+      "qty_units": 0
+    },
+    {
+      "command_id": 8,
+      "order_id": 6,
+      "action": "BUY",
+      "price_ticks": 995,
+      "qty_units": 30
+    },
+    {
+      "command_id": 9,
+      "order_id": 6,
+      "action": "REPLACE",
+      "price_ticks": 999,
+      "qty_units": 50
+    },
+    {
+      "command_id": 10,
+      "order_id": 7,
+      "action": "SELL",
+      "price_ticks": 990,
+      "qty_units": 20
+    },
+    {
+      "command_id": 11,
+      "order_id": 8,
+      "action": "SELL",
+      "price_ticks": 20005,
+      "qty_units": 10
+    },
+    {
+      "command_id": 12,
+      "order_id": 9,
+      "action": "SELL",
+      "price_ticks": 1000,
+      "qty_units": 7
+    },
+    {
+      "command_id": 13,
+      "order_id": 2,
+      "action": "CANCEL",
+      "price_ticks": 0,
+      "qty_units": 0
+    },
+    {
+      "command_id": 14,
+      "order_id": 10,
+      "action": "SELL",
+      "price_ticks": 1010,
+      "qty_units": 50
+    }
+  ]
+}

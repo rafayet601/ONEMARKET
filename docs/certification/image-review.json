@@ -1,0 +1,852 @@
+{
+  "review_date": "2026-12-14",
+  "release_authorized": false,
+  "service_startup_tested": false,
+  "scope": "Native candidate screen and supplemental registry diagnostics. Counts are package matches.",
+  "candidate_manifest_sha256": "e6010354e865a54710d2adef6263d266b3fbb2f76ffa29f28bb7754eb97a5fc1",
+  "candidate_evidence": "build/vuln/candidates.wsyni9da",
+  "supplemental_evidence": "build/remediation/diagnostic.lmropjvk",
+  "scanner": "Grype 0.122.1",
+  "database_built": "2026-12-14T06:33:18Z",
+  "index_verification": {
+    "cosign": "3.1.6",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "images": {
+      "kafka": {
+        "workflow": "https://github.com/quenchworks/images/.github/workflows/build-kafka.yml@refs/heads/main",
+        "source_commit": "d07da6de0fe028827309a96d8d6f9ea41c39c608",
+        "verified_output_sha256": {
+          "signature": "2fa5c21c413c2948bb8e1559ac32265546ff9b5a7da5a4b9b86ca16da4e2d131",
+          "spdx": "f31d3d2814a0a305ccc7e52579e82d8f7e1245c6bffbdd33f853e81f65f5dc26",
+          "provenance": "1d1cbab9ca71a4475139386986d976cad4eba427f0ac1600648a5d9ad5a9506c"
+        }
+      },
+      "postgres": {
+        "workflow": "https://github.com/quenchworks/images/.github/workflows/build-postgresql.yml@refs/heads/main",
+        "source_commit": "108e5abbd1572102eed61a4e1df326d5129b3d3d",
+        "verified_output_sha256": {
+          "signature": "1fef2bd519fd6800626bf7aa8393cb57805a0e05edb2ee86a9fa93516f6d6501",
+          "spdx": "953ccc4aab450fb7e30f8fe6f29b743173b4cba7700d1c6dbf1d23d35eb52db1",
+          "provenance": "b68a44d8247f7c4c262df5fc0870fa55d82bfcaa9676da0a5d92543496c321ac"
+        }
+      }
+    }
+  },
+  "images": {
+    "postgres": {
+      "pin": "ghcr.io/quenchworks/images/postgresql:17.12@sha256:f35f2e2fe893deb7d4f01a8470d2c5b26823391effa4bf811d82a6ef329c1bcb",
+      "scan": "candidate",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:d5852207c7e10e809c4a0dacf0c500a71cebf477939238e0a208420e4e7e3753",
+          "report_sha256": "59ea19364c93eaab0cfec34831ba28591d44f2861dcffc5c64898a1b9c268e41",
+          "matches": {
+            "Critical": 0,
+            "High": 0,
+            "Medium": 5,
+            "Low": 2,
+            "Negligible": 1,
+            "Unknown": 0
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:e33e58e5e32f3677f5bf8055f8ac65106b509b7b5845736afa466692d79f11c9",
+          "report_sha256": "164d28dee220bc0c0434ebf262220b3b6c1a6e25ac314795fea57308a7871b1c",
+          "matches": {
+            "Critical": 0,
+            "High": 0,
+            "Medium": 5,
+            "Low": 2,
+            "Negligible": 1,
+            "Unknown": 0
+          }
+        }
+      },
+      "candidate_advisories": {
+        "python-3.13@3.13.18_git20261208-r0": [
+          "Low CVE-2026-103995",
+          "Low CVE-2026-16052",
+          "Medium CVE-2025-15367",
+          "Medium CVE-2026-115559",
+          "Medium CVE-2026-115791",
+          "Medium CVE-2026-116566",
+          "Medium CVE-2026-124249",
+          "Negligible CVE-2026-19552"
+        ]
+      }
+    },
+    "kafka": {
+      "pin": "ghcr.io/quenchworks/images/kafka:4.3.2@sha256:8f21de9664e553ddc8c2984c8ec8862a67ffe57553de69c2ea478331036dfb8b",
+      "scan": "candidate",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:a45056d11e0d84db572a7a7f6658a3610fdc05a8bcc0a044809a18e354fe7ecf",
+          "report_sha256": "57be9de3477d29ce9aa49f3615c507f54f9775c488e915d1ff34e0f5e5287228",
+          "matches": {
+            "Critical": 0,
+            "High": 0,
+            "Medium": 3,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 0
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:272fcdd8e12b87c90690f92bbfa3e6227e1c3eeb04b20131d458f41bcef3e8c0",
+          "report_sha256": "f82a7d056f35d73cd47eebafa77ebad93cad708e5f7b50cf4066347609ebc464",
+          "matches": {
+            "Critical": 0,
+            "High": 0,
+            "Medium": 3,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 0
+          }
+        }
+      },
+      "candidate_advisories": {
+        "alsa-lib@1.2.16.1-r6": [
+          "Medium CVE-2026-90781",
+          "Medium CVE-2026-96674",
+          "Medium CVE-2026-96675"
+        ]
+      }
+    },
+    "clickhouse": {
+      "pin": "docker.io/clickhouse/clickhouse-server:26.8.64.6@sha256:f490c33d873962c6f0cd5284ae35cb4f1672d7509098d75870d79909f61a2f92",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:a50f93acc0f45d8e9876a24ab6668010acfae6f897d9bdddd771002d88b67940",
+          "report_sha256": "2beeab6333b30c0f0341415a548c6deef5be88d589e606b04e1720587965b6bd",
+          "matches": {
+            "Critical": 0,
+            "High": 2,
+            "Medium": 198,
+            "Low": 21,
+            "Negligible": 9,
+            "Unknown": 0
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:8468e8de157294b01c74e320379821f038f5fd6096bda7f328342f0ceb2abbd5",
+          "report_sha256": "c3f03aa28e0fb919b3054c5e207fdb83c6e79c5781df4235eedd76bcb419f05b",
+          "matches": {
+            "Critical": 0,
+            "High": 2,
+            "Medium": 198,
+            "Low": 21,
+            "Negligible": 9,
+            "Unknown": 0
+          }
+        }
+      },
+      "blocking_advisories": {
+        "libc-bin@2.35-0ubuntu3.18": [
+          "High CVE-2026-136270"
+        ],
+        "libc6@2.35-0ubuntu3.18": [
+          "High CVE-2026-136270"
+        ]
+      }
+    },
+    "object-store": {
+      "pin": "docker.io/chrislusf/seaweedfs:4.56@sha256:01e431db4f26c46be5c9a038e52931e7a067066b4d1fa3cbf08f720481f8466d",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:0d48da8af95e2ce80422102a17c7dada7b4b8afdec7458ed0a792846c3bb460d",
+          "report_sha256": "adcef7482ef82be0d02aff8c32b80b40cccd7a8dedd777c373fedd78e1e50685",
+          "matches": {
+            "Critical": 0,
+            "High": 13,
+            "Medium": 11,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 8
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:5e41bb5fbc6cfedd5a0a1536470ef005df6d2ffbc7fcccba02469f2df6d9edfd",
+          "report_sha256": "31647ede06a45dcde296c513de1d92831f01d5902a9667794f3220cec7ef42f0",
+          "matches": {
+            "Critical": 0,
+            "High": 13,
+            "Medium": 11,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 8
+          }
+        }
+      },
+      "blocking_advisories": {
+        "busybox-binsh@1.37.0-r31": [
+          "High CVE-2026-140044"
+        ],
+        "busybox@1.37.0-r31": [
+          "High CVE-2026-140044"
+        ],
+        "libcrypto3@3.5.9-r1": [
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-84786"
+        ],
+        "libssl3@3.5.9-r1": [
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-84786"
+        ],
+        "ssl_client@1.37.0-r31": [
+          "High CVE-2026-140044"
+        ]
+      }
+    },
+    "otel-collector": {
+      "pin": "docker.io/otel/opentelemetry-collector-contrib:0.166.0@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:3a457b435f530121ad979771bc23d11f7ddd2cc7be219d27db0e6c3751750118",
+          "report_sha256": "142cf009220ddba6ce009f7c27b58d9cb358098a6f7416c18d767bae135a2f84",
+          "matches": {
+            "Critical": 0,
+            "High": 0,
+            "Medium": 0,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 7
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:0af31200004253c562ba3fb9790a0e5122ef78da1c9e67a2985e2b7789d5f06e",
+          "report_sha256": "cc95df7e0b5cb9364d8bc8327212f9c6d18e30e1a01e57d728db05dc11ba31fd",
+          "matches": {
+            "Critical": 0,
+            "High": 0,
+            "Medium": 0,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 7
+          }
+        }
+      },
+      "blocking_advisories": {}
+    },
+    "prometheus": {
+      "pin": "docker.io/prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:89c1a644817e9ad70fa2af76c84898e327c1de7063735f962e8313b1e28672c3",
+          "report_sha256": "c504da458ddad2ad5bc41caea3c9bf6ce18e8c0182d6e0f53536df3f21ebbef5",
+          "matches": {
+            "Critical": 0,
+            "High": 3,
+            "Medium": 2,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 14
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:c523006440e714e0e53405b77e9f6ee668871d9855fc1c853fd43f5b990c34d2",
+          "report_sha256": "4146d49e2eba4117a86de4fc478f259f0b7959b8250a8ab8298d2cd6f190532b",
+          "matches": {
+            "Critical": 0,
+            "High": 3,
+            "Medium": 2,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 14
+          }
+        }
+      },
+      "blocking_advisories": {
+        "busybox@1.38.0": [
+          "High CVE-2026-38753",
+          "High CVE-2026-38754",
+          "High CVE-2026-38755"
+        ]
+      }
+    },
+    "grafana": {
+      "pin": "docker.io/grafana/grafana:13.1.12@sha256:39092a1018366f304cecd4f819e26d5521d083b0b86f783fab6fd0bc3ba8944d",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:65feeb036e45d80811c8d46801fc66497e22b51510b823523e79d5abef3a0226",
+          "report_sha256": "b6a5ec7c93cd648088b88438fbc277c2d915aa31ce4a5a3fb8765de816093273",
+          "matches": {
+            "Critical": 1,
+            "High": 22,
+            "Medium": 15,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 21
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:862149e5c9fc6bc4c7309de075ad6835fa1d94ed94552e5f06d5091ce5d84932",
+          "report_sha256": "2d1440554279a0eb3fbc5c5c1eda3b62abd7698a9e424b256684ec359a736c5f",
+          "matches": {
+            "Critical": 1,
+            "High": 22,
+            "Medium": 15,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 21
+          }
+        }
+      },
+      "blocking_advisories": {
+        "busybox-binsh@1.37.0-r31": [
+          "High CVE-2026-140044"
+        ],
+        "busybox@1.37.0-r31": [
+          "High CVE-2026-140044"
+        ],
+        "github.com/openfga/openfga@v1.18.3": [
+          "High GHSA-637h-v79h-mvqf"
+        ],
+        "libcrypto3@3.5.9-r0": [
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-107496",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-84786",
+          "High CVE-2026-88823",
+          "High CVE-2026-95691",
+          "High CVE-2026-95692"
+        ],
+        "libssl3@3.5.9-r0": [
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-107496",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-84786",
+          "High CVE-2026-88823",
+          "High CVE-2026-95691",
+          "High CVE-2026-95692"
+        ],
+        "ssl_client@1.37.0-r31": [
+          "High CVE-2026-140044"
+        ],
+        "zlib@1.3.2-r1": [
+          "Critical CVE-2026-4738"
+        ]
+      }
+    },
+    "syft": {
+      "pin": "ghcr.io/anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:9c2563b5fb56e9f5e9cb5b6cf10b9ab0dc6a6d1c1b1e24165bcdf9c8c85a9584",
+          "report_sha256": "3a6d789c53ea386c6940b43eb4a23d2b213ee6a5bf50a19627b82f7a3455ff1d",
+          "matches": {
+            "Critical": 0,
+            "High": 1,
+            "Medium": 1,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 8
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:b4f44300227f1b89572cfbf3acef26497085d5928b9604a634db683ab1c5a070",
+          "report_sha256": "e1fe2b4f8c9c05e43bd9e507573b3fd8e89636ca515b75d576b5640ded582bcc",
+          "matches": {
+            "Critical": 0,
+            "High": 1,
+            "Medium": 1,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 8
+          }
+        }
+      },
+      "blocking_advisories": {
+        "github.com/blakesmith/ar@v0.0.0-20190502131153-809d4375e1fb": [
+          "High GHSA-8r27-mm5g-38ww"
+        ]
+      }
+    },
+    "gitleaks": {
+      "pin": "ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:b109bc5f8f76a38196a3e413704fc5b9e3c32360bce4e4b603bd6f45b3721dbb",
+          "report_sha256": "fcb4748dc8920ba85656f814c2bc81e6141f2067c7b2898e9bce985020802fd8",
+          "matches": {
+            "Critical": 17,
+            "High": 130,
+            "Medium": 97,
+            "Low": 19,
+            "Negligible": 0,
+            "Unknown": 4
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:6b2d52241f9d176fc59e6e3b026ea52c98f390070587d9475d6ee2bc64941815",
+          "report_sha256": "59dad4ecb7c09cb9b5beaf689bab69fa961fcec22eea54116e978678ffe5496e",
+          "matches": {
+            "Critical": 17,
+            "High": 130,
+            "Medium": 97,
+            "Low": 19,
+            "Negligible": 0,
+            "Unknown": 4
+          }
+        }
+      },
+      "blocking_advisories": {
+        "brotli-libs@1.1.0-r2": [
+          "Critical CVE-2026-111497"
+        ],
+        "busybox-binsh@1.37.0-r20": [
+          "High CVE-2026-140044"
+        ],
+        "busybox@1.37.0-r20": [
+          "High CVE-2026-140044"
+        ],
+        "c-ares@1.34.6-r0": [
+          "High CVE-2026-33630",
+          "High CVE-2026-69184"
+        ],
+        "git-init-template@2.49.1-r0": [
+          "High CVE-2026-111760"
+        ],
+        "git@2.49.1-r0": [
+          "High CVE-2026-111760"
+        ],
+        "github.com/andybalholm/brotli@v1.1.2-0.20250424173009-453214e765f3": [
+          "Critical GO-2026-6888"
+        ],
+        "github.com/klauspost/compress@v1.17.11": [
+          "High GHSA-fpmh-frq8-7rj8"
+        ],
+        "golang.org/x/text@v0.22.0": [
+          "High GO-2026-5970"
+        ],
+        "libcrypto3@3.5.5-r0": [
+          "Critical CVE-2026-31789",
+          "Critical CVE-2026-34182",
+          "Critical CVE-2026-63073",
+          "Critical CVE-2026-75803",
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-107496",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-14456",
+          "High CVE-2026-14457",
+          "High CVE-2026-18798",
+          "High CVE-2026-28387",
+          "High CVE-2026-28388",
+          "High CVE-2026-28389",
+          "High CVE-2026-28390",
+          "High CVE-2026-31790",
+          "High CVE-2026-34180",
+          "High CVE-2026-34181",
+          "High CVE-2026-34183",
+          "High CVE-2026-42764",
+          "High CVE-2026-45445",
+          "High CVE-2026-45447",
+          "High CVE-2026-54873",
+          "High CVE-2026-54874",
+          "High CVE-2026-63072",
+          "High CVE-2026-63075",
+          "High CVE-2026-63076",
+          "High CVE-2026-72897",
+          "High CVE-2026-7383",
+          "High CVE-2026-84782",
+          "High CVE-2026-84784",
+          "High CVE-2026-84786",
+          "High CVE-2026-88823",
+          "High CVE-2026-9076",
+          "High CVE-2026-95691",
+          "High CVE-2026-95692"
+        ],
+        "libcurl@8.14.1-r2": [
+          "Critical CVE-2026-8924",
+          "Critical CVE-2026-8927",
+          "High CVE-2026-3805",
+          "High CVE-2026-5773",
+          "High CVE-2026-6276",
+          "High CVE-2026-8286",
+          "High CVE-2026-92392"
+        ],
+        "libexpat@2.7.5-r0": [
+          "High CVE-2026-102633",
+          "High CVE-2026-113351",
+          "High CVE-2026-115506",
+          "High CVE-2026-117610",
+          "High CVE-2026-118370",
+          "High CVE-2026-41080",
+          "High CVE-2026-45186",
+          "High CVE-2026-66046",
+          "High CVE-2026-76641",
+          "High CVE-2026-76956",
+          "High CVE-2026-76957",
+          "High CVE-2026-77214",
+          "High CVE-2026-93990"
+        ],
+        "libssl3@3.5.5-r0": [
+          "Critical CVE-2026-31789",
+          "Critical CVE-2026-34182",
+          "Critical CVE-2026-63073",
+          "Critical CVE-2026-75803",
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-107496",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-14456",
+          "High CVE-2026-14457",
+          "High CVE-2026-18798",
+          "High CVE-2026-28387",
+          "High CVE-2026-28388",
+          "High CVE-2026-28389",
+          "High CVE-2026-28390",
+          "High CVE-2026-31790",
+          "High CVE-2026-34180",
+          "High CVE-2026-34181",
+          "High CVE-2026-34183",
+          "High CVE-2026-42764",
+          "High CVE-2026-45445",
+          "High CVE-2026-45447",
+          "High CVE-2026-54873",
+          "High CVE-2026-54874",
+          "High CVE-2026-63072",
+          "High CVE-2026-63075",
+          "High CVE-2026-63076",
+          "High CVE-2026-72897",
+          "High CVE-2026-7383",
+          "High CVE-2026-84782",
+          "High CVE-2026-84784",
+          "High CVE-2026-84786",
+          "High CVE-2026-88823",
+          "High CVE-2026-9076",
+          "High CVE-2026-95691",
+          "High CVE-2026-95692"
+        ],
+        "musl-utils@1.2.5-r10": [
+          "High CVE-2026-107891",
+          "High CVE-2026-40200"
+        ],
+        "musl@1.2.5-r10": [
+          "High CVE-2026-107891",
+          "High CVE-2026-40200"
+        ],
+        "nghttp2-libs@1.65.0-r0": [
+          "High CVE-2026-27135"
+        ],
+        "openssh-client-common@10.0_p1-r10": [
+          "Critical CVE-2026-60002",
+          "High CVE-2026-123158",
+          "High CVE-2026-59999",
+          "High CVE-2026-60000"
+        ],
+        "openssh-client-default@10.0_p1-r10": [
+          "Critical CVE-2026-60002",
+          "High CVE-2026-123158",
+          "High CVE-2026-59999",
+          "High CVE-2026-60000"
+        ],
+        "openssh-keygen@10.0_p1-r10": [
+          "Critical CVE-2026-60002",
+          "High CVE-2026-123158",
+          "High CVE-2026-59999",
+          "High CVE-2026-60000"
+        ],
+        "pcre2@10.46-r0": [
+          "High CVE-2026-103111",
+          "High CVE-2026-86145",
+          "High CVE-2026-89157",
+          "High CVE-2026-89161"
+        ],
+        "ssl_client@1.37.0-r20": [
+          "High CVE-2026-140044"
+        ],
+        "stdlib@go1.24.13": [
+          "Critical GO-2026-6612",
+          "High GO-2026-4601",
+          "High GO-2026-4870",
+          "High GO-2026-4946",
+          "High GO-2026-4947",
+          "High GO-2026-4971",
+          "High GO-2026-4977",
+          "High GO-2026-4986",
+          "High GO-2026-5037",
+          "High GO-2026-5972",
+          "High GO-2026-6088",
+          "High GO-2026-6089",
+          "High GO-2026-6090",
+          "High GO-2026-6603",
+          "High GO-2026-6607",
+          "High GO-2026-6608",
+          "High GO-2026-6611",
+          "High GO-2026-6613",
+          "High GO-2026-6617"
+        ],
+        "zlib@1.3.1-r2": [
+          "Critical CVE-2026-4738",
+          "High CVE-2026-85091"
+        ]
+      }
+    },
+    "actionlint": {
+      "pin": "docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:9d36088643581e728c969f35141f88139fec77280b2be23c1f66f8e40e1025e7",
+          "report_sha256": "b3b723bcbe94e7a6a67edd8ea2766706f77bea43845b30dd5cdf1c84db66c36e",
+          "matches": {
+            "Critical": 17,
+            "High": 134,
+            "Medium": 125,
+            "Low": 31,
+            "Negligible": 2,
+            "Unknown": 0
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:33ffa3f1ad576165ea9c26f726884defdc411fb1fcb9ccc6a117b2f554ba1723",
+          "report_sha256": "5badc765e90bd2329938d6ca0134efe27b1d3f1a8e14a7a5c3aa74ca559cc86a",
+          "matches": {
+            "Critical": 17,
+            "High": 134,
+            "Medium": 125,
+            "Low": 31,
+            "Negligible": 2,
+            "Unknown": 0
+          }
+        }
+      },
+      "blocking_advisories": {
+        "busybox-binsh@1.37.0-r30": [
+          "High CVE-2026-140044"
+        ],
+        "busybox@1.37.0-r30": [
+          "High CVE-2026-140044"
+        ],
+        "libcrypto3@3.5.5-r0": [
+          "Critical CVE-2026-31789",
+          "Critical CVE-2026-34182",
+          "Critical CVE-2026-63073",
+          "Critical CVE-2026-75803",
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-107496",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-14456",
+          "High CVE-2026-14457",
+          "High CVE-2026-18798",
+          "High CVE-2026-28387",
+          "High CVE-2026-28388",
+          "High CVE-2026-28389",
+          "High CVE-2026-28390",
+          "High CVE-2026-31790",
+          "High CVE-2026-34180",
+          "High CVE-2026-34181",
+          "High CVE-2026-34183",
+          "High CVE-2026-42764",
+          "High CVE-2026-45445",
+          "High CVE-2026-45447",
+          "High CVE-2026-54873",
+          "High CVE-2026-54874",
+          "High CVE-2026-63072",
+          "High CVE-2026-63075",
+          "High CVE-2026-63076",
+          "High CVE-2026-72897",
+          "High CVE-2026-7383",
+          "High CVE-2026-84782",
+          "High CVE-2026-84784",
+          "High CVE-2026-84786",
+          "High CVE-2026-88823",
+          "High CVE-2026-9076",
+          "High CVE-2026-95691",
+          "High CVE-2026-95692"
+        ],
+        "libexpat@2.7.5-r0": [
+          "High CVE-2026-102633",
+          "High CVE-2026-113351",
+          "High CVE-2026-115506",
+          "High CVE-2026-117610",
+          "High CVE-2026-118370",
+          "High CVE-2026-41080",
+          "High CVE-2026-45186",
+          "High CVE-2026-66046",
+          "High CVE-2026-76641",
+          "High CVE-2026-76956",
+          "High CVE-2026-76957",
+          "High CVE-2026-77214",
+          "High CVE-2026-93990"
+        ],
+        "libssl3@3.5.5-r0": [
+          "Critical CVE-2026-31789",
+          "Critical CVE-2026-34182",
+          "Critical CVE-2026-63073",
+          "Critical CVE-2026-75803",
+          "High CVE-2026-107493",
+          "High CVE-2026-107494",
+          "High CVE-2026-107496",
+          "High CVE-2026-121482",
+          "High CVE-2026-124709",
+          "High CVE-2026-14456",
+          "High CVE-2026-14457",
+          "High CVE-2026-18798",
+          "High CVE-2026-28387",
+          "High CVE-2026-28388",
+          "High CVE-2026-28389",
+          "High CVE-2026-28390",
+          "High CVE-2026-31790",
+          "High CVE-2026-34180",
+          "High CVE-2026-34181",
+          "High CVE-2026-34183",
+          "High CVE-2026-42764",
+          "High CVE-2026-45445",
+          "High CVE-2026-45447",
+          "High CVE-2026-54873",
+          "High CVE-2026-54874",
+          "High CVE-2026-63072",
+          "High CVE-2026-63075",
+          "High CVE-2026-63076",
+          "High CVE-2026-72897",
+          "High CVE-2026-7383",
+          "High CVE-2026-84782",
+          "High CVE-2026-84784",
+          "High CVE-2026-84786",
+          "High CVE-2026-88823",
+          "High CVE-2026-9076",
+          "High CVE-2026-95691",
+          "High CVE-2026-95692"
+        ],
+        "musl-utils@1.2.5-r21": [
+          "High CVE-2026-107891",
+          "High CVE-2026-40200"
+        ],
+        "musl@1.2.5-r21": [
+          "High CVE-2026-107891",
+          "High CVE-2026-40200"
+        ],
+        "pyc@3.12.12-r0": [
+          "Critical CVE-2026-115557",
+          "Critical CVE-2026-19445",
+          "High CVE-2026-11940",
+          "High CVE-2026-11972",
+          "High CVE-2026-15308",
+          "High CVE-2026-19553",
+          "High CVE-2026-3644",
+          "High CVE-2026-4224",
+          "High CVE-2026-4786",
+          "High CVE-2026-6100",
+          "High CVE-2026-7210",
+          "High CVE-2026-82049"
+        ],
+        "python3-pyc@3.12.12-r0": [
+          "Critical CVE-2026-115557",
+          "Critical CVE-2026-19445",
+          "High CVE-2026-11940",
+          "High CVE-2026-11972",
+          "High CVE-2026-15308",
+          "High CVE-2026-19553",
+          "High CVE-2026-3644",
+          "High CVE-2026-4224",
+          "High CVE-2026-4786",
+          "High CVE-2026-6100",
+          "High CVE-2026-7210",
+          "High CVE-2026-82049"
+        ],
+        "python3-pycache-pyc0@3.12.12-r0": [
+          "Critical CVE-2026-115557",
+          "Critical CVE-2026-19445",
+          "High CVE-2026-11940",
+          "High CVE-2026-11972",
+          "High CVE-2026-15308",
+          "High CVE-2026-19553",
+          "High CVE-2026-3644",
+          "High CVE-2026-4224",
+          "High CVE-2026-4786",
+          "High CVE-2026-6100",
+          "High CVE-2026-7210",
+          "High CVE-2026-82049"
+        ],
+        "python3@3.12.12-r0": [
+          "Critical CVE-2026-115557",
+          "Critical CVE-2026-19445",
+          "High CVE-2025-13836",
+          "High CVE-2026-11940",
+          "High CVE-2026-11972",
+          "High CVE-2026-15308",
+          "High CVE-2026-19553",
+          "High CVE-2026-3644",
+          "High CVE-2026-4224",
+          "High CVE-2026-4786",
+          "High CVE-2026-6100",
+          "High CVE-2026-7210",
+          "High CVE-2026-82049",
+          "High CVE-2026-9669"
+        ],
+        "sqlite-libs@3.51.2-r0": [
+          "High CVE-2026-11824",
+          "High CVE-2026-119373",
+          "High CVE-2026-119374",
+          "High CVE-2026-119379",
+          "High CVE-2026-119586"
+        ],
+        "ssl_client@1.37.0-r30": [
+          "High CVE-2026-140044"
+        ],
+        "zlib@1.3.1-r2": [
+          "Critical CVE-2026-4738",
+          "High CVE-2026-85091"
+        ]
+      }
+    },
+    "grype": {
+      "pin": "docker.io/anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c",
+      "scan": "supplemental",
+      "platforms": {
+        "amd64": {
+          "manifest": "sha256:f51a9094a94d5842328a89f11175dfbec7ca7cf148c7fdd0030d1747cff7df7f",
+          "report_sha256": "f827eb924d964d075f8e319c1b94894656781015db39e9be96522117edbcd8c8",
+          "matches": {
+            "Critical": 0,
+            "High": 1,
+            "Medium": 1,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 8
+          }
+        },
+        "arm64": {
+          "manifest": "sha256:193867ac55dfad793268c74d2efa1455612d166b1692e88c87f93db4f0dcca0a",
+          "report_sha256": "7f94d96ef01e54f80ede088b46f40ce0041c9aeba38dd54b63c0112cdbd8663a",
+          "matches": {
+            "Critical": 0,
+            "High": 1,
+            "Medium": 1,
+            "Low": 0,
+            "Negligible": 0,
+            "Unknown": 8
+          }
+        }
+      },
+      "blocking_advisories": {
+        "github.com/blakesmith/ar@v0.0.0-20190502131153-809d4375e1fb": [
+          "High GHSA-8r27-mm5g-38ww"
+        ]
+      }
+    }
+  }
+}

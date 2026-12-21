@@ -1,0 +1,5 @@
+<clickhouse>
+    <!-- The QW entrypoint adds the named user to upstream users.xml.
+         Never expose the built-in passwordless account, even on loopback. -->
+    <users><default remove="remove"/></users>
+</clickhouse>

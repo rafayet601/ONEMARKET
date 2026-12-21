@@ -1,0 +1,5 @@
+# Embedded ClickHouse for macOS arm64 and Linux x86_64. Raw SQL needs
+# neither dataframe package. Use --no-deps --only-binary=:all: --require-hashes.
+chdb-core==26.11.1 \
+    --hash=sha256:ba0a0575bc303b948e5b90a1ec1f1ae826cc1a96ea3c69f1a1f49882863816f6 \
+    --hash=sha256:e24887b441f980f31b62d72b9894901ec756335af5ff7191ab17de368e57ff16

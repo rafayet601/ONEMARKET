@@ -1,0 +1,512 @@
+{
+  "canceled_units": 50,
+  "commands": 16,
+  "events": [
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e01-7001-ac6a-ad678cc6f2e2",
+      "event_id": "01a26868-5e01-7001-86b6-e0fb5d6be123",
+      "occurred_at": "2026-12-12T04:00:00.001000000Z",
+      "payload": {
+        "command_id": 1,
+        "order_id": 1,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 1
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e02-7002-93d8-d5efeb440dfd",
+      "event_id": "01a26868-5e02-7002-915c-1d5bba95a6c4",
+      "occurred_at": "2026-12-12T04:00:00.002000000Z",
+      "payload": {
+        "command_id": 2,
+        "order_id": 2,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 2
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e03-7003-a5cd-3499160beb85",
+      "event_id": "01a26868-5e03-7003-bcb7-14f41cb15ccb",
+      "occurred_at": "2026-12-12T04:00:00.003000000Z",
+      "payload": {
+        "command_id": 3,
+        "order_id": 3,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 3
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e04-7004-b00f-ad85168c35de",
+      "event_id": "01a26868-5e04-7004-a1c9-f1ae9e06a57a",
+      "occurred_at": "2026-12-12T04:00:00.004000000Z",
+      "payload": {
+        "command_id": 4,
+        "order_id": 4,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 4
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e04-7004-b00f-ad85168c35de",
+      "event_id": "01a26868-5e04-7005-8e73-a9431098ab0c",
+      "occurred_at": "2026-12-12T04:00:00.004000000Z",
+      "payload": {
+        "buy_order_id": "O-4",
+        "instrument_id": 123456,
+        "price_ticks": 1000,
+        "qty_units": 60,
+        "sell_order_id": "O-2",
+        "trade_id": "SIM-5"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.trade.executed.v1",
+      "source": "exchange-sim",
+      "source_seq": 5
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e04-7004-b00f-ad85168c35de",
+      "event_id": "01a26868-5e04-7006-8606-e75847f0eb80",
+      "occurred_at": "2026-12-12T04:00:00.004000000Z",
+      "payload": {
+        "buy_order_id": "O-4",
+        "instrument_id": 123456,
+        "price_ticks": 1000,
+        "qty_units": 20,
+        "sell_order_id": "O-3",
+        "trade_id": "SIM-6"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.trade.executed.v1",
+      "source": "exchange-sim",
+      "source_seq": 6
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e05-7005-8a94-a94bc49241b2",
+      "event_id": "01a26868-5e05-7007-928c-4ef9abddc013",
+      "occurred_at": "2026-12-12T04:00:00.005000000Z",
+      "payload": {
+        "command_id": 4,
+        "order_id": 4,
+        "status": "DUPLICATE"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 7
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e06-7006-9977-f074610e0df3",
+      "event_id": "01a26868-5e06-7008-b16a-6a1682a5621b",
+      "occurred_at": "2026-12-12T04:00:00.006000000Z",
+      "payload": {
+        "command_id": 4,
+        "order_id": 4,
+        "status": "ID_CONFLICT"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 8
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e07-7007-ac65-1cc9106c21fc",
+      "event_id": "01a26868-5e07-7009-981f-74b9fcd37318",
+      "occurred_at": "2026-12-12T04:00:00.007000000Z",
+      "payload": {
+        "command_id": 5,
+        "order_id": 1,
+        "status": "REPLACED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 9
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e08-7008-b60b-1bf6b5a0d26c",
+      "event_id": "01a26868-5e08-700a-83a0-c2a46e5b9007",
+      "occurred_at": "2026-12-12T04:00:00.008000000Z",
+      "payload": {
+        "command_id": 6,
+        "order_id": 5,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 10
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e08-7008-b60b-1bf6b5a0d26c",
+      "event_id": "01a26868-5e08-700b-bca4-6e8ec41cca96",
+      "occurred_at": "2026-12-12T04:00:00.008000000Z",
+      "payload": {
+        "buy_order_id": "O-5",
+        "instrument_id": 123456,
+        "price_ticks": 1000,
+        "qty_units": 30,
+        "sell_order_id": "O-3",
+        "trade_id": "SIM-11"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.trade.executed.v1",
+      "source": "exchange-sim",
+      "source_seq": 11
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e08-7008-b60b-1bf6b5a0d26c",
+      "event_id": "01a26868-5e08-700c-8237-e140010f8609",
+      "occurred_at": "2026-12-12T04:00:00.008000000Z",
+      "payload": {
+        "buy_order_id": "O-5",
+        "instrument_id": 123456,
+        "price_ticks": 1000,
+        "qty_units": 10,
+        "sell_order_id": "O-1",
+        "trade_id": "SIM-12"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.trade.executed.v1",
+      "source": "exchange-sim",
+      "source_seq": 12
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e09-7009-8bf7-2cb70d8e7aa3",
+      "event_id": "01a26868-5e09-700d-a48f-dd74d7dd349c",
+      "occurred_at": "2026-12-12T04:00:00.009000000Z",
+      "payload": {
+        "command_id": 7,
+        "order_id": 1,
+        "status": "CANCELED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 13
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e0a-700a-bbf0-2a7fcb377196",
+      "event_id": "01a26868-5e0a-700e-9e9d-5692976ca782",
+      "occurred_at": "2026-12-12T04:00:00.010000000Z",
+      "payload": {
+        "command_id": 8,
+        "order_id": 6,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 14
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e0b-700b-bd99-3f56e8dba4cf",
+      "event_id": "01a26868-5e0b-700f-aa85-cd36b122921e",
+      "occurred_at": "2026-12-12T04:00:00.011000000Z",
+      "payload": {
+        "command_id": 9,
+        "order_id": 6,
+        "status": "PRICE_REJECT"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 15
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e0c-700c-b765-3d1018dd008f",
+      "event_id": "01a26868-5e0c-7010-90fe-5dfdc57353e5",
+      "occurred_at": "2026-12-12T04:00:00.012000000Z",
+      "payload": {
+        "command_id": 10,
+        "order_id": 7,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 16
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e0c-700c-b765-3d1018dd008f",
+      "event_id": "01a26868-5e0c-7011-ab96-a9dfba6cea47",
+      "occurred_at": "2026-12-12T04:00:00.012000000Z",
+      "payload": {
+        "buy_order_id": "O-6",
+        "instrument_id": 123456,
+        "price_ticks": 995,
+        "qty_units": 20,
+        "sell_order_id": "O-7",
+        "trade_id": "SIM-17"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.trade.executed.v1",
+      "source": "exchange-sim",
+      "source_seq": 17
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e0d-700d-899e-776b2673c96d",
+      "event_id": "01a26868-5e0d-7012-9a05-19d09dc90ff6",
+      "occurred_at": "2026-12-12T04:00:00.013000000Z",
+      "payload": {
+        "command_id": 11,
+        "order_id": 8,
+        "status": "PRICE_REJECT"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 18
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e0e-700e-8549-4adad5c713e3",
+      "event_id": "01a26868-5e0e-7013-8a9e-1b9612ccb23b",
+      "occurred_at": "2026-12-12T04:00:00.014000000Z",
+      "payload": {
+        "command_id": 12,
+        "order_id": 9,
+        "status": "QTY_REJECT"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 19
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e0f-700f-9416-487d617c49b3",
+      "event_id": "01a26868-5e0f-7014-9747-10142dc080f8",
+      "occurred_at": "2026-12-12T04:00:00.015000000Z",
+      "payload": {
+        "command_id": 13,
+        "order_id": 2,
+        "status": "NOT_OPEN"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 20
+    },
+    {
+      "business_date": "2026-12-12",
+      "correlation_id": "01a26868-5e10-7010-8843-d278c18234a3",
+      "event_id": "01a26868-5e10-7015-8a0b-bb1a3a963f42",
+      "occurred_at": "2026-12-12T04:00:00.016000000Z",
+      "payload": {
+        "command_id": 14,
+        "order_id": 10,
+        "status": "ACCEPTED"
+      },
+      "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+      "schema": "onemarket.sim.outcome.v1",
+      "source": "exchange-sim",
+      "source_seq": 21
+    }
+  ],
+  "executed_units": 140,
+  "journal_hash": "ac142724a2001cf563a9b89edbf376aedcf6c7deb996be8f3c1a369a85afd605",
+  "label": "SYNTHETIC_REFERENCE",
+  "records": 38,
+  "resting_units": 60,
+  "state": {
+    "canceled_units": 50,
+    "executed_units": 140,
+    "last_local_seq": 38,
+    "last_logical_time_ns": 1797048000016000000,
+    "next_source_seq": 22,
+    "orders": [
+      {
+        "buy": false,
+        "order_id": 1,
+        "price_ticks": 1000,
+        "priority": 5,
+        "qty_units": 0
+      },
+      {
+        "buy": false,
+        "order_id": 2,
+        "price_ticks": 1000,
+        "priority": 2,
+        "qty_units": 0
+      },
+      {
+        "buy": false,
+        "order_id": 3,
+        "price_ticks": 1000,
+        "priority": 3,
+        "qty_units": 0
+      },
+      {
+        "buy": true,
+        "order_id": 4,
+        "price_ticks": 1010,
+        "priority": 4,
+        "qty_units": 0
+      },
+      {
+        "buy": true,
+        "order_id": 5,
+        "price_ticks": 1000,
+        "priority": 6,
+        "qty_units": 0
+      },
+      {
+        "buy": true,
+        "order_id": 6,
+        "price_ticks": 995,
+        "priority": 8,
+        "qty_units": 10
+      },
+      {
+        "buy": false,
+        "order_id": 7,
+        "price_ticks": 990,
+        "priority": 10,
+        "qty_units": 0
+      },
+      {
+        "buy": false,
+        "order_id": 10,
+        "price_ticks": 1010,
+        "priority": 14,
+        "qty_units": 50
+      }
+    ],
+    "schema": "onemarket.sim.state.v1",
+    "seen": [
+      {
+        "action": "SELL",
+        "command_id": 1,
+        "order_id": 1,
+        "price_ticks": 1010,
+        "qty_units": 40
+      },
+      {
+        "action": "SELL",
+        "command_id": 2,
+        "order_id": 2,
+        "price_ticks": 1000,
+        "qty_units": 60
+      },
+      {
+        "action": "SELL",
+        "command_id": 3,
+        "order_id": 3,
+        "price_ticks": 1000,
+        "qty_units": 50
+      },
+      {
+        "action": "BUY",
+        "command_id": 4,
+        "order_id": 4,
+        "price_ticks": 1010,
+        "qty_units": 80
+      },
+      {
+        "action": "REPLACE",
+        "command_id": 5,
+        "order_id": 1,
+        "price_ticks": 1000,
+        "qty_units": 20
+      },
+      {
+        "action": "BUY",
+        "command_id": 6,
+        "order_id": 5,
+        "price_ticks": 1000,
+        "qty_units": 40
+      },
+      {
+        "action": "CANCEL",
+        "command_id": 7,
+        "order_id": 1,
+        "price_ticks": 0,
+        "qty_units": 0
+      },
+      {
+        "action": "BUY",
+        "command_id": 8,
+        "order_id": 6,
+        "price_ticks": 995,
+        "qty_units": 30
+      },
+      {
+        "action": "REPLACE",
+        "command_id": 9,
+        "order_id": 6,
+        "price_ticks": 999,
+        "qty_units": 50
+      },
+      {
+        "action": "SELL",
+        "command_id": 10,
+        "order_id": 7,
+        "price_ticks": 990,
+        "qty_units": 20
+      },
+      {
+        "action": "SELL",
+        "command_id": 11,
+        "order_id": 8,
+        "price_ticks": 20005,
+        "qty_units": 10
+      },
+      {
+        "action": "SELL",
+        "command_id": 12,
+        "order_id": 9,
+        "price_ticks": 1000,
+        "qty_units": 7
+      },
+      {
+        "action": "CANCEL",
+        "command_id": 13,
+        "order_id": 2,
+        "price_ticks": 0,
+        "qty_units": 0
+      },
+      {
+        "action": "SELL",
+        "command_id": 14,
+        "order_id": 10,
+        "price_ticks": 1010,
+        "qty_units": 50
+      }
+    ],
+    "submitted_units": 390,
+    "trades": 5
+  },
+  "state_hash": "ed06af386d3ff6b99f1c3ea0ed4d59431e6870c93d807c1e7bd8ef6667ba8f04",
+  "submitted_units": 390,
+  "trades": 5
+}

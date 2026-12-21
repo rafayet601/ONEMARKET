@@ -1,0 +1,375 @@
+{
+  "cases": {
+    "candles_15m": {
+      "offered_per_trial": 720,
+      "requests_sha256": "7ca7cd7ec3fd1d692e9133f31929159b1e931b93dd7dcdbeb696dbc809589dff",
+      "responses_sha256": "828ac0cee224aa65ddf30f9b5918c638371e362d128ceec620d0e559d156851a",
+      "summary": {
+        "current": {
+          "achieved_per_s": 36584,
+          "completed": 3600,
+          "elapsed_ns": [
+            22064625,
+            18619375,
+            19095334,
+            19453875,
+            19170083
+          ],
+          "median_elapsed_ns": 19170083,
+          "offered": 3600,
+          "response_ns": {
+            "max": 22064625,
+            "p50": 9709459,
+            "p99": 20640125,
+            "p99.9": 21972042
+          },
+          "service_ns": {
+            "max": 244583,
+            "p50": 26666,
+            "p99": 48042,
+            "p99.9": 129709
+          }
+        },
+        "reference": {
+          "achieved_per_s": 14888,
+          "completed": 3600,
+          "elapsed_ns": [
+            46475833,
+            46387375,
+            46998208,
+            50865333,
+            51078208
+          ],
+          "median_elapsed_ns": 46998208,
+          "offered": 3600,
+          "response_ns": {
+            "max": 51078208,
+            "p50": 24108291,
+            "p99": 49566875,
+            "p99.9": 50865333
+          },
+          "service_ns": {
+            "max": 161250,
+            "p50": 67292,
+            "p99": 124750,
+            "p99.9": 138166
+          }
+        }
+      }
+    },
+    "candles_1m": {
+      "offered_per_trial": 720,
+      "requests_sha256": "7bb9038835dc5b854cd757ff19d20fbf73a917374932b7857b27d31d73e2d242",
+      "responses_sha256": "5885f86cb30d50dbcf16e042f57186c18fa45545d0c9e9edec014d694c847d3e",
+      "summary": {
+        "current": {
+          "achieved_per_s": 6907,
+          "completed": 3600,
+          "elapsed_ns": [
+            91332084,
+            90241708,
+            93441542,
+            99427500,
+            146696792
+          ],
+          "median_elapsed_ns": 93441542,
+          "offered": 3600,
+          "response_ns": {
+            "max": 146696792,
+            "p50": 50059042,
+            "p99": 141889750,
+            "p99.9": 146203209
+          },
+          "service_ns": {
+            "max": 18471416,
+            "p50": 130750,
+            "p99": 271375,
+            "p99.9": 2201166
+          }
+        },
+        "reference": {
+          "achieved_per_s": 3316,
+          "completed": 3600,
+          "elapsed_ns": [
+            219205875,
+            209996458,
+            212500625,
+            215351458,
+            228587958
+          ],
+          "median_elapsed_ns": 215351458,
+          "offered": 3600,
+          "response_ns": {
+            "max": 228587958,
+            "p50": 108065708,
+            "p99": 218037166,
+            "p99.9": 227366167
+          },
+          "service_ns": {
+            "max": 940291,
+            "p50": 298000,
+            "p99": 608958,
+            "p99.9": 893083
+          }
+        }
+      }
+    },
+    "candles_5m": {
+      "offered_per_trial": 720,
+      "requests_sha256": "bd79a3bf8e24575d829b103c1b521b7fe56256f88eb918c66b36e3fb02dd0d7c",
+      "responses_sha256": "d1bf99bfbc7cc253f4c8e6bbe199cdcb98f375b1885b321f44d892b22db46075",
+      "summary": {
+        "current": {
+          "achieved_per_s": 24069,
+          "completed": 3600,
+          "elapsed_ns": [
+            29293667,
+            29076375,
+            30528125,
+            31865084,
+            28800959
+          ],
+          "median_elapsed_ns": 29293667,
+          "offered": 3600,
+          "response_ns": {
+            "max": 31865084,
+            "p50": 14829917,
+            "p99": 30385750,
+            "p99.9": 31708542
+          },
+          "service_ns": {
+            "max": 220542,
+            "p50": 41125,
+            "p99": 68000,
+            "p99.9": 133917
+          }
+        },
+        "reference": {
+          "achieved_per_s": 9674,
+          "completed": 3600,
+          "elapsed_ns": [
+            70828917,
+            70946167,
+            71357333,
+            77607417,
+            81375208
+          ],
+          "median_elapsed_ns": 71357333,
+          "offered": 3600,
+          "response_ns": {
+            "max": 81375208,
+            "p50": 37432792,
+            "p99": 77246042,
+            "p99.9": 80932250
+          },
+          "service_ns": {
+            "max": 391042,
+            "p50": 103000,
+            "p99": 207250,
+            "p99.9": 272209
+          }
+        }
+      }
+    },
+    "quotes5": {
+      "offered_per_trial": 720,
+      "requests_sha256": "a977d73758f283b870f4a28a790316593fac920bebc50e2f872e4401c03b43e5",
+      "responses_sha256": "91c7673cc4f4faf54a71f5fafee9f088c9b6da37ac4ac3620fdbf08c9b60eafe",
+      "summary": {
+        "current": {
+          "achieved_per_s": 40559,
+          "completed": 3600,
+          "elapsed_ns": [
+            16597500,
+            16160625,
+            16059708,
+            17796042,
+            22144833
+          ],
+          "median_elapsed_ns": 16597500,
+          "offered": 3600,
+          "response_ns": {
+            "max": 22144833,
+            "p50": 8760833,
+            "p99": 21217458,
+            "p99.9": 22059250
+          },
+          "service_ns": {
+            "max": 1617666,
+            "p50": 22750,
+            "p99": 37208,
+            "p99.9": 161625
+          }
+        },
+        "reference": {
+          "achieved_per_s": 5782,
+          "completed": 3600,
+          "elapsed_ns": [
+            124285458,
+            119224459,
+            122436375,
+            120960708,
+            135625042
+          ],
+          "median_elapsed_ns": 122436375,
+          "offered": 3600,
+          "response_ns": {
+            "max": 135625042,
+            "p50": 63171958,
+            "p99": 128895000,
+            "p99.9": 134963042
+          },
+          "service_ns": {
+            "max": 1145834,
+            "p50": 169916,
+            "p99": 347542,
+            "p99.9": 559750
+          }
+        }
+      }
+    },
+    "updates5_limit1": {
+      "offered_per_trial": 720,
+      "requests_sha256": "f64b9dc823514138234e55c8c8e624883f5fce091e23da16ab2ca2338c399e7d",
+      "responses_sha256": "5052c381c7ddcd500c9fd3553746934a9f271d5162e92bd15722497a33711e99",
+      "summary": {
+        "current": {
+          "achieved_per_s": 33898,
+          "completed": 3600,
+          "elapsed_ns": [
+            26149584,
+            19235666,
+            19331667,
+            20727250,
+            20754083
+          ],
+          "median_elapsed_ns": 20727250,
+          "offered": 3600,
+          "response_ns": {
+            "max": 26149584,
+            "p50": 10864375,
+            "p99": 25094209,
+            "p99.9": 26060917
+          },
+          "service_ns": {
+            "max": 531041,
+            "p50": 27375,
+            "p99": 73875,
+            "p99.9": 235208
+          }
+        },
+        "reference": {
+          "achieved_per_s": 34311,
+          "completed": 3600,
+          "elapsed_ns": [
+            20062417,
+            19955666,
+            20116333,
+            21582000,
+            23204250
+          ],
+          "median_elapsed_ns": 20116333,
+          "offered": 3600,
+          "response_ns": {
+            "max": 23204250,
+            "p50": 10591375,
+            "p99": 22198792,
+            "p99.9": 23121708
+          },
+          "service_ns": {
+            "max": 84791,
+            "p50": 27667,
+            "p99": 38459,
+            "p99.9": 52834
+          }
+        }
+      }
+    }
+  },
+  "environment": "SIM",
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "arm",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "python": "3.9.6",
+    "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+    "ram_bytes": "unknown",
+    "ram_speed": "unknown",
+    "topology": "Single local Python reader, no HTTP or socket"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "market_head": "9769021822ad7bff7256425d5639d59b32faef8a70e6685a15d7649811f64f26",
+  "method": "Reverse reader order each pair. Separate Replay construction on one verified recording. Warm every eleventh request, then offer all 720 at once. Service spans get and encode. Response includes waiting from batch start. Nearest-rank tails pool all trials per reader. Hash 4-byte big-endian length-prefixed replies outside the timer. No live capacity claim.",
+  "pairs": 5,
+  "schema": "onemarket.sim.api-benchmark.v1",
+  "source_sha256": {
+    "benchmark": "e508ae5ce385bbd441a1f3d1a5c032f85f0c77c90295aa20f3df5d418bd38df4",
+    "current": "d34695d1bafef53626512fae317bb38e05a7ca29ee7c4560f3fcf2e9968d7d3f",
+    "reference": "fdb055297a23beb0277ebe56bb39423a58c81854d20b3c487f440086b3126aea"
+  },
+  "starts": [
+    {
+      "constructor_ns": 10303792,
+      "mode": "current",
+      "pair": 1
+    },
+    {
+      "constructor_ns": 7516958,
+      "mode": "reference",
+      "pair": 1
+    },
+    {
+      "constructor_ns": 6945208,
+      "mode": "reference",
+      "pair": 2
+    },
+    {
+      "constructor_ns": 10133042,
+      "mode": "current",
+      "pair": 2
+    },
+    {
+      "constructor_ns": 12504541,
+      "mode": "current",
+      "pair": 3
+    },
+    {
+      "constructor_ns": 6803750,
+      "mode": "reference",
+      "pair": 3
+    },
+    {
+      "constructor_ns": 6928917,
+      "mode": "reference",
+      "pair": 4
+    },
+    {
+      "constructor_ns": 11161500,
+      "mode": "current",
+      "pair": 4
+    },
+    {
+      "constructor_ns": 10520458,
+      "mode": "current",
+      "pair": 5
+    },
+    {
+      "constructor_ns": 7200167,
+      "mode": "reference",
+      "pair": 5
+    }
+  ],
+  "tape_sha256": "95f15b6a083fe041fe83e296a8bfec0531d634fb289b1c71e4b1ba000ea5f4f4",
+  "timestamp": "2026-12-16T07:36:51.538596+00:00"
+}

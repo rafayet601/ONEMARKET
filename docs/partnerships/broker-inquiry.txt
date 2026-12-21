@@ -1,0 +1,18 @@
+To: [Approved contact]
+Subject: Market data recovery demo using five synthetic stocks
+
+Dear [Team],
+
+When a price stops moving in a watchlist, how can a support team tell
+whether trading is quiet or the data feed has stalled?
+
+I would like to demonstrate this in OneMarket. In a 20-minute screen share,
+we can interrupt a synthetic feed, recover missing updates and compare
+the chart and volume with an uninterrupted replay. The demo runs offline
+and requires no customer data or access to your systems.
+
+Would your technical lead be interested in reviewing one support scenario?
+
+Kind regards,
+[Sender name]
+OneMarket

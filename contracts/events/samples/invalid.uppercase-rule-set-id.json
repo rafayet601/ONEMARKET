@@ -1,0 +1,18 @@
+{
+  "schema": "onemarket.trade.executed.v1",
+  "event_id": "01a26868-5e7b-72d9-8278-ef6a8ae92cdb",
+  "source": "exchange-sim",
+  "source_seq": 918233,
+  "business_date": "2026-12-12",
+  "occurred_at": "2026-12-12T04:00:00.123456789Z",
+  "rule_set_id": "sha256:E9B2AB65115D2B28F0C4A78B25CB3976EDFF407747FA4C8522D02B9CF8D89AAE",
+  "correlation_id": "01a26868-5e7a-713b-a7d8-c6371509a893",
+  "payload": {
+    "trade_id": "SIM-8871",
+    "instrument_id": 123456,
+    "buy_order_id": "E-201",
+    "sell_order_id": "E-198",
+    "price_ticks": 10425,
+    "qty_units": 500
+  }
+}

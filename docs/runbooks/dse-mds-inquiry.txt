@@ -1,0 +1,23 @@
+To: [Approved market data contact]
+Subject: Inquiry about real-time DSE market data access for OneMarket
+
+Dear DSE Market Operations Team,
+
+I am an independent developer building OneMarket, a read-only dashboard for Dhaka Stock Exchange equities. Could you recommend a DSE service that provides licensed real-time market data for private evaluation?
+
+OneMarket brings price charts, trading volume and recent trades into a single view. By flagging interruptions in the data feed, it could help investors distinguish a quiet market from a stale quote.
+
+The prototype currently uses simulated data. I would be the sole user during evaluation, with no order entry or public distribution.
+
+I would appreciate your guidance on four points.
+
+- What are the application steps and fees, and is broker sponsorship required?
+- Which feeds cover trades, best bids and offers, market depth and indices? What delay applies to each?
+- What licensing terms govern display, storage and replay? Would a future multi-user service require separate approval?
+- Could you share the API documentation, sample messages and procedures for recovering missed updates? Is a test account available?
+
+Thank you for your time. If another team handles market data licensing, I would appreciate an introduction.
+
+Kind regards,
+[Sender name]
+Independent Developer, OneMarket

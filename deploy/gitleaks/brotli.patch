@@ -1,0 +1,34 @@
+--- a/apps/gitleaks/melange.yaml
++++ b/apps/gitleaks/melange.yaml
+@@ -46,3 +46,5 @@
+       FLOOR="github.com/moby/sys/user@v0.4.1 golang.org/x/crypto@v0.60.0 golang.org/x/text@v0.44.0 golang.org/x/sys@v0.50.0 golang.org/x/net@v0.64.0 golang.org/x/sync@v0.25.0 github.com/nwaples/rardecode/v2@v2.2.0 github.com/ulikunitz/xz@v0.5.15 github.com/mholt/archives@v0.1.5 github.com/klauspost/compress@v1.20.2"
++      # GO-2026-6888. Check the final executable as well as go.mod.
++      FLOOR="$FLOOR github.com/andybalholm/brotli@v1.2.7"
+       MODS="$(echo "$FLOOR" | tr ' ' '\n' | cut -d@ -f1)"
+       # prints "<mod>@<floor> (<tag> has <ver>)" for every module below its floor
+@@ -69,3 +71,4 @@
+       if [ -n "$need" ]; then go get $need; fi
+       go mod tidy
++      go mod verify
+       go build -trimpath \
+@@ -77,3 +80,20 @@
+       bad="$(go version -m "${{targets.destdir}}/usr/bin/gitleaks" \
+         | awk '$1 == "dep" || $1 == "=>" { print $2, $3 }' | below_floor gitleaks)"
+       [ -z "$bad" ] || { echo "❌ 0-CVE float did not reach gitleaks:"; echo "$bad"; exit 1; }
++      # Require evidence for the three original flagged dependencies.
++      # Missing modules or a replacement require another source review.
++      go version -m "${{targets.destdir}}/usr/bin/gitleaks" | awk '
++        NR == 1 && NF >= 2 && $(NF-1) ~ /\/gitleaks:$/ && $NF ~ /^go1[.](0|[1-9][0-9]*)[.](0|[1-9][0-9]*)$/ {
++          split($NF, v, "[.]")
++          minor = v[2] + 0
++          patch = v[3] + 0
++          compiler = (minor == 26 && patch >= 12) ||
++                     (minor == 27 && patch >= 5) || minor > 27
++        }
++        $1 == "=>" || ($1 == "dep" && ++entries[$2] > 1) { exit 1 }
++        $1 == "dep" && $3 ~ /^v[0-9]+[.][0-9]+[.][0-9]+$/ { seen[$2]++ }
++        END {
++          if (!compiler) exit 1
++          if (seen["github.com/andybalholm/brotli"] != 1 || seen["github.com/klauspost/compress"] != 1 ||
++              seen["golang.org/x/text"] != 1) exit 1
++        }'

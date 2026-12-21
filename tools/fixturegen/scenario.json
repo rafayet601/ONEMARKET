@@ -1,0 +1,10 @@
+{
+  "master_seed": 20261212,
+  "business_date": "2026-12-12",
+  "start_time_ns": 1797048000123456789,
+  "instrument_id": 123456,
+  "min_price_ticks": 10000,
+  "max_price_ticks": 10500,
+  "max_qty_units": 500,
+  "rule_set_id": "sha256:e9b2ab65115d2b28f0c4a78b25cb3976edff407747fa4c8522d02b9cf8d89aae"
+}

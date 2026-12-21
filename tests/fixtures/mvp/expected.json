@@ -1,0 +1,63 @@
+{
+  "access": {
+    "analytics": {
+      "applications": 1,
+      "approved_stages": 5,
+      "onboarding_seconds": 600,
+      "tracking_requests": 2,
+      "visible_requests": 2
+    },
+    "status_hash": "e91732b33bd2ca787e3759989029a5f163ea01e734c453bee11e83598c7717aa"
+  },
+  "broker_hash": "258c2d6524ca65f109438ba7b1d60ea850c0cbabf136e589054bf4b8d770ccab",
+  "business_date": "2026-12-15",
+  "client": {
+    "Cash": 41000,
+    "HeldCash": 0,
+    "HeldShares": 0,
+    "Shares": 60
+  },
+  "journal_hash": "fb0184fb43422579f38243f159d855a6ca86b5a793a4aae77183677b33563d95",
+  "label": "SYNTHETIC_REFERENCE",
+  "market": {
+    "exchange_hash": "c5d7ccb631927251961035beb5fdecbc91ef92009290b8f6514b757cf37812ae",
+    "feed_hash": "3f1fbdfb5702e916da0ea37b431a93fdf195a938834876e0ef96f8dd285e4772",
+    "journal_files": {
+      "0000000000000000.journal": "63d3166740de56fa0879aa5dfbe422e9b0cc6059fa8a17eb31dffc50a2389e1d",
+      "durable.mark": "8647a67d3cb2b898b754c2cfb80b81a03d0aeeceedd0ff2dcd3d0c8e31fe0807",
+      "snap-00000000000000000027.omsnap": "0361cb55d582acba3570f08f7e8a4097af7ded8cffec4f98bd93aab54fd0e307",
+      "snap-00000000000000000051.omsnap": "69867e41ee25836ba95e3d11c27c1b11b58f39e4c04a3ffb56a5c79ecbf5f4b5"
+    },
+    "manifest_hash": "0f7155bdfd96b12466da327f993b30ad42fa8eb6dc6f8bb9063fa535079b2357",
+    "records": 51,
+    "ticks": 21
+  },
+  "posttrade": {
+    "review": {
+      "action": "REVIEW_ONLY",
+      "cases_hash": "af61d7c13c4dbb3e47dd81cc5db3ee98fcfad20f60f6f8c0372a0f3d7099a33a",
+      "labels_hash": "005ec357a201a6e116c56e3bad7ef40d721f97966aa3fd4b76d5ef24216ddeb8",
+      "patterns": [
+        "WASH",
+        "SPOOFING",
+        "LAYERING",
+        "EXCESS_CANCEL"
+      ],
+      "review": "PENDING_HUMAN",
+      "rule_set_id": "sha256:0aaa8802ebe0251b0ee21d11b45b27e7dc68b53a3e63aecf346bf0eaa581ef3a"
+    },
+    "settled": 2,
+    "state_hash": "ff86f512c5bcc1b317cd0273953f8019c59883f60a3b0f0ff3fdceda5da7ec0e"
+  },
+  "profile_hash": "bc71656232a44a960208cf5d60e0c4d3d9bd5999f35147cb9ea06335f1b653aa",
+  "publication": {
+    "languages": [
+      "en",
+      "bn"
+    ],
+    "source_hash": "4ff90f5cfba196234dcd0a7cab34f8e1bb1047b1e51b6f4b9bead4ce543171a3",
+    "versions": 2
+  },
+  "risk_rule": "sha256:d3926365ce1f5ad28d65711f09cea0b042b123bcf212dceb3cde9635582ebfa7",
+  "seed": 20261212
+}

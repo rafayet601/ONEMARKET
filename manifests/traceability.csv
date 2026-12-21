@@ -1,0 +1,23 @@
+requirement_id,statement,verification,milestone,test_path,status,suite,check,evidence
+REQ-AUTH-001,No production connectivity without written authorization,deployment-admission policy test,M6,tools/cert-harness/test_journey.py,REVIEW,acceptance,test_admission,docs/certification/M6-evidence.md
+REQ-DET-001,Deterministic journal/replay,golden state-hash test,M1,tests/chaos/simulator.py,REVIEW,cpp,Verified independent journal decoding,docs/certification/M6-evidence.md
+REQ-ORD-001,Monotonic source ordering,exchange ordering and bounded feed reorder,M3,tests/chaos/market_data.py,REVIEW,cpp,adjacent reorders,docs/certification/M6-evidence.md
+REQ-IDEM-001,Duplicate command never creates duplicate logical order,property/integration test,M2,go/oms/session_test.go,REVIEW,go,TestPropertyRetry,docs/certification/M6-evidence.md
+REQ-RISK-001,Exposure-increasing order cannot bypass risk,negative bypass test,M2,go/oms/batch_test.go,REVIEW,go,TestGatewayRejects,docs/certification/M6-evidence.md
+REQ-MD-001,Gapped book cannot be used as valid,packet-loss recovery test,M3,tests/chaos/market_data.py,REVIEW,cpp,loss intervals,docs/certification/M6-evidence.md
+REQ-SET-001,Every execution has one settlement disposition,EOD reconciliation,M4,go/posttrade/replay_test.go,REVIEW,go,TestGoldenReports,docs/certification/M6-evidence.md
+REQ-ONB-001,Partner approval needs authoritative evidence,workflow negative tests,M5,go/onboarding_mock/workflow_test.go,REVIEW,go,TestPropertyApprovalRequiresAllCallbacks,docs/certification/M6-evidence.md
+REQ-DISC-001,Original filing immutable and amendments linked,version/storage test,M5,go/disclosure_mock/filing_test.go,REVIEW,go,TestSignedPublicationAndLineage,docs/certification/M6-evidence.md
+REQ-PROD-001,Product activation requires approval artifact,admission-policy test,DEFERRED,tools/cert-harness/test_journey.py,BLOCKED,acceptance,test_no_activation,docs/certification/M6-evidence.md
+REQ-SC-001,Every release has signed provenance/SBOM,CI policy,M0,docs/incidents/STOPLINE-1.md,STOP-LINE,incident,STOP-LINE 1,docs/incidents/STOPLINE-2.md
+REQ-DR-001,Old writer fenced before DR promotion,DR game day,DEFERRED,tools/recovery/test_replica.py,BLOCKED-STAKEHOLDER,replica,test_recover_without_primary_and_fence_after_failback,docs/architecture/replica-drill.md
+RI-01,Cash reservations stay within resources,Synthetic regression,M2,go/oms/session_test.go,REVIEW,go,TestPropertyRetry,docs/certification/M6-evidence.md
+RI-02,Securities reservations stay within holdings,Synthetic regression,M2,go/oms/session_test.go,REVIEW,go,TestNoBypass,docs/certification/M6-evidence.md
+RI-03,Tick lot and price checks use versioned rules,Synthetic regression,M2,go/oms/session_test.go,REVIEW,go,TestNoBypass,docs/certification/M6-evidence.md
+RI-04,Member account instrument and session enabled,Synthetic regression,M2,go/oms/session_test.go,REVIEW,go,TestNoBypass,docs/certification/M6-evidence.md
+RI-05,Kill switch blocks exposure,Synthetic regression,M2,go/oms/batch_test.go,REVIEW,go,TestPropertyRisk,docs/certification/M6-evidence.md
+RI-06,Deterministic self-trade prevention,Synthetic regression,M2,go/oms/session_test.go,REVIEW,go,TestNoBypass,docs/certification/M6-evidence.md
+RI-07,Cash and quantity conserved across order lifecycle,Synthetic regression,M2,go/oms/batch_test.go,REVIEW,go,TestPropertyInvariants,docs/certification/M6-evidence.md
+RI-08,Historical data cannot drive automation,Synthetic regression,M2,go/oms/batch_test.go,REVIEW,go,TestHistoricalBatchCannotAutomate,docs/certification/M6-evidence.md
+RI-09,Pinned draft rules immutable during replay,Synthetic regression,M4,go/posttrade/replay_test.go,REVIEW,go,TestRuleGates,docs/certification/M6-evidence.md
+RI-10,Surveillance produces evidence only,Synthetic regression,M4,go/posttrade/replay_test.go,REVIEW,go,TestLabeledReviewAndControls,docs/certification/M6-evidence.md

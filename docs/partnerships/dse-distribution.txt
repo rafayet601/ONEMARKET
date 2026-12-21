@@ -1,0 +1,24 @@
+To: [Approved market data contact]
+Subject: OneMarket inquiry about DSE equity data licensing and API distribution
+
+Dear DSE Market Operations Team,
+
+I am developing OneMarket, a read-only dashboard and API for Dhaka equities. The prototype uses simulated data to help brokers and software teams test watchlists and charts, distinguish quiet trading from a feed interruption and recover missed updates.
+
+Could you advise on eligibility and licensing for three separate uses?
+
+1. Private testing by me as the sole developer, with no external users.
+2. Deployment inside a licensed broker's environment for its staff, using the broker's own feed.
+3. Commercial distribution through OneMarket's API to third-party developers for their applications.
+
+Which uses are available for historical files, end-of-day updates, delayed quotes and real-time data? Your product page describes MDS as real-time, while the linked sheet describes delayed data. Could you confirm the update frequency and delay for each service?
+
+For API distribution, may customers display quotes, process data automatically, retain and replay history, or publish derived price bars? What subscriber agreements and reporting would DSE require?
+
+Could you share the application process, any incorporation or broker sponsorship requirements, and an indicative quote covering setup, minimum commitments and per-user fees? I would also welcome technical documentation, sample messages and instructions for obtaining test access.
+
+If another team or an authorized distributor handles these requests, I would welcome an introduction.
+
+Kind regards,
+[Sender name]
+Independent Developer, OneMarket

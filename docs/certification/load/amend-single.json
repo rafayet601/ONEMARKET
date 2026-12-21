@@ -1,0 +1,41 @@
+{
+  "binaries": {
+    "continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+    "risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+    "sessionctl": "cbde447614109ecd2dbe21cfaf9f653b939302d3a3aa59f13a300c815df76f71"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "market": "9769021822ad7bff7256425d5639d59b32faef8a70e6685a15d7649811f64f26",
+  "result": {
+    "canceled": 512,
+    "chain_sha256": "b96a8aaa740097e8a7a606c9621fc734ab172baf4f0bffb9cddc920f08ccfec8",
+    "changed": 508,
+    "denied": 1,
+    "full_head": "db232d71bfe966a20c8a8ee29caacf05a4244014ba42fc56db1a38d71857a761",
+    "halted_head": "16039077682829020cb1a96486efd5ea25b792c23c50cbb5df2f2897cbb404d3",
+    "posted": 512,
+    "receipts": 1023,
+    "refused": 2,
+    "released_minor": 2329400,
+    "working_head": "ab3b4b583a598b3d333f761317ed5e434615d29477c4b74ce1ec839c32c3859f",
+    "working_hold_minor": 2329400
+  },
+  "runs_ns": [
+    {
+      "halt_512": 46946667,
+      "post_512": 7570269459,
+      "replace_508": 10199796375,
+      "restart_halted": 8904094209,
+      "restart_working": 8406529167
+    },
+    {
+      "halt_512": 52193625,
+      "post_512": 6246354375,
+      "replace_508": 11083161542,
+      "restart_halted": 9198244000,
+      "restart_working": 12668602417
+    }
+  ],
+  "schema": "onemarket.sim.desk-capacity.v1"
+}

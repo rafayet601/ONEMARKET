@@ -1,0 +1,2675 @@
+{
+ "phase": "SIMULATOR_ONLY",
+ "environment_ceiling": "SIM",
+ "tasks": {
+  "P00-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/architecture/baseline-inventory.md",
+    "docs/threat-model/threat-model.md"
+   ],
+   "notes": "Inventory now includes external interfaces and current owners. Engineering review and human acceptance pending."
+  },
+  "P00-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/scripts/gen_backlog.py",
+    "tools/scripts/inventory.py",
+    "docs/architecture/baseline-inventory.md",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Read-only inventory validation checks the context map, register, generated task defaults and live evidence. Independent review and human acceptance pending."
+  },
+  "P00-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/scripts/tests/test_inventory.py",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Gate lifecycle and regeneration tests passed for the simulator plan. Independent review and human acceptance pending."
+  },
+  "P00-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/scripts/tests/test_inventory.py",
+    "tools/scripts/gen_backlog.py",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Temporary checkout rejects inconsistent interfaces, missing gate owners, invalid ledger entries and changed production access. Independent review and human acceptance pending."
+  },
+  "P00-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/local-dev.md",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Reproduction and manual reconciliation documented. Independent review and human acceptance pending."
+  },
+  "P00-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0002-event-envelope-and-identifiers.md",
+    "adr/ADR-0003-fixed-point-money-price-quantity.md",
+    "adr/ADR-0004-effective-dated-rule-sets.md",
+    "adr/ADR-0005-determinism-journal-and-replay.md",
+    "contracts/events/test-vectors/",
+    "contracts/events/envelope.v1.schema.json",
+    "docs/threat-model/threat-model.md"
+   ],
+   "notes": "Security review: ADR-0001..0003 pass with changes; ADR-0004/0005 changes requested (F-01, F-02, F-12, F-19). Not ready for acceptance. User decision 2026-12-13 for the ADR-0004 revision: in SIM, SYNTHETIC_REFERENCE packs need one approver, either the user or chief-architect by delegation; ask the user when needed. Artifacts must record an agent approval as delegated, never as human. ADR acceptance stays with the user. ADR-0005 now proposes epoch and durable mark changes for F-01 and F-12. Re-review pending. ADR-0004 revised for F-02 and F-19. No approval or activation performed. Owner clarification in ba11e54: drafts may run offline under ADR-0004. A delegated architect cannot approve its own pack. The owner controls activation."
+  },
+  "P00-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/common/",
+    "tools/schemactl/",
+    "cpp/common/",
+    "tools/fixturegen/",
+    "tests/fixtures/duplicate-execution.json",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Five contract schemas and shared C++ and Go fixtures verified on the ba11e54 foundation. Independent review and human acceptance pending."
+  },
+  "P00-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/common/tests/",
+    "go/common/",
+    "tools/schemactl/fixture_test.go",
+    "tools/fixturegen/main_test.go",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Release, property, Go race and C++ sanitizer tests passed. Independent review and human acceptance pending."
+  },
+  "P00-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/scripts/tests/test_gen_contracts.py",
+    "tools/schemactl/testdata/gen_vectors.py",
+    "contracts/events/samples/",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Contract validator classified all 51 invalid samples. Generator checked the shared ADR examples and vectors. Independent review and human acceptance pending."
+  },
+  "P00-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/local-dev.md",
+    "contracts/events/README.md",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Contract generation and verification documented. Independent review and human acceptance pending."
+  },
+  "P00-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0006-supply-chain.md",
+    "docs/architecture/supply-chain.md",
+    "docs/threat-model/threat-model.md",
+    "docs/architecture/scanner-rebuild.md"
+   ],
+   "notes": "ADR-0006 Proposed. Security review of ADR-0006 and the two Go modules outstanding. CI has never run, so REQ-SC-001 is unproven. Acceptance PENDING_HUMAN."
+  },
+  "P00-E03-T02": {
+   "status": "STOP-LINE",
+   "evidence": [
+    "docs/incidents/STOPLINE-1.md",
+    "tools/scripts/vuln_scan.sh",
+    ".github/workflows/ci.yml",
+    "docs/architecture/image-remediation.md",
+    "deploy/scan-candidates.yaml",
+    "docs/incidents/STOPLINE-2.md",
+    "docs/certification/image-review.json",
+    "deploy/tool-images.yaml",
+    "deploy/actionlint/Dockerfile",
+    "deploy/gitleaks/brotli.patch",
+    "tools/scripts/review_images.py",
+    "tools/scripts/review_kit.py",
+    "docs/runbooks/image-review-kit.md",
+    "deploy/grafana/Dockerfile",
+    "deploy/grafana/prepare.py",
+    "tools/scripts/tests/test_grafana_plugin.py",
+    "deploy/grafana/README.md",
+    "deploy/actionlint/check.py",
+    "deploy/gitleaks/prepare.py",
+    "tools/scripts/secret_controls.py",
+    "tools/scripts/publish_package.py",
+    "tests/integration/services_roundtrip.py",
+    "tools/scripts/image_scan.py",
+    "tools/scripts/tests/test_image_scan.py",
+    "tools/scripts/tests/test_review_images.py",
+    "docs/certification/M0-evidence.md",
+    "tools/scripts/scanner_rebuild.py",
+    "tools/scripts/tests/test_scanner_rebuild.py"
+   ],
+   "notes": "STOP-LINE 1 and 2. The proposed QuenchWorks Kafka 4.3.2 and PostgreSQL 17.12 images passed candidate severity checks on amd64 and arm64. Three service proposals and three quarantined tool candidates await independent verification. Grafana needs a signed Prometheus plugin and a new index. Actionlint needs a reviewed build. Both native scanner overrides are blocked. Independent review requires raw configuration and scanner database metadata for each platform. Both incidents, full scan, live compatibility and owner clearance remain open. The review kit checks exact recipe, patch and platform binary metadata for Syft and Grype. Independent review, real platform scans and clearance remain outstanding."
+  },
+  "P00-E03-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P00-E03-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P00-E03-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P00-E04-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/README.md",
+    "adr/ADR-0001-context-map-and-authority.md",
+    "adr/ADR-0002-event-envelope-and-identifiers.md",
+    "adr/ADR-0003-fixed-point-money-price-quantity.md",
+    "adr/ADR-0004-effective-dated-rule-sets.md",
+    "adr/ADR-0005-determinism-journal-and-replay.md",
+    "docs/architecture/context-map.md",
+    "docs/threat-model/threat-model.md"
+   ],
+   "notes": "F-05 history and guard checks ran against local history. No protected branch or remote verification. F-04 remains with the owner."
+  },
+  "P00-E04-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/scripts/check_adr_immutability.py",
+    "adr/README.md",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Local history and ADR index validation implemented. A required protected branch check remains external. Independent review and human acceptance pending."
+  },
+  "P00-E04-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/scripts/tests/test_adr_immutability.py",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "ADR grammar, numbering and history checks passed. Independent review and human acceptance pending."
+  },
+  "P00-E04-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/scripts/tests/test_adr_immutability.py",
+    ".claude/hooks/test_guard.py",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "Negative local Git and guard tests passed. No authenticated approval inferred. Independent review and human acceptance pending."
+  },
+  "P00-E04-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/README.md",
+    "docs/architecture/supply-chain.md",
+    "docs/certification/M0-evidence.md"
+   ],
+   "notes": "ADR process and evidence documented. Independent review and human acceptance pending."
+  },
+  "P00-E05-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0011-offline-certification.md",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P00-E05-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/policy.py",
+    "config/synthetic/mvp.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P00-E05-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P00-E05-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-results.json",
+    "docs/certification/M6-evidence.md",
+    "tools/scripts/pilot_evidence.py",
+    "tools/scripts/tests/test_pilot_evidence.py",
+    "tools/cert-harness/matrix.py",
+    "tools/cert-harness/test_matrix.py"
+   ],
+   "notes": "SIM certification verifies named tests and the six recovered states, journals and commit marks. Pilot evidence requires six separate checks. Human review and release remain pending."
+  },
+  "P00-E05-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/mvp.md",
+    "manifests/traceability.csv",
+    "docs/certification/M6-evidence.md",
+    "docs/runbooks/pilot-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P01-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0007-synthetic-exchange.md",
+    "docs/certification/M1-evidence.md",
+    "docs/architecture/sim-routing.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/exchange_sim/src/order_book.cpp",
+    "docs/certification/M1-evidence.md",
+    "cpp/bench/book_probe.cpp",
+    "docs/architecture/prototype-scale.md",
+    "cpp/exchange_sim/src/router.cpp",
+    "cpp/bench/sim_load.cpp"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/property/order_book_properties.cpp",
+    "docs/certification/M1-evidence.md",
+    "cpp/exchange_sim/src/book_test.cpp",
+    "cpp/exchange_sim/src/router_test.cpp",
+    "tests/chaos/load_probe.py",
+    "tools/scripts/compare_book.py",
+    "tools/scripts/tests/test_compare_book.py"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/simulator.py",
+    "docs/certification/M1-evidence.md",
+    "tests/fixtures/sim/multi.json",
+    "tests/fixtures/sim/multi-expected.json",
+    "tools/recovery/test_multi.py"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/exchange-sim.md",
+    "docs/certification/M1-evidence.md",
+    "docs/runbooks/load-and-recovery.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0007-synthetic-exchange.md",
+    "docs/certification/M1-evidence.md",
+    "docs/architecture/load-and-recovery.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/exchange_sim/src/main.cpp",
+    "docs/certification/M1-evidence.md",
+    "tools/scripts/run_multi.py",
+    "tools/scripts/bench_local.py"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/schemactl/fixture_test.go",
+    "docs/certification/M1-evidence.md",
+    "tools/scripts/tests/test_bench_local.py"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/simulator.py",
+    "docs/certification/M1-evidence.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/exchange-sim.md",
+    "docs/certification/M1-evidence.md",
+    "docs/certification/load-and-recovery.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0007-synthetic-exchange.md",
+    "docs/certification/M1-evidence.md",
+    "docs/architecture/journal-groups.md",
+    "docs/architecture/replica-drill.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E03-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/exchange_sim/src/journal.cpp",
+    "docs/certification/M1-evidence.md",
+    "tools/recovery/replica.py"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E03-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/simulator.py",
+    "docs/certification/M1-evidence.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E03-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/simulator.py",
+    "docs/certification/M1-evidence.md",
+    "tools/recovery/test_replica.py"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E03-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/exchange-sim.md",
+    "docs/certification/M1-evidence.md",
+    "docs/certification/load-and-recovery.md",
+    "docs/runbooks/load-and-recovery.md"
+   ],
+   "notes": "Offline synthetic profile. Required engineering reviews pending. No gate approval recorded."
+  },
+  "P01-E04-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "cpp/exchange_sim/src/order_book.hpp",
+    "cpp/exchange_sim/src/book_test.cpp"
+   ],
+   "notes": "Disabled adapter only. Licensed implementation blocked by U-001."
+  },
+  "P01-E04-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "cpp/exchange_sim/src/order_book.hpp",
+    "cpp/exchange_sim/src/book_test.cpp"
+   ],
+   "notes": "Disabled adapter only. Licensed implementation blocked by U-001."
+  },
+  "P01-E04-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "cpp/exchange_sim/src/order_book.hpp",
+    "cpp/exchange_sim/src/book_test.cpp"
+   ],
+   "notes": "Disabled adapter only. Licensed implementation blocked by U-001."
+  },
+  "P01-E04-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "cpp/exchange_sim/src/order_book.hpp",
+    "cpp/exchange_sim/src/book_test.cpp"
+   ],
+   "notes": "Disabled adapter only. Licensed implementation blocked by U-001."
+  },
+  "P01-E04-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "cpp/exchange_sim/src/order_book.hpp",
+    "cpp/exchange_sim/src/book_test.cpp"
+   ],
+   "notes": "Disabled adapter only. Licensed implementation blocked by U-001."
+  },
+  "P01-E05-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "adr/ADR-0011-offline-certification.md",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Full synthetic simulator harness exercised. U-002 blocks external vendor conformance and acceptance."
+  },
+  "P01-E05-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "tools/cert-harness/matrix.py",
+    "tools/cert-harness/campaign.py",
+    "tools/cert-harness/journey.py",
+    "cpp/bench/md_load.cpp",
+    "tools/scripts/bench_pipeline.py",
+    "manifests/traceability.csv",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Full synthetic simulator harness exercised. U-002 blocks external vendor conformance and acceptance."
+  },
+  "P01-E05-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "tools/cert-harness/test_matrix.py",
+    "tools/cert-harness/campaign.py",
+    "tests/chaos/md_load_probe.py",
+    "docs/certification/M6-benchmark.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Full synthetic simulator harness exercised. U-002 blocks external vendor conformance and acceptance."
+  },
+  "P01-E05-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-results.json",
+    "tools/cert-harness/test_matrix.py",
+    "tools/cert-harness/campaign.py",
+    "tests/chaos/md_load_probe.py",
+    "docs/certification/M6-benchmark.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Full synthetic simulator harness exercised. U-002 blocks external vendor conformance and acceptance."
+  },
+  "P01-E05-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "docs/runbooks/mvp.md",
+    "manifests/traceability.csv",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Full synthetic simulator harness exercised. U-002 blocks external vendor conformance and acceptance."
+  },
+  "P02-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/architecture/oms-session.md",
+    "docs/certification/M2-evidence.md",
+    "docs/architecture/order-amendment.md",
+    "docs/architecture/order-flow.md"
+   ],
+   "notes": "Synthetic OMS only. Includes the NEXA FIFO exercise and independent accounting tests. Review pending. No service rule activation or approval."
+  },
+  "P02-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/continuous.go",
+    "dashboard/flow.py",
+    "dashboard/flow.js",
+    "go/oms/continuous_execution.go"
+   ],
+   "notes": "Synthetic OMS only. Includes the NEXA FIFO exercise and independent accounting tests. Review pending. No service rule activation or approval."
+  },
+  "P02-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/continuous_amend_test.go",
+    "dashboard/test_flow.py",
+    "go/oms/continuous_execution_test.go"
+   ],
+   "notes": "Synthetic OMS only. Includes the NEXA FIFO exercise and independent accounting tests. Review pending. No service rule activation or approval."
+  },
+  "P02-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch_test.go",
+    "docs/certification/M2-evidence.md",
+    "dashboard/test_desk_crash.py",
+    "dashboard/test_flow_audit.py",
+    "dashboard/browser_check.js"
+   ],
+   "notes": "Synthetic OMS only. Includes the NEXA FIFO exercise and independent accounting tests. Review pending. No service rule activation or approval."
+  },
+  "P02-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/certification/M2-evidence.md",
+    "docs/runbooks/dashboard.md",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Synthetic OMS only. Includes the NEXA FIFO exercise and independent accounting tests. Review pending. No service rule activation or approval."
+  },
+  "P02-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/architecture/oms-session.md",
+    "docs/certification/M2-evidence.md",
+    "docs/architecture/order-amendment.md",
+    "docs/architecture/continuous-risk.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/continuous.go",
+    "go/oms/replay_risk.go"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/continuous_amend_test.go",
+    "go/oms/continuous_replay_gate_test.go"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch_test.go",
+    "docs/certification/M2-evidence.md",
+    "dashboard/test_amendment.py",
+    "dashboard/capacity.py",
+    "go/oms/continuous_replay_gate_test.go",
+    "dashboard/capacity_audit.py"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/certification/M2-evidence.md",
+    "docs/runbooks/load-and-recovery.md",
+    "docs/certification/continuous.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/architecture/oms-session.md",
+    "docs/certification/M2-evidence.md",
+    "docs/architecture/portfolio-stream.md",
+    "docs/architecture/archive-recovery.md",
+    "docs/architecture/continuous-book.md"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E03-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch.go",
+    "docs/certification/M2-evidence.md",
+    "tools/scripts/assess_scale.py",
+    "tests/fixtures/sim/scale-hashes.json",
+    "docs/architecture/journal-groups.md",
+    "go/oms/continuous.go",
+    "go/oms/continuous_stream.go",
+    "tools/sessionctl/main.go",
+    "go/internal/reference/archive.go",
+    "go/oms/continuous_execution.go"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E03-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/continuous_stream_test.go",
+    "go/internal/reference/archive_io_test.go",
+    "tools/scripts/tests/test_bench_stream.py",
+    "go/oms/continuous_execution_test.go",
+    "tools/sessionctl/replies_test.go"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E03-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/internal/reference/archive_recovery_test.go",
+    "tools/recovery/test_portfolio.py"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E03-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/certification/M2-evidence.md",
+    "tools/scripts/bench_stream.py",
+    "docs/certification/continuous.md",
+    "docs/certification/load/portfolio-stream.json"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P02-E04-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P02-E04-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch.go",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P02-E04-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P02-E04-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P02-E04-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P02-E05-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0011-offline-certification.md",
+    "docs/certification/M6-evidence.md",
+    "docs/architecture/desk-recovery.md",
+    "docs/architecture/feed-recovery.md",
+    "docs/architecture/order-amendment.md",
+    "docs/architecture/order-flow.md",
+    "docs/architecture/posttrade-recovery.md",
+    "docs/architecture/markets.md",
+    "docs/architecture/markets-view.md",
+    "docs/architecture/api-sandbox.md",
+    "docs/architecture/order-history.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P02-E05-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/journey.py",
+    "go/oms/load_probe_test.go",
+    "docs/certification/M6-evidence.md",
+    "dashboard/build.py",
+    "dashboard/index.html",
+    "dashboard/app.js",
+    "dashboard/style.css",
+    "dashboard/market.py",
+    "dashboard/practice.py",
+    "dashboard/evidence.py",
+    "dashboard/scenario.py",
+    "dashboard/drill.js",
+    "dashboard/storage.py",
+    "dashboard/recovery.py",
+    "dashboard/halt.py",
+    "dashboard/feed.py",
+    "dashboard/feed.js",
+    "dashboard/amend.js",
+    "dashboard/amendment.py",
+    "dashboard/flow.py",
+    "dashboard/flow.js",
+    "dashboard/markets.html",
+    "dashboard/markets.css",
+    "dashboard/markets_view.js",
+    "dashboard/markets_controller.js",
+    "dashboard/markets_page.py",
+    "dashboard/api_explorer.html",
+    "dashboard/api_explorer.js",
+    "dashboard/developer_api.py",
+    "dashboard/api_kit.py",
+    "dashboard/kit/demo.py",
+    "dashboard/order_history.js"
+   ],
+   "notes": "Reference replay resets feed and case selection independently of practice orders. The verified access and filing summaries omit private records. Engineering and human review pending."
+  },
+  "P02-E05-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "go/oms/load_probe_test.go",
+    "docs/certification/M6-evidence.md",
+    "dashboard/test_market.py",
+    "dashboard/test_app.js",
+    "dashboard/test_scenario.py",
+    "dashboard/test_benchmark.py",
+    "dashboard/test_halt.py",
+    "dashboard/test_feed.py",
+    "dashboard/test_amendment.py",
+    "dashboard/test_capacity.py",
+    "dashboard/test_flow.py",
+    "dashboard/test_receipt_timeline.py",
+    "dashboard/test_markets_page.py",
+    "dashboard/test_markets.js",
+    "dashboard/test_practice.py",
+    "dashboard/test_developer_api.py",
+    "dashboard/test_browser_check.py",
+    "dashboard/test_market_chart.js",
+    "dashboard/test_order_history.py",
+    "dashboard/test_order_inspector.js"
+   ],
+   "notes": "Regression tests cover swapped execution IDs, partial orders across replay resets and redaction of access and filing data. Final review pending."
+  },
+  "P02-E05-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-results.json",
+    "go/oms/load_probe_test.go",
+    "docs/certification/M6-evidence.md",
+    "dashboard/test_evidence.py",
+    "dashboard/test_practice.py",
+    "dashboard/test_cancel_all.py",
+    "dashboard/gateway_fixture.py",
+    "dashboard/browser_check.py",
+    "dashboard/browser_check.js",
+    "dashboard/test_browser_check.py",
+    "dashboard/test_recovery.py",
+    "dashboard/test_storage.py",
+    "dashboard/test_transport.py",
+    "dashboard/test_desk_crash.py",
+    "docs/certification/M3-evidence.md",
+    "dashboard/capacity.py",
+    "dashboard/capacity_audit.py",
+    "docs/certification/load/amend-single.json",
+    "docs/certification/load/amend-grouped.json",
+    "docs/certification/load/amend-replay-pairs.json",
+    "dashboard/test_flow_audit.py",
+    "dashboard/test_receipt_timeline.py",
+    "dashboard/markets_browser.js",
+    "dashboard/test_markets.js",
+    "dashboard/api_explorer_check.js",
+    "dashboard/test_api_kit.py",
+    "dashboard/test_market_chart.js",
+    "dashboard/browser_review.py",
+    "dashboard/test_browser_review.py"
+   ],
+   "notes": "Edge passed the order inspector, five-view replay reset, keyboard focus and Markets disconnect checks at five widths. Headless, loopback and physical touch checks remain open."
+  },
+  "P02-E05-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/mvp.md",
+    "manifests/traceability.csv",
+    "docs/certification/M6-evidence.md",
+    "docs/runbooks/dashboard.md",
+    "dashboard/benchmark.py",
+    "docs/certification/load/practice.json",
+    "docs/certification/continuous.md",
+    "docs/certification/load/retained.json",
+    "docs/runbooks/load-and-recovery.md",
+    "docs/runbooks/markets.md",
+    "docs/runbooks/developer-api.md",
+    "dashboard/kit/README.md"
+   ],
+   "notes": "Dashboard runbook covers a second reference walkthrough and the simulated access and filing summaries. Network loopback, headless CI and final reviews remain pending."
+  },
+  "P02-E06-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P02-E06-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P02-E06-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P02-E06-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P02-E06-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E01-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E01-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E01-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E01-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E01-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E02-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E02-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E02-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E02-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E02-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E03-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E03-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E03-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E03-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E03-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E04-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E04-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E04-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E04-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E04-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E05-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E05-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E05-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E05-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P03-E05-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P04-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0008-synthetic-market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/architecture/market-stream.md",
+    "docs/architecture/markets-transport.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/exchange_sim/src/main.cpp",
+    "contracts/events/onemarket.md.tick.v1.schema.json",
+    "docs/certification/M3-evidence.md",
+    "dashboard/market_stream.py",
+    "dashboard/markets_server.py",
+    "dashboard/requirements-markets.txt"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tools/schemactl/fixture_test.go",
+    "docs/certification/M3-evidence.md",
+    "dashboard/test_market_stream.py",
+    "dashboard/markets_server_test.py"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tests/integration/history.py",
+    "docs/certification/M3-evidence.md",
+    "dashboard/markets_server_test.py",
+    "dashboard/test_markets_page.py"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/runbooks/markets.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0008-synthetic-market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/architecture/feed-recovery.md",
+    "docs/architecture/markets.md",
+    "docs/architecture/market-stream.md",
+    "docs/architecture/api-sandbox.md",
+    "contracts/openapi/market-data.v1.yaml",
+    "docs/architecture/sandbox-access.md",
+    "docs/architecture/replay-readers.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/md_reconstructor/book.cpp",
+    "docs/certification/M3-evidence.md",
+    "cpp/md_reconstructor/main.cpp",
+    "dashboard/market_stream.py",
+    "dashboard/markets_controller.js",
+    "dashboard/developer_api.py",
+    "dashboard/markets_server.py",
+    "dashboard/sandbox_access.py",
+    "sdk/python/onemarket.py",
+    "dashboard/read_server.py"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "cpp/md_reconstructor/book_test.cpp",
+    "docs/certification/M3-evidence.md",
+    "dashboard/test_market_stream.py",
+    "dashboard/test_markets.js",
+    "dashboard/test_developer_api.py",
+    "dashboard/test_sandbox_access.py",
+    "dashboard/test_sdk.py",
+    "dashboard/test_read_server.py",
+    "dashboard/test_sdk_integrity.py",
+    "dashboard/test_replay_index.py"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tests/integration/history.py",
+    "docs/certification/M3-evidence.md",
+    "tools/replayctl/subscribers.py",
+    "dashboard/test_market_load.py",
+    "dashboard/bench_market_stream.py",
+    "docs/certification/load/markets.json",
+    "dashboard/markets_server_test.py",
+    "dashboard/test_markets.js",
+    "dashboard/check_api_contract.py",
+    "dashboard/test_sdk_http.py",
+    "dashboard/api_listener_test.py",
+    "dashboard/test_bench_api.py"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/runbooks/markets.md",
+    "docs/runbooks/developer-api.md",
+    "sdk/python/README.md",
+    "dashboard/bench_api.py",
+    "docs/certification/load/api-queries-5.json",
+    "docs/certification/load/api-queries-11.json"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0008-synthetic-market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/architecture/feed-recovery.md",
+    "docs/architecture/markets.md",
+    "docs/architecture/markets-transport.md",
+    "docs/architecture/api-sandbox.md",
+    "docs/architecture/replay-readers.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E03-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/md_reconstructor/book.cpp",
+    "cpp/md_reconstructor/main.cpp",
+    "docs/certification/M3-evidence.md",
+    "tools/replayctl/subscribers.py",
+    "dashboard/market_stream.py",
+    "dashboard/markets_controller.js",
+    "dashboard/markets_server.py",
+    "dashboard/developer_api.py",
+    "dashboard/api_recovery.py",
+    "sdk/python/onemarket.py",
+    "dashboard/watchlist.py",
+    "dashboard/storage.py"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E03-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "cpp/md_reconstructor/book_test.cpp",
+    "docs/certification/M3-evidence.md",
+    "dashboard/test_feed.py",
+    "dashboard/test_market_stream.py",
+    "dashboard/test_markets.js",
+    "dashboard/test_api_recovery.py",
+    "dashboard/test_sdk.py",
+    "dashboard/test_watchlist.py",
+    "dashboard/test_watchlist_cli.py",
+    "dashboard/test_market_chart.js"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E03-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tests/integration/history.py",
+    "docs/certification/M3-evidence.md",
+    "docs/certification/load/feed-staging.json",
+    "dashboard/markets_server_test.py",
+    "dashboard/markets_browser.js",
+    "docs/certification/load/markets.json",
+    "dashboard/test_developer_api.py",
+    "dashboard/test_api_recovery.py",
+    "dashboard/test_sdk_http.py",
+    "dashboard/test_api_kit.py",
+    "dashboard/test_watchlist_http.py",
+    "dashboard/test_watchlist_crash.py",
+    "dashboard/api_listener_test.py",
+    "dashboard/markets_browser_reconnect.py",
+    "dashboard/test_markets_browser_reconnect.py",
+    "dashboard/test_markets.js"
+   ],
+   "notes": "Visible offline recovery and duplicate suppression passed in Edge at five widths. TCP and browser recovery over a real WebSocket remain unverified."
+  },
+  "P04-E03-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/runbooks/markets.md",
+    "docs/runbooks/developer-api.md",
+    "sdk/python/README.md",
+    "docs/architecture/replay-readers.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E04-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0008-synthetic-market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/architecture/feed-recovery.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E04-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "db/clickhouse/migrations/0001_synthetic_ticks.sql",
+    "tools/replayctl/replayctl.py",
+    "docs/certification/M3-evidence.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E04-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tests/fixtures/md/expected.json",
+    "docs/certification/M3-evidence.md",
+    "tools/scripts/tests/test_replay_stream.py"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E04-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tests/integration/history.py",
+    "docs/certification/M3-evidence.md",
+    "tools/replayctl/bench_feed.py",
+    "docs/certification/load/feed-staging.json"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E04-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/market-data.md",
+    "docs/certification/M3-evidence.md"
+   ],
+   "notes": "Synthetic offline profile only. Engineering review pending."
+  },
+  "P04-E05-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "adr/ADR-0008-synthetic-market-data.md",
+    "docs/certification/M3-evidence.md",
+    "docs/architecture/markets.md",
+    "docs/runbooks/markets.md",
+    "docs/runbooks/dse-mds-inquiry.txt",
+    "docs/architecture/dhaka-data-api.md",
+    "docs/partnerships/data-rights.md",
+    "docs/partnerships/dse-distribution.txt",
+    "docs/partnerships/broker-pilot.md",
+    "docs/partnerships/broker-inquiry.txt"
+   ],
+   "notes": "Internal synthetic replay grant tested. U-009 blocks professional use and redistribution. No rights granted."
+  },
+  "P04-E05-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "tests/fixtures/md/entitlements.json",
+    "tools/replayctl/replayctl.py",
+    "docs/certification/M3-evidence.md"
+   ],
+   "notes": "Internal synthetic replay grant tested. U-009 blocks professional use and redistribution. No rights granted."
+  },
+  "P04-E05-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tests/fixtures/md/expected.json",
+    "docs/certification/M3-evidence.md"
+   ],
+   "notes": "Internal synthetic replay grant tested. U-009 blocks professional use and redistribution. No rights granted."
+  },
+  "P04-E05-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "tests/chaos/market_data.py",
+    "tests/integration/history.py",
+    "docs/certification/M3-evidence.md"
+   ],
+   "notes": "Internal synthetic replay grant tested. U-009 blocks professional use and redistribution. No rights granted."
+  },
+  "P04-E05-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "docs/runbooks/market-data.md",
+    "docs/certification/M3-evidence.md"
+   ],
+   "notes": "Internal synthetic replay grant tested. U-009 blocks professional use and redistribution. No rights granted."
+  },
+  "P05-E01-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E01-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E01-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E01-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E01-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E02-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E02-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E02-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E02-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E02-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0011-offline-certification.md",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P05-E03-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/policy.py",
+    "docs/threat-model/threat-model.md",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P05-E03-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P05-E03-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-results.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P05-E03-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/mvp.md",
+    "manifests/traceability.csv",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P05-E04-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E04-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E04-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E04-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E04-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P05-E05-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": "U-010 in unknowns.yaml is reflected in the generated defaults. Human resolution still required. Synthetic local scaffold only. No retention decision made."
+  },
+  "P05-E05-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": "U-010 in unknowns.yaml is reflected in the generated defaults. Human resolution still required. Synthetic local scaffold only. No retention decision made."
+  },
+  "P05-E05-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": "U-010 in unknowns.yaml is reflected in the generated defaults. Human resolution still required. Synthetic local scaffold only. No retention decision made."
+  },
+  "P05-E05-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": "U-010 in unknowns.yaml is reflected in the generated defaults. Human resolution still required. Synthetic local scaffold only. No retention decision made."
+  },
+  "P05-E05-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": "U-010 in unknowns.yaml is reflected in the generated defaults. Human resolution still required. Synthetic local scaffold only. No retention decision made."
+  },
+  "P06-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/architecture/order-amendment.md",
+    "docs/architecture/posttrade-recovery.md",
+    "docs/architecture/receipt-replay-cost.md",
+    "docs/architecture/archive-recovery.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/settlement_mock/ledger.go",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md",
+    "go/settlement_mock/portfolio.go",
+    "go/settlement_mock/receipts.go",
+    "go/common/canonjson/struct.go",
+    "tools/receiptctl/main.go",
+    "go/common/canonjson/encode.go",
+    "go/internal/reference/archive.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/settlement_mock/ledger_test.go",
+    "docs/certification/M4-evidence.md",
+    "go/settlement_mock/portfolio_amend_test.go",
+    "go/settlement_mock/receipts_test.go",
+    "go/settlement_mock/replay_cost_test.go",
+    "go/common/canonjson/struct_test.go",
+    "tools/scripts/tests/test_bench_receipts.py",
+    "go/settlement_mock/portfolio_test.go",
+    "go/settlement_mock/indexed_legs_test.go",
+    "go/internal/reference/archive_publication_test.go",
+    "go/internal/reference/archive_recovery_test.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md",
+    "go/settlement_mock/portfolio_amend_test.go",
+    "tools/scripts/check_receipts.py",
+    "tools/scripts/bench_receipts.py",
+    "tools/cert-harness/matrix.py",
+    "go/settlement_mock/receipts_test.go",
+    "go/settlement_mock/receipts_recovery_test.go",
+    "tools/scripts/check_receipt_restart.py",
+    "tools/scripts/tests/test_receipt_restart.py"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/certification/load/receipts.json",
+    "docs/certification/load/receipts-512.json",
+    "docs/certification/load/receipts-512-r64.json",
+    "docs/certification/load/receipts-512-r1024.json",
+    "docs/certification/load/receipts-512-restart.json",
+    "docs/certification/load/receipts-512-partial.json",
+    "docs/certification/load/receipt-projection-512.txt"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "config/rules/syn-gross.r1.json",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/settlement_mock/ledger_test.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E03-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-005 blocks the real interface."
+  },
+  "P06-E03-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/settlement_mock/ledger.go",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-005 blocks the real interface."
+  },
+  "P06-E03-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/settlement_mock/ledger_test.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-005 blocks the real interface."
+  },
+  "P06-E03-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-005 blocks the real interface."
+  },
+  "P06-E03-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-005 blocks the real interface."
+  },
+  "P06-E04-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-006 blocks the real interface."
+  },
+  "P06-E04-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/settlement_mock/ledger.go",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-006 blocks the real interface."
+  },
+  "P06-E04-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/settlement_mock/ledger_test.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-006 blocks the real interface."
+  },
+  "P06-E04-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-006 blocks the real interface."
+  },
+  "P06-E04-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Synthetic leg responses only. U-006 blocks the real interface."
+  },
+  "P06-E05-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/architecture/posttrade-recovery.md",
+    "docs/architecture/receipt-replay-cost.md",
+    "docs/architecture/archive-recovery.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E05-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/settlement_mock/ledger.go",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md",
+    "go/settlement_mock/portfolio.go",
+    "go/settlement_mock/receipts.go",
+    "go/common/canonjson/struct.go",
+    "tools/receiptctl/main.go",
+    "go/common/canonjson/encode.go",
+    "go/internal/reference/archive.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E05-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/settlement_mock/ledger_test.go",
+    "docs/certification/M4-evidence.md",
+    "go/settlement_mock/receipts_test.go",
+    "go/settlement_mock/replay_cost_test.go",
+    "go/common/canonjson/struct_test.go",
+    "tools/scripts/tests/test_bench_receipts.py",
+    "go/settlement_mock/portfolio_test.go",
+    "go/settlement_mock/indexed_legs_test.go",
+    "go/internal/reference/archive_publication_test.go",
+    "go/internal/reference/archive_recovery_test.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E05-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md",
+    "tools/scripts/check_receipts.py",
+    "tools/scripts/bench_receipts.py",
+    "tools/cert-harness/matrix.py",
+    "go/settlement_mock/receipts_test.go",
+    "go/settlement_mock/receipts_recovery_test.go",
+    "tools/scripts/check_receipt_restart.py",
+    "tools/scripts/tests/test_receipt_restart.py",
+    "tools/scripts/check_linux_recovery.py",
+    "tools/scripts/tests/test_linux_recovery.py"
+   ],
+   "notes": "Verified process interruption before and during posting on macOS. Linux recovery remains pending."
+  },
+  "P06-E05-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/certification/load/receipts.json",
+    "docs/certification/load/receipts-512.json",
+    "docs/certification/load/receipts-512-r64.json",
+    "docs/certification/load/receipts-512-r1024.json",
+    "docs/certification/load/receipts-512-restart.json",
+    "docs/certification/load/receipts-512-partial.json",
+    "docs/certification/load/receipt-projection-512.txt"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P06-E06-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P06-E06-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P06-E06-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P06-E06-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P06-E06-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [],
+   "notes": ""
+  },
+  "P07-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/architecture/oms-session.md",
+    "docs/certification/M2-evidence.md",
+    "docs/architecture/risk-call-cost.md",
+    "docs/architecture/risk-comparison.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "cpp/risk_gateway/main.cpp",
+    "docs/certification/M2-evidence.md",
+    "go/oms/gateway.go",
+    "docs/architecture/prototype-scale.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/gateway_test.go",
+    "go/oms/gateway_cost_test.go"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/load_probe_test.go",
+    "tools/scripts/compare_risk.py",
+    "tools/scripts/tests/test_compare_risk.py"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/certification/M2-evidence.md",
+    "docs/certification/load/oms-risk-pairs-dec20.json"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/architecture/oms-session.md",
+    "docs/certification/M2-evidence.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch.go",
+    "docs/certification/M2-evidence.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session_test.go",
+    "docs/certification/M2-evidence.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch_test.go",
+    "docs/certification/M2-evidence.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/certification/M2-evidence.md"
+   ],
+   "notes": "Synthetic batch only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/architecture/oms-session.md",
+    "docs/certification/M2-evidence.md",
+    "docs/architecture/self-trade-index.md",
+    "docs/architecture/desk-recovery.md"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E03-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/stp.go",
+    "dashboard/practice.py",
+    "dashboard/storage.py",
+    "dashboard/recovery.py",
+    "dashboard/halt.py",
+    "dashboard/build.py"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E03-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/session_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/stp_test.go",
+    "dashboard/test_halt.py"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E03-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/oms/batch_test.go",
+    "docs/certification/M2-evidence.md",
+    "go/oms/continuous_stream_test.go",
+    "tools/recovery/test_portfolio.py",
+    "dashboard/test_recovery.py",
+    "dashboard/test_storage.py",
+    "dashboard/test_transport.py",
+    "dashboard/test_desk_crash.py"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E03-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/certification/M2-evidence.md",
+    "docs/architecture/self-trade-index.md",
+    "docs/certification/continuous.md",
+    "docs/runbooks/dashboard.md",
+    "dashboard/benchmark.py",
+    "docs/certification/load/retained.json"
+   ],
+   "notes": "Synthetic batch and continuous local SIM only. Independent review pending. No service rule activation or approval."
+  },
+  "P07-E04-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/architecture/posttrade-recovery.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E04-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/surveillance/review.go",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E04-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/surveillance/review_test.go",
+    "docs/certification/M4-evidence.md",
+    "go/surveillance/window_test.go",
+    "go/surveillance/differential_test.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E04-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md",
+    "go/surveillance/review_benchmark_test.go",
+    "go/surveillance/differential_test.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E04-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/certification/load/surveillance.txt"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E05-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0009-synthetic-posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/architecture/posttrade-recovery.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E05-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/surveillance/review.go",
+    "go/posttrade/replay.go",
+    "docs/certification/M4-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E05-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "docs/certification/M4-evidence.md",
+    "go/surveillance/window_test.go",
+    "go/surveillance/differential_test.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E05-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/posttrade/replay_test.go",
+    "tools/scripts/run_posttrade.sh",
+    "docs/certification/M4-evidence.md",
+    "go/surveillance/review_benchmark_test.go",
+    "go/surveillance/differential_test.go"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E05-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/posttrade.md",
+    "docs/certification/M4-evidence.md",
+    "docs/certification/load/surveillance.txt"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P07-E06-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0011-offline-certification.md",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P07-E06-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/journey.py",
+    "tools/cert-harness/policy.py",
+    "config/synthetic/mvp.json",
+    "tests/fixtures/posttrade/labels.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P07-E06-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P07-E06-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-results.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P07-E06-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/mvp.md",
+    "manifests/traceability.csv",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P08-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow.go",
+    "config/rules/syn-access.r1.json",
+    "config/synthetic/syn-access.pin.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/access/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/accessctl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow.go",
+    "config/rules/syn-access.r1.json",
+    "config/synthetic/syn-access.pin.json",
+    "go/internal/reference/archive.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/access/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/accessctl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E03-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow.go",
+    "config/rules/syn-access.r1.json",
+    "config/synthetic/syn-access.pin.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E03-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E03-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/access/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E03-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/accessctl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E04-T01": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Synthetic BO, custodian and broker callbacks tested. U-005 blocks real depository integration. No external approval."
+  },
+  "P08-E04-T02": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/onboarding_mock/workflow.go",
+    "config/rules/syn-access.r1.json",
+    "config/synthetic/syn-access.pin.json",
+    "go/internal/reference/archive.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Synthetic BO, custodian and broker callbacks tested. U-005 blocks real depository integration. No external approval."
+  },
+  "P08-E04-T03": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Synthetic BO, custodian and broker callbacks tested. U-005 blocks real depository integration. No external approval."
+  },
+  "P08-E04-T04": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/access/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Synthetic BO, custodian and broker callbacks tested. U-005 blocks real depository integration. No external approval."
+  },
+  "P08-E04-T05": {
+   "status": "BLOCKED-STAKEHOLDER",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/accessctl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Synthetic BO, custodian and broker callbacks tested. U-005 blocks real depository integration. No external approval."
+  },
+  "P08-E05-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E05-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow.go",
+    "config/rules/syn-access.r1.json",
+    "config/synthetic/syn-access.pin.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E05-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E05-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/onboarding_mock/workflow_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/access/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E05-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/accessctl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P08-E06-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0011-offline-certification.md",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P08-E06-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/journey.py",
+    "tests/fixtures/mvp/expected.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P08-E06-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P08-E06-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "tools/cert-harness/test_journey.py",
+    "docs/certification/M6-results.json",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P08-E06-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/mvp.md",
+    "manifests/traceability.csv",
+    "docs/certification/M6-evidence.md"
+   ],
+   "notes": "Offline SIM checks passed. Engineering and human review pending. No activation or release authority."
+  },
+  "P09-E01-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E01-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing.go",
+    "config/rules/syn-disclosure.r1.json",
+    "config/synthetic/syn-disclosure.pin.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E01-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E01-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/disclosure/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E01-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/disclosurectl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E02-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E02-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing.go",
+    "config/rules/syn-disclosure.r1.json",
+    "config/synthetic/syn-disclosure.pin.json",
+    "go/internal/reference/archive.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E02-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E02-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/disclosure/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E02-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/disclosurectl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E03-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E03-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing.go",
+    "config/rules/syn-disclosure.r1.json",
+    "config/synthetic/syn-disclosure.pin.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E03-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E03-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/disclosure/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E03-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/disclosurectl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E04-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E04-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing.go",
+    "config/rules/syn-disclosure.r1.json",
+    "config/synthetic/syn-disclosure.pin.json",
+    "go/disclosure_mock/publication.go",
+    "go/internal/reference/archive.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E04-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E04-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/disclosure/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E04-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/disclosurectl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E05-T01": {
+   "status": "REVIEW",
+   "evidence": [
+    "adr/ADR-0010-synthetic-access-disclosure.md",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E05-T02": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing.go",
+    "config/rules/syn-disclosure.r1.json",
+    "config/synthetic/syn-disclosure.pin.json",
+    "go/disclosure_mock/publication.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E05-T03": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E05-T04": {
+   "status": "REVIEW",
+   "evidence": [
+    "go/disclosure_mock/filing_test.go",
+    "go/internal/reference/document_test.go",
+    "tools/scripts/run_access.sh",
+    "tests/fixtures/disclosure/expected.json",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P09-E05-T05": {
+   "status": "REVIEW",
+   "evidence": [
+    "docs/runbooks/access-disclosure.md",
+    "tools/disclosurectl/main.go",
+    "docs/certification/M5-evidence.md"
+   ],
+   "notes": "Offline synthetic profile tested. Engineering review pending. No activation or human approval recorded."
+  },
+  "P10-E01-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E01-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E01-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E01-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E01-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E02-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E02-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E02-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E02-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E02-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E03-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E03-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E03-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E03-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E03-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E04-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E04-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E04-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E04-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E04-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E05-T01": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E05-T02": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E05-T03": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E05-T04": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  },
+  "P10-E05-T05": {
+   "status": "BACKLOG",
+   "evidence": [],
+   "notes": ""
+  }
+ }
+}

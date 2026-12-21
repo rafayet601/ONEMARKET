@@ -1,0 +1,14 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "business_date": "2026-12-12",
+  "step_ns": 1000000,
+  "instruments": [123456, 123457],
+  "accounts": [
+    {"account": "A", "cash_minor": 100000, "shares": [0, 0], "entitled": [true, true]},
+    {"account": "B", "cash_minor": 0, "shares": [60, 0], "entitled": [true, true]},
+    {"account": "C", "cash_minor": 0, "shares": [0, 60], "entitled": [true, true]}
+  ],
+  "member_enabled": true,
+  "session_enabled": true,
+  "risk_available": true
+}

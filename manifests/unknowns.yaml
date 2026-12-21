@@ -1,0 +1,63 @@
+# Blocking stakeholder gates. Agents never infer answers to these.
+# status: OPEN | RECEIVED | CLEARED. Only a human changes status.
+unknowns:
+  - id: U-001
+    missing: Licensed Nasdaq order-entry, execution/drop-copy and native market-data specifications
+    owner: DSE CTO + Nasdaq
+    default_behavior: Simulator protocol only
+    blocks: [P01-E04, P03, P04-E01]
+    status: OPEN
+  - id: U-002
+    missing: Signed new Nasdaq contract/SOW, SLA, capacity, environments, DR and licensing
+    owner: DSE Legal/Procurement
+    default_behavior: No incremental work that duplicates it
+    blocks: [P01-E05, P05]
+    status: OPEN
+  - id: U-003
+    missing: Current FlexTrade contract and full TCO/termination terms
+    owner: DSE Legal/Procurement
+    default_behavior: P02 finance remains provisional
+    blocks: [P02-E06]
+    status: OPEN
+  - id: U-004
+    missing: Actual DSE primary/DR topology, server/NIC/switch inventory and time-sync architecture
+    owner: DSE Infrastructure
+    default_behavior: Discovery before BOM
+    blocks: [P05-E01, P05-E02, P05-E04]
+    status: OPEN
+  - id: U-005
+    missing: Authorized CDBL integration interfaces and operational SLAs
+    owner: CDBL + DSE Clearing
+    default_behavior: Stubs only
+    blocks: [P06-E03, P08-E04]
+    status: OPEN
+  - id: U-006
+    missing: Final T+1 settlement operating rules, bank/ESS interfaces and cutoffs
+    owner: DSE/BSEC/BB/banks
+    default_behavior: Feature disabled
+    blocks: [P06-E04, P06-E06]
+    status: OPEN
+  - id: U-007
+    missing: Final scrip-netting rules, eligible instruments and margin treatment
+    owner: BSEC + DSE
+    default_behavior: Synthetic test pack only
+    blocks: [P06-E02-production, P06-E06]
+    status: OPEN
+  - id: U-008
+    missing: Current surveillance vendor architecture, interfaces and retention
+    owner: DSE Surveillance/BSEC
+    default_behavior: Integrate; do not replace
+    blocks: [P07-E04-production, P07-E05-production]
+    status: OPEN
+  - id: U-009
+    missing: Professional market-data licenses and redistribution rights
+    owner: DSE Data/Legal
+    default_behavior: Internal/synthetic use only
+    blocks: [P04-E05]
+    status: OPEN
+  - id: U-010
+    missing: Binding residency/retention/security matrix for each data class
+    owner: DSE Legal/BSEC/BB
+    default_behavior: Conservative Bangladesh-hosted default
+    blocks: [P08-E02-production, P05-E05]
+    status: OPEN

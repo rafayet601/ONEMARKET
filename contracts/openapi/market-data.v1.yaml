@@ -1,0 +1,362 @@
+openapi: 3.1.0
+info:
+  title: OneMarket synthetic market data
+  version: 1.1.0
+  description: |
+    Read-only SIM replay of five fictional instruments on 2026-12-12.
+    Only HTTP/1.1 GET on the exact loopback host and port is supported.
+    Omit request bodies, cookies and upgrades. Server modes are exclusive.
+    api-local rejects credentials. api-keyed requires a single temporary SIM
+    bearer key for every GET and admits 60 requests per rolling minute.
+    The key expires after one hour or when this process stops.
+    Requests from other origins are refused. The target is limited to 512 bytes.
+    Unknown, repeated and empty query parameters are refused. Supply integers
+    as positive decimal digits without leading zeroes. The explorer also
+    recognizes the shorter /v1/ spelling for the same operations.
+
+    Sequence numbers count synchronized frames in this recording. Times are
+    synthetic at UTC+06. No receipt clock or live feed health is available.
+    All amounts use integer BDT minor units under a fixed SIM tick rule.
+    Preserve integer tokens when decoding JSON as specified in ADR-0002.
+    This contract describes neither a live provider nor an order interface.
+servers:
+  - url: http://127.0.0.1:8767
+security:
+  - {}
+  - simBearer: []
+paths:
+  /api/v1/instruments:
+    get:
+      operationId: listInstruments
+      summary: List the fixed SIM catalog in recording order
+      responses:
+        '200':
+          description: Instruments and trading units
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Catalog'}
+        '400': {$ref: '#/components/responses/BadQuery'}
+        '401': {$ref: '#/components/responses/InvalidKey'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '414': {$ref: '#/components/responses/TooLong'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        default: {$ref: '#/components/responses/Refusal'}
+  /api/v1/quotes:
+    get:
+      operationId: getQuotes
+      summary: Read the watchlist through one inclusive frame and obtain a cursor
+      parameters:
+        - {$ref: '#/components/parameters/Symbols'}
+        - {$ref: '#/components/parameters/At'}
+      responses:
+        '200':
+          description: Last prices, cumulative volumes and turnover in requested order
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Watchlist'}
+        '400': {$ref: '#/components/responses/BadQuery'}
+        '401': {$ref: '#/components/responses/InvalidKey'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '414': {$ref: '#/components/responses/TooLong'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        default: {$ref: '#/components/responses/Refusal'}
+  /api/v1/candles:
+    get:
+      operationId: getCandles
+      summary: Aggregate one instrument from the session opening through the selected frame
+      parameters:
+        - name: symbol
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Symbol'}
+        - name: interval
+          in: query
+          required: true
+          schema: {type: string, enum: [1m, 5m, 15m]}
+        - {$ref: '#/components/parameters/At'}
+      responses:
+        '200':
+          description: Candles in ascending start time with the last incomplete interval flagged
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Candles'}
+        '400': {$ref: '#/components/responses/BadQuery'}
+        '401': {$ref: '#/components/responses/InvalidKey'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '414': {$ref: '#/components/responses/TooLong'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        default: {$ref: '#/components/responses/Refusal'}
+  /api/v1/updates:
+    get:
+      operationId: getUpdates
+      summary: Resume strictly after a watchlist cursor
+      parameters:
+        - {$ref: '#/components/parameters/Symbols'}
+        - name: cursor
+          in: query
+          required: true
+          schema: {$ref: '#/components/schemas/Cursor'}
+        - name: limit
+          in: query
+          description: Maximum number of frames in the page
+          schema: {type: integer, x-om-type: uint64, x-om-unit: frames, minimum: 1, maximum: 50, default: 50}
+      responses:
+        '200':
+          description: Contiguous frames in ascending order. An end cursor returns an empty complete page.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        '400': {$ref: '#/components/responses/BadQuery'}
+        '401': {$ref: '#/components/responses/InvalidKey'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409':
+          description: Invalid cursor or changed scope. Obtain a new quote snapshot.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+                properties: {error: {const: snapshot_required}}
+        '414': {$ref: '#/components/responses/TooLong'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        default: {$ref: '#/components/responses/Refusal'}
+components:
+  securitySchemes:
+    simBearer:
+      type: http
+      scheme: bearer
+      description: Temporary local SIM key for api-keyed only. Never send real credentials.
+  parameters:
+    Symbols:
+      name: symbols
+      in: query
+      required: true
+      description: Case-sensitive comma-separated symbols. Order is part of the cursor scope.
+      style: form
+      explode: false
+      schema:
+        type: array
+        items: {$ref: '#/components/schemas/Symbol'}
+        minItems: 1
+        maxItems: 5
+        uniqueItems: true
+      example: [NEXA, ORBT]
+    At:
+      name: at
+      in: query
+      description: Inclusive one-based frame in this session
+      schema: {$ref: '#/components/schemas/Sequence', default: 240}
+  responses:
+    BadQuery:
+      description: Malformed query, invalid symbol list, unsupported interval or out-of-range integer
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+            properties: {error: {enum: [invalid_query, invalid_symbols, invalid_interval, out_of_range, invalid_request]}}
+    InvalidKey:
+      description: Keyed mode requires exactly one valid, unexpired SIM key
+      headers:
+        WWW-Authenticate:
+          required: true
+          schema: {type: string, const: 'Bearer realm="OneMarket SIM"'}
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+            properties: {error: {const: invalid_key}}
+    RateLimited:
+      description: Wait the indicated number of seconds before using the same key again
+      headers:
+        Retry-After:
+          required: true
+          schema: {type: integer, x-om-type: uint64, x-om-unit: seconds, minimum: 1, maximum: 60}
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+            properties: {error: {const: rate_limited}}
+    Forbidden:
+      description: Requires SIM and a permitted local request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+            properties: {error: {enum: [sim_required, local_get_required]}}
+    TooLong:
+      description: Request target or HTTP request line exceeded its limit
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+            properties: {error: {enum: [path_too_long, invalid_request]}}
+    Refusal:
+      description: Unknown route (404), unsupported method (405) or malformed HTTP request
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Symbol:
+      type: string
+      enum: [NEXA, ORBT, FLUX, VELA, AXIS]
+    Sequence:
+      type: integer
+      x-om-type: uint64
+      x-om-unit: frame
+      minimum: 1
+      maximum: 720
+    Price:
+      description: Price per share in BDT minor units with a five-unit increment
+      type: integer
+      x-om-type: int64
+      x-om-unit: BDT_minor_per_share
+      minimum: 100
+      maximum: 20000
+      multipleOf: 5
+    Shares:
+      type: integer
+      x-om-type: int64
+      x-om-unit: shares
+      minimum: 10
+      maximum: 9223372036854775807
+      multipleOf: 10
+    Clock:
+      type: string
+      format: date-time
+      pattern: '^2026-12-12T1[012]:[0-5][0-9]:[0-5][0-9][+]06:00$'
+    Cursor:
+      description: Opaque continuation for this session and ordered symbols. Pass unchanged. Grants no authority.
+      type: string
+      pattern: '^[1-9][0-9]{0,2}[.][0-9a-f]{32}$'
+    Identity:
+      type: object
+      required: [label, source, session, currency, price_scale]
+      properties:
+        label: {type: string, const: SYNTHETIC_REFERENCE}
+        source: {type: string, const: SIM}
+        session: {type: string, pattern: '^[0-9a-f]{24}$'}
+        currency: {type: string, const: BDT}
+        price_scale: {type: integer, x-om-type: int64, x-om-unit: minor_units_per_BDT, const: 100}
+    Position:
+      type: object
+      required: [sequence, event_time, received_at, health]
+      properties:
+        sequence: {$ref: '#/components/schemas/Sequence'}
+        event_time: {$ref: '#/components/schemas/Clock'}
+        received_at: {type: 'null'}
+        health: {type: string, const: UNKNOWN}
+    Catalog:
+      type: object
+      allOf:
+        - {$ref: '#/components/schemas/Identity'}
+      unevaluatedProperties: false
+      required: [instruments]
+      properties:
+        instruments:
+          type: array
+          minItems: 5
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: object
+            additionalProperties: false
+            required: [symbol, name, previous_minor, tick_minor, lot_size]
+            properties:
+              symbol: {$ref: '#/components/schemas/Symbol'}
+              name: {type: string, minLength: 1}
+              previous_minor: {$ref: '#/components/schemas/Price'}
+              tick_minor: {type: integer, x-om-type: int64, x-om-unit: BDT_minor_per_share, const: 5}
+              lot_size: {type: integer, x-om-type: int64, x-om-unit: shares_per_lot, const: 10}
+    Watchlist:
+      type: object
+      allOf:
+        - {$ref: '#/components/schemas/Identity'}
+        - {$ref: '#/components/schemas/Position'}
+      unevaluatedProperties: false
+      required: [quotes, cursor]
+      properties:
+        cursor: {$ref: '#/components/schemas/Cursor'}
+        quotes:
+          type: array
+          minItems: 1
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: object
+            additionalProperties: false
+            required: [symbol, last_minor, previous_minor, volume, turnover_minor]
+            properties:
+              symbol: {$ref: '#/components/schemas/Symbol'}
+              last_minor: {$ref: '#/components/schemas/Price'}
+              previous_minor: {$ref: '#/components/schemas/Price'}
+              volume: {$ref: '#/components/schemas/Shares'}
+              turnover_minor: {type: integer, x-om-type: int64, x-om-unit: BDT_minor, minimum: 1, maximum: 9223372036854775807}
+    Candles:
+      type: object
+      allOf:
+        - {$ref: '#/components/schemas/Identity'}
+        - {$ref: '#/components/schemas/Position'}
+      unevaluatedProperties: false
+      required: [symbol, interval, candles]
+      properties:
+        symbol: {$ref: '#/components/schemas/Symbol'}
+        interval: {type: string, enum: [1m, 5m, 15m]}
+        candles:
+          type: array
+          minItems: 1
+          maxItems: 180
+          items:
+            type: object
+            additionalProperties: false
+            required: [start, open_minor, high_minor, low_minor, close_minor, volume, partial]
+            properties:
+              start: {$ref: '#/components/schemas/Clock'}
+              open_minor: {$ref: '#/components/schemas/Price'}
+              high_minor: {$ref: '#/components/schemas/Price'}
+              low_minor: {$ref: '#/components/schemas/Price'}
+              close_minor: {$ref: '#/components/schemas/Price'}
+              volume: {$ref: '#/components/schemas/Shares'}
+              partial: {type: boolean}
+    Page:
+      type: object
+      allOf:
+        - {$ref: '#/components/schemas/Identity'}
+      unevaluatedProperties: false
+      required: [updates, cursor, complete]
+      properties:
+        cursor: {$ref: '#/components/schemas/Cursor'}
+        complete: {type: boolean, description: True when the cursor has reached frame 720}
+        updates:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            allOf:
+              - {$ref: '#/components/schemas/Position'}
+            unevaluatedProperties: false
+            required: [trades]
+            properties:
+              trades:
+                type: array
+                minItems: 1
+                maxItems: 5
+                uniqueItems: true
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [symbol, price_minor, quantity, side]
+                  properties:
+                    symbol: {$ref: '#/components/schemas/Symbol'}
+                    price_minor: {$ref: '#/components/schemas/Price'}
+                    quantity: {$ref: '#/components/schemas/Shares', maximum: 100000}
+                    side: {type: string, enum: [BUY, SELL]}
+    Error:
+      type: object
+      additionalProperties: false
+      required: [label, source, error]
+      properties:
+        label: {const: SYNTHETIC_REFERENCE}
+        source: {const: SIM}
+        error:
+          type: string
+          enum: [invalid_request, invalid_query, invalid_symbols, invalid_interval, out_of_range, sim_required,
+                 local_get_required, snapshot_required, unknown_route, get_only, path_too_long, invalid_key, rate_limited]

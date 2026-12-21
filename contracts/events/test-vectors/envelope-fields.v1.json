@@ -1,0 +1,175 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "occurred_at": [
+    {
+      "text": "1970-01-01T00:00:00.000000000Z",
+      "ns": 0,
+      "error": null
+    },
+    {
+      "text": "2026-12-12T04:00:00.123456789Z",
+      "ns": 1797048000123456789,
+      "error": null
+    },
+    {
+      "text": "2028-02-29T23:59:59.999999999Z",
+      "ns": 1835481599999999999,
+      "error": null
+    },
+    {
+      "text": "2262-04-11T23:47:16.854775807Z",
+      "ns": 9223372036854775807,
+      "error": null
+    },
+    {
+      "text": "2262-04-11T23:47:16.854775808Z",
+      "ns": null,
+      "error": "E_FIELD_RANGE"
+    },
+    {
+      "text": "9999-12-31T23:59:59.999999999Z",
+      "ns": null,
+      "error": "E_FIELD_RANGE"
+    },
+    {
+      "text": "1969-12-31T23:59:59.999999999Z",
+      "ns": null,
+      "error": "E_FIELD_RANGE"
+    },
+    {
+      "text": "2026-02-30T00:00:00.000000000Z",
+      "ns": null,
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "2100-02-29T00:00:00.000000000Z",
+      "ns": null,
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "0000-01-01T00:00:00.000000000Z",
+      "ns": null,
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "2026-13-01T00:00:00.000000000Z",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-31T23:59:60.000000000Z",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-12T24:00:00.000000000Z",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-12T04:00:00.123Z",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-12T04:00:00,123456789Z",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-12T04:00:00.123456789z",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-12T04:00:00.123456789+00:00",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "",
+      "ns": null,
+      "error": "E_FIELD_FORMAT"
+    }
+  ],
+  "business_date": [
+    {
+      "text": "2026-12-12",
+      "error": null
+    },
+    {
+      "text": "2028-02-29",
+      "error": null
+    },
+    {
+      "text": "0001-01-01",
+      "error": null
+    },
+    {
+      "text": "9999-12-31",
+      "error": null
+    },
+    {
+      "text": "0000-01-01",
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "0000-02-29",
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "2026-02-30",
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "2100-02-29",
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "2026-04-31",
+      "error": "E_FIELD_CALENDAR"
+    },
+    {
+      "text": "2026-00-10",
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-13-01",
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-32",
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-1-01",
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "20261212",
+      "error": "E_FIELD_FORMAT"
+    },
+    {
+      "text": "2026-12-12\n",
+      "error": "E_FIELD_FORMAT"
+    }
+  ],
+  "envelope_size": [
+    {
+      "prefix": "{\"a\":\"",
+      "fill": "x",
+      "fill_count": 65528,
+      "suffix": "\"}",
+      "bytes": 65536,
+      "error": null
+    },
+    {
+      "prefix": "{\"a\":\"",
+      "fill": "x",
+      "fill_count": 65529,
+      "suffix": "\"}",
+      "bytes": 65537,
+      "error": "E_JSON_SIZE"
+    }
+  ]
+}

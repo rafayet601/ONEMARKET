@@ -1,0 +1,74 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "packs": [
+    {
+      "pack": {
+        "schema": "onemarket.rule_pack.v1",
+        "name": "syn-market-base",
+        "revision": 1,
+        "scope": "market",
+        "label": "SYNTHETIC_REFERENCE",
+        "effective_from": "2026-01-01",
+        "blocked_by": [],
+        "requires": [],
+        "rules": {
+          "tick_rules": [
+            {
+              "tick_rule_version": "syn-tick-1",
+              "currency": "BDT",
+              "minor_exponent": 2,
+              "tick_value_minor": 1,
+              "price_increment_ticks": 1
+            }
+          ],
+          "lot_rules": [
+            {
+              "lot_rule_version": "syn-lot-1",
+              "lot_size_units": 1
+            }
+          ]
+        }
+      },
+      "canonical": "{\"blocked_by\":[],\"effective_from\":\"2026-01-01\",\"label\":\"SYNTHETIC_REFERENCE\",\"name\":\"syn-market-base\",\"requires\":[],\"revision\":1,\"rules\":{\"lot_rules\":[{\"lot_rule_version\":\"syn-lot-1\",\"lot_size_units\":1}],\"tick_rules\":[{\"currency\":\"BDT\",\"minor_exponent\":2,\"price_increment_ticks\":1,\"tick_rule_version\":\"syn-tick-1\",\"tick_value_minor\":1}]},\"schema\":\"onemarket.rule_pack.v1\",\"scope\":\"market\"}",
+      "rule_set_id": "sha256:e9b2ab65115d2b28f0c4a78b25cb3976edff407747fa4c8522d02b9cf8d89aae"
+    },
+    {
+      "pack": {
+        "schema": "onemarket.rule_pack.v1",
+        "name": "syn-settlement-t1-inactive",
+        "revision": 1,
+        "scope": "settlement",
+        "label": "SYNTHETIC_REFERENCE",
+        "effective_from": "9999-12-31",
+        "blocked_by": [
+          "U-006"
+        ],
+        "requires": [],
+        "rules": {
+          "settlement_cycle_business_days": 1
+        }
+      },
+      "canonical": "{\"blocked_by\":[\"U-006\"],\"effective_from\":\"9999-12-31\",\"label\":\"SYNTHETIC_REFERENCE\",\"name\":\"syn-settlement-t1-inactive\",\"requires\":[],\"revision\":1,\"rules\":{\"settlement_cycle_business_days\":1},\"schema\":\"onemarket.rule_pack.v1\",\"scope\":\"settlement\"}",
+      "rule_set_id": "sha256:66e72039b7c1cfe8856a96f28010dd1597a8d813dca474a524f5bc2093b66b34"
+    },
+    {
+      "pack": {
+        "schema": "onemarket.rule_pack.v1",
+        "name": "syn-scrip-netting-inactive",
+        "revision": 1,
+        "scope": "settlement",
+        "label": "SYNTHETIC_REFERENCE",
+        "effective_from": "9999-12-31",
+        "blocked_by": [
+          "U-007"
+        ],
+        "requires": [],
+        "rules": {
+          "scrip_netting_enabled": true
+        }
+      },
+      "canonical": "{\"blocked_by\":[\"U-007\"],\"effective_from\":\"9999-12-31\",\"label\":\"SYNTHETIC_REFERENCE\",\"name\":\"syn-scrip-netting-inactive\",\"requires\":[],\"revision\":1,\"rules\":{\"scrip_netting_enabled\":true},\"schema\":\"onemarket.rule_pack.v1\",\"scope\":\"settlement\"}",
+      "rule_set_id": "sha256:1ceac71d124e030580ec44a8456095724c78d6c8360ea4bb672d53d32f3eba5c"
+    }
+  ]
+}

@@ -1,0 +1,967 @@
+{
+  "date": "2026-12-12",
+  "gap_table_sha256": "50f21942b32cc72732851ff299dda9f477d7096f7cf231237a2f579c42a08733",
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "Apple M2",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "ram_bytes": 8589934592,
+    "ram_speed": "unknown",
+    "topology": "local host, one router thread, four independent books, separate journal trials"
+  },
+  "informational": true,
+  "journal": {
+    "commands": 256,
+    "journal_hash": "058cb31df27dbb91a26723a6293e80f8b2f28f5ee07d09ac6dd504e24da63f95",
+    "median_persist_ns": {
+      "1": 1445163833,
+      "4": 371837625,
+      "16": 137245125,
+      "64": 64073833
+    },
+    "runs": {
+      "1": [
+        {
+          "commit_groups": 1,
+          "commits": 257,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 783482249,
+          "persist_ns": 1445163833,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 635078698,
+          "wall_ns": 1466250125,
+          "write_ns": 3924017
+        },
+        {
+          "commit_groups": 1,
+          "commits": 257,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 895882553,
+          "persist_ns": 1482501666,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 555080711,
+          "wall_ns": 1518420209,
+          "write_ns": 9307158
+        },
+        {
+          "commit_groups": 1,
+          "commits": 257,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 797608461,
+          "persist_ns": 1380493875,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 548042171,
+          "wall_ns": 1401891125,
+          "write_ns": 8753458
+        }
+      ],
+      "4": [
+        {
+          "commit_groups": 4,
+          "commits": 67,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 181497207,
+          "persist_ns": 379360708,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 175442709,
+          "wall_ns": 398121416,
+          "write_ns": 2260037
+        },
+        {
+          "commit_groups": 4,
+          "commits": 67,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 179004328,
+          "persist_ns": 371837625,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 171948668,
+          "wall_ns": 390812875,
+          "write_ns": 2226510
+        },
+        {
+          "commit_groups": 4,
+          "commits": 67,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 176032334,
+          "persist_ns": 361481167,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 159221331,
+          "wall_ns": 385011958,
+          "write_ns": 3724792
+        }
+      ],
+      "16": [
+        {
+          "commit_groups": 16,
+          "commits": 21,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 59553751,
+          "persist_ns": 139763625,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 57850998,
+          "wall_ns": 158309542,
+          "write_ns": 1434455
+        },
+        {
+          "commit_groups": 16,
+          "commits": 21,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 58576917,
+          "persist_ns": 137245125,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 55681959,
+          "wall_ns": 157507166,
+          "write_ns": 1848722
+        },
+        {
+          "commit_groups": 16,
+          "commits": 21,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 52198374,
+          "persist_ns": 125206958,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 55441624,
+          "wall_ns": 143393333,
+          "write_ns": 1548284
+        }
+      ],
+      "64": [
+        {
+          "commit_groups": 64,
+          "commits": 7,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 19079916,
+          "persist_ns": 64073833,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 22532833,
+          "wall_ns": 82235667,
+          "write_ns": 1417173
+        },
+        {
+          "commit_groups": 64,
+          "commits": 7,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 20073707,
+          "persist_ns": 62239791,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 22707541,
+          "wall_ns": 82310458,
+          "write_ns": 1370419
+        },
+        {
+          "commit_groups": 64,
+          "commits": 7,
+          "groups": 256,
+          "label": "SYNTHETIC_REFERENCE",
+          "mark_ns": 20616958,
+          "persist_ns": 64275000,
+          "schema": "onemarket.journal.stats.v1",
+          "segments": 5,
+          "sync_ns": 19988791,
+          "wall_ns": 84083541,
+          "write_ns": 1437877
+        }
+      ]
+    },
+    "state_hash": "8aac458a730848f9c1f0fe6e42ac6eb6ebba68f5ed5c30ccff71837860237084",
+    "trades": 128
+  },
+  "label": "SYNTHETIC_REFERENCE",
+  "load": [
+    {
+      "above_objective": [
+        "p99",
+        "p99.9"
+      ],
+      "achieved_per_s": 200000,
+      "already_closed": 0,
+      "burst": 1,
+      "canceled": 0,
+      "drain_ns": 0,
+      "elapsed_ns": 10000000000,
+      "fills": 1000000,
+      "from_wave_start_ns": {
+        "count": 2000000,
+        "max": 1770416,
+        "p50": 166,
+        "p99": 291,
+        "p99.9": 919
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 38763375,
+            "p50": 166,
+            "p99": 123391,
+            "p99.9": 33554431
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 38775500,
+            "p50": 166,
+            "p99": 118783,
+            "p99.9": 33554431
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 38772375,
+            "p50": 166,
+            "p99": 114175,
+            "p99.9": 33554431
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 38767708,
+            "p50": 166,
+            "p99": 109567,
+            "p99.9": 33554431
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200000,
+      "peak_pending": 1,
+      "profile": "steady",
+      "queue_slots": 64,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 2000000,
+        "max": 38775500,
+        "p50": 166,
+        "p99": 114687,
+        "p99.9": 33554431
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 2000000,
+        "max": 38770708,
+        "p50": 0,
+        "p99": 114687,
+        "p99.9": 33554431
+      },
+      "window_ns": 10000000000
+    },
+    {
+      "above_objective": [],
+      "achieved_per_s": 200265,
+      "already_closed": 0,
+      "burst": 1,
+      "canceled": 0,
+      "drain_ns": 0,
+      "elapsed_ns": 9986753923,
+      "fills": 1000000,
+      "from_wave_start_ns": {
+        "count": 2000000,
+        "max": 122708,
+        "p50": 166,
+        "p99": 293,
+        "p99.9": 795
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 1400000,
+          "response_ns": {
+            "count": 1400000,
+            "max": 615594,
+            "p50": 175,
+            "p99": 10815,
+            "p99.9": 126975
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 612885,
+            "p50": 179,
+            "p99": 8895,
+            "p99.9": 108031
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 613915,
+            "p50": 180,
+            "p99": 8575,
+            "p99.9": 104447
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 613234,
+            "p50": 183,
+            "p99": 8095,
+            "p99.9": 99839
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200265,
+      "peak_pending": 1,
+      "profile": "poisson",
+      "queue_slots": 64,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 2000000,
+        "max": 615594,
+        "p50": 177,
+        "p99": 10047,
+        "p99.9": 122367
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 2000000,
+        "max": 613040,
+        "p50": 22,
+        "p99": 9599,
+        "p99.9": 122367
+      },
+      "window_ns": 9986753923
+    },
+    {
+      "above_objective": [
+        "p50"
+      ],
+      "achieved_per_s": 200000,
+      "already_closed": 0,
+      "burst": 200,
+      "canceled": 0,
+      "drain_ns": 0,
+      "elapsed_ns": 10000000000,
+      "fills": 1000000,
+      "from_wave_start_ns": {
+        "count": 2000000,
+        "max": 666209,
+        "p50": 17151,
+        "p99": 40703,
+        "p99.9": 59903
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 647167,
+            "p50": 17023,
+            "p99": 40959,
+            "p99.9": 61439
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 647375,
+            "p50": 17151,
+            "p99": 40959,
+            "p99.9": 61695
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 647625,
+            "p50": 17279,
+            "p99": 41215,
+            "p99.9": 61951
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 666209,
+            "p50": 17535,
+            "p99": 41471,
+            "p99.9": 62207
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200000,
+      "peak_pending": 200,
+      "profile": "broad",
+      "queue_slots": 64,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 2000000,
+        "max": 666209,
+        "p50": 17279,
+        "p99": 41215,
+        "p99.9": 61695
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 10000,
+        "max": 48292,
+        "p50": 0,
+        "p99": 1003,
+        "p99.9": 15487
+      },
+      "window_ns": 10000000000
+    },
+    {
+      "above_objective": [
+        "p50",
+        "p99",
+        "p99.9"
+      ],
+      "achieved_per_s": 200000,
+      "already_closed": 0,
+      "burst": 200,
+      "canceled": 0,
+      "drain_ns": 0,
+      "elapsed_ns": 10000000000,
+      "fills": 1000000,
+      "from_wave_start_ns": {
+        "count": 2000000,
+        "max": 29844042,
+        "p50": 17791,
+        "p99": 45055,
+        "p99.9": 103935
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 1400000,
+          "response_ns": {
+            "count": 1400000,
+            "max": 54098417,
+            "p50": 22143,
+            "p99": 80895,
+            "p99.9": 44826623
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 53848625,
+            "p50": 8511,
+            "p99": 47103,
+            "p99.9": 44564479
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 53848875,
+            "p50": 8639,
+            "p99": 47615,
+            "p99.9": 44564479
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 53849083,
+            "p50": 8767,
+            "p99": 47871,
+            "p99.9": 44564479
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200000,
+      "peak_pending": 200,
+      "profile": "hot",
+      "queue_slots": 256,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 2000000,
+        "max": 54098417,
+        "p50": 17919,
+        "p99": 76287,
+        "p99.9": 44826623
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 10000,
+        "max": 53098708,
+        "p50": 0,
+        "p99": 17535,
+        "p99.9": 43778047
+      },
+      "window_ns": 10000000000
+    },
+    {
+      "above_objective": [
+        "p50"
+      ],
+      "achieved_per_s": 124000,
+      "already_closed": 0,
+      "burst": 200,
+      "canceled": 0,
+      "drain_ns": 0,
+      "elapsed_ns": 10000000000,
+      "fills": 620000,
+      "from_wave_start_ns": {
+        "count": 1240000,
+        "max": 461958,
+        "p50": 12415,
+        "p99": 33023,
+        "p99.9": 51967
+      },
+      "instruments": {
+        "123456": {
+          "full": 760000,
+          "offered": 1400000,
+          "response_ns": {
+            "count": 640000,
+            "max": 465000,
+            "p50": 16255,
+            "p99": 36095,
+            "p99.9": 59647
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 447334,
+            "p50": 9023,
+            "p99": 27647,
+            "p99.9": 44543
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 447709,
+            "p50": 9215,
+            "p99": 27775,
+            "p99.9": 44543
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 200000,
+          "response_ns": {
+            "count": 200000,
+            "max": 448375,
+            "p50": 9343,
+            "p99": 28031,
+            "p99.9": 45055
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200000,
+      "peak_pending": 124,
+      "profile": "overload",
+      "queue_slots": 64,
+      "refusal_ns": {
+        "count": 760000,
+        "max": 48084,
+        "p50": 1799,
+        "p99": 15679,
+        "p99.9": 26495
+      },
+      "response_ns": {
+        "count": 1240000,
+        "max": 465000,
+        "p50": 12479,
+        "p99": 33279,
+        "p99.9": 53247
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 10000,
+        "max": 40042,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 15039
+      },
+      "window_ns": 10000000000
+    },
+    {
+      "above_objective": [],
+      "achieved_per_s": 200000,
+      "already_closed": 0,
+      "burst": 1,
+      "canceled": 1000000,
+      "drain_ns": 0,
+      "elapsed_ns": 10000000000,
+      "fills": 0,
+      "from_wave_start_ns": {
+        "count": 2000000,
+        "max": 39041,
+        "p50": 125,
+        "p99": 208,
+        "p99.9": 583
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 452958,
+            "p50": 125,
+            "p99": 6335,
+            "p99.9": 100351
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 449666,
+            "p50": 125,
+            "p99": 5887,
+            "p99.9": 95743
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 445500,
+            "p50": 125,
+            "p99": 5759,
+            "p99.9": 90623
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 440958,
+            "p50": 125,
+            "p99": 5503,
+            "p99.9": 86015
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200000,
+      "peak_pending": 1,
+      "profile": "cancel50",
+      "queue_slots": 256,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 2000000,
+        "max": 452958,
+        "p50": 125,
+        "p99": 5887,
+        "p99.9": 90623
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 2000000,
+        "max": 448166,
+        "p50": 0,
+        "p99": 5311,
+        "p99.9": 90623
+      },
+      "window_ns": 10000000000
+    },
+    {
+      "above_objective": [
+        "p99",
+        "p99.9"
+      ],
+      "achieved_per_s": 200000,
+      "already_closed": 1600000,
+      "burst": 1,
+      "canceled": 200000,
+      "drain_ns": 0,
+      "elapsed_ns": 10000000000,
+      "fills": 0,
+      "from_wave_start_ns": {
+        "count": 2000000,
+        "max": 12075250,
+        "p50": 84,
+        "p99": 293,
+        "p99.9": 1503
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 52104750,
+            "p50": 84,
+            "p99": 7077887,
+            "p99.9": 42467327
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 52100167,
+            "p50": 84,
+            "p99": 7110655,
+            "p99.9": 42467327
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 52095417,
+            "p50": 84,
+            "p99": 7110655,
+            "p99.9": 42467327
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 52090667,
+            "p50": 84,
+            "p99": 7077887,
+            "p99.9": 42467327
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200000,
+      "peak_pending": 1,
+      "profile": "cancel90",
+      "queue_slots": 256,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 2000000,
+        "max": 52104750,
+        "p50": 84,
+        "p99": 7110655,
+        "p99.9": 42467327
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 2000000,
+        "max": 52102709,
+        "p50": 0,
+        "p99": 7077887,
+        "p99.9": 42467327
+      },
+      "window_ns": 10000000000
+    },
+    {
+      "above_objective": [
+        "p99.9"
+      ],
+      "achieved_per_s": 200000,
+      "already_closed": 1960000,
+      "burst": 1,
+      "canceled": 20000,
+      "drain_ns": 0,
+      "elapsed_ns": 10000000000,
+      "fills": 0,
+      "from_wave_start_ns": {
+        "count": 2000000,
+        "max": 113209,
+        "p50": 84,
+        "p99": 250,
+        "p99.9": 919
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 2233209,
+            "p50": 84,
+            "p99": 8319,
+            "p99.9": 204799
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 2228709,
+            "p50": 84,
+            "p99": 7807,
+            "p99.9": 203775
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 2223959,
+            "p50": 84,
+            "p99": 7807,
+            "p99.9": 202751
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 500000,
+          "response_ns": {
+            "count": 500000,
+            "max": 2219209,
+            "p50": 84,
+            "p99": 6975,
+            "p99.9": 206847
+          }
+        }
+      },
+      "offered": 2000000,
+      "offered_per_s": 200000,
+      "peak_pending": 1,
+      "profile": "cancel99",
+      "queue_slots": 256,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 2000000,
+        "max": 2233209,
+        "p50": 84,
+        "p99": 7679,
+        "p99.9": 204799
+      },
+      "sessions": 500,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 2000000,
+        "max": 2232000,
+        "p50": 0,
+        "p99": 7135,
+        "p99.9": 204799
+      },
+      "window_ns": 10000000000
+    }
+  ],
+  "market": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+  "objectives_ns": {
+    "p50": 10000,
+    "p99": 50000,
+    "p99.9": 150000
+  },
+  "schema": "onemarket.bench.local.v2",
+  "seed": 20261212,
+  "sim_load_sha256": "0021f2d6d0ceba5cd62a2991c22d352f7ade8c44def2c1d2237ad1aa7ce38a92",
+  "timestamp": "2026-12-14T20:27:19.158327+00:00"
+}

@@ -1,0 +1,225 @@
+# Local development services. Synthetic data and credentials only.
+#
+# Images are tag@digest. Kafka and PostgreSQL were screened on 2026-12-14.
+# The other four QuenchWorks pins are review proposals only. See
+# docs/architecture/image-remediation.md. Ports bind to 127.0.0.1. Limits keep the
+# core set under about 2 GiB so it fits a small Docker VM.
+#
+# STOP-LINE 1 is OPEN. Never launch this stack directly. After reviewed
+# clearance, make test-integration verifies the full scan before startup.
+name: onemarket
+
+x-defaults: &defaults
+  restart: "no"
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  postgres:
+    <<: *defaults
+    image: ghcr.io/quenchworks/images/postgresql:17.12@sha256:f35f2e2fe893deb7d4f01a8470d2c5b26823391effa4bf811d82a6ef329c1bcb
+    user: "1001:1001"
+    cap_drop: [ALL]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-onemarket}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-onemarket}
+      POSTGRES_DB: ${POSTGRES_DB:-onemarket}
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
+    # Leave the previous Alpine cluster untouched. Never change its owner.
+    volumes: ["postgres17-qw-data:/var/lib/postgresql/data"]
+    mem_limit: 256m
+    healthcheck:
+      # -h forces TCP: the image's init phase listens on the socket only, so a
+      # socket check can report ready before the real server has started.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Single-node KRaft. Asynchronous publication only, never order durability.
+  kafka:
+    <<: *defaults
+    image: ghcr.io/quenchworks/images/kafka:4.3.2@sha256:8f21de9664e553ddc8c2984c8ec8862a67ffe57553de69c2ea478331036dfb8b
+    user: "1001:1001"
+    cap_drop: [ALL]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENERS: HOST://:9092,INTERNAL://:19092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: HOST://localhost:${KAFKA_PORT:-9092},INTERNAL://kafka:19092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: HOST:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx384m
+    ports: ["127.0.0.1:${KAFKA_PORT:-9092}:9092"]
+    # The image owns this parent and creates data, logs and server.properties.
+    volumes: ["kafka43-qw-data:/var/lib/kafka"]
+    mem_limit: 640m
+    healthcheck:
+      test: ["CMD-SHELL", "KAFKA_HEAP_OPTS=-Xmx64m /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:19092 >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 15s
+      retries: 10
+      start_period: 60s
+      start_interval: 5s
+
+  clickhouse:
+    <<: *defaults
+    image: ghcr.io/quenchworks/images/clickhouse:26.11.20.21@sha256:55d6bb077d51de1c8d532c8cef098dcbb9a3f63a7157315b4d9b29ecf0d6c47a
+    user: "1001:1001"
+    cap_drop: [ALL]
+    # File bind mounts can leave the drop-in directories owned by root.
+    # Copy only those two inputs to private directories owned by uid 1001.
+    entrypoint:
+      - /bin/bash
+      - -euc
+      - |
+        umask 077
+        [[ "$$CLICKHOUSE_USER" =~ ^[a-zA-Z_][a-zA-Z_0-9]*$$ && "$$CLICKHOUSE_USER" != default ]] || exit 1
+        [[ "$$CLICKHOUSE_DB" =~ ^[a-zA-Z_][a-zA-Z_0-9]*$$ && -n "$$CLICKHOUSE_PASSWORD" ]] || exit 1
+        mkdir -p "$$CLICKHOUSE_CONFIG_DIR/config.d" "$$CLICKHOUSE_CONFIG_DIR/users.d"
+        cp /etc/clickhouse-server/config.d/low-memory.xml "$$CLICKHOUSE_CONFIG_DIR/config.d/"
+        cp /etc/clickhouse-server/users.d/zz-remove-default.xml "$$CLICKHOUSE_CONFIG_DIR/users.d/zz-remove-default.xml"
+        exec /usr/bin/docker-entrypoint.sh
+    environment:
+      CLICKHOUSE_CONFIG_DIR: /etc/clickhouse-server/runtime
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-onemarket}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-onemarket}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "0"
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-onemarket}
+    ports: ["127.0.0.1:${CLICKHOUSE_HTTP_PORT:-8123}:8123"]
+    volumes:
+      - clickhouse-qw-data:/var/lib/clickhouse
+      - ./clickhouse/low-memory.xml:/etc/clickhouse-server/config.d/low-memory.xml:ro
+      - ./clickhouse/remove-default.xml:/etc/clickhouse-server/users.d/zz-remove-default.xml:ro
+    ulimits: { nofile: { soft: 262144, hard: 262144 } }
+    mem_limit: 900m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  # S3 API only; the master, volume and filer ports are not published.
+  object-store:
+    <<: *defaults
+    image: ghcr.io/quenchworks/images/seaweedfs:4.58@sha256:27d04c00291f3857efe976ffcdc33ba985b3bbcd3034396ae370409c865f2f15
+    user: "1001:1001"
+    cap_drop: [ALL]
+    # The publisher interpolates both keys into a JSON file on the data
+    # volume. Refuse empty or unsafe values and restrict its permissions.
+    entrypoint:
+      - /bin/sh
+      - -euc
+      - |
+        umask 077
+        for value in "$$SEAWEED_S3_ACCESS_KEY" "$$SEAWEED_S3_SECRET_KEY"; do
+          case "$$value" in
+            ''|*[[:cntrl:]]*|*'"'*|*'\'*) exit 1 ;;
+          esac
+        done
+        # The publisher sets -ip.bind=0.0.0.0 before its forwarded arguments.
+        # Keep master, volume and filer on container loopback. Only the
+        # gateway needs to bind the container network for the S3 client.
+        exec /usr/local/bin/docker-entrypoint.sh "$$@" -ip.bind=127.0.0.1 -s3.ip.bind=0.0.0.0
+      - seaweedfs
+    # The entrypoint adds server, -dir, -s3, the S3 port and the authentication file.
+    command: ["-ip=127.0.0.1", "-volume.max=8", "-master.volumeSizeLimitMB=64"]
+    environment:
+      SEAWEED_S3_PORT: "9000"
+      SEAWEED_S3_ACCESS_KEY: ${S3_ACCESS_KEY:-onemarket}
+      SEAWEED_S3_SECRET_KEY: ${S3_SECRET_KEY:-onemarket}
+    ports: ["127.0.0.1:${S3_PORT:-9000}:9000"]
+    volumes: ["object-store-qw-data:/data"]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:9000/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+
+  # The collector image has no shell or HTTP client, so it cannot run a
+  # container healthcheck. Prometheus scrapes it; `up{job="otel-collector"}` is
+  # the health signal.
+  otel-collector:
+    <<: *defaults
+    profiles: [observability]
+    image: docker.io/otel/opentelemetry-collector-contrib:0.166.0@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f
+    cap_drop: [ALL]
+    command: ["--config=/etc/otel/config.yaml"]
+    ports:
+      - "127.0.0.1:${OTLP_GRPC_PORT:-4317}:4317"
+      - "127.0.0.1:${OTLP_HTTP_PORT:-4318}:4318"
+    volumes: ["./observability/otel-collector.yaml:/etc/otel/config.yaml:ro"]
+    mem_limit: 256m
+
+  prometheus:
+    <<: *defaults
+    profiles: [observability]
+    image: ghcr.io/quenchworks/images/prometheus:3.16.0@sha256:d5b37c94aa56202fad9dc43e817a18dd34327c42498c33a9e5401b28a6048f49
+    user: "1001:1001"
+    cap_drop: [ALL]
+    # Avoid the wrapper's extra config flags and unauthenticated lifecycle API.
+    entrypoint: ["/usr/bin/prometheus"]
+    command: ["--config.file=/etc/prometheus/prometheus.yaml", "--storage.tsdb.path=/prometheus", "--storage.tsdb.retention.time=2d"]
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"]
+    volumes:
+      - ./observability/prometheus.yaml:/etc/prometheus/prometheus.yaml:ro
+      - prometheus-qw-data:/prometheus
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  grafana:
+    <<: *defaults
+    profiles: [observability]
+    image: ghcr.io/quenchworks/images/grafana:13.4.0@sha256:305b73887e68c016e513ff49e5fef704836c9ed0ce5088b1f346096fcca642b8
+    user: "1001:1001"
+    cap_drop: [ALL]
+    # The proposed base enables unsigned bundled plugins. The launch gate
+    # requires a replacement digest with a signed Prometheus plugin.
+    command: ["cfg:plugins.allow_loading_unsigned_plugins="]
+    read_only: true
+    tmpfs:
+      - /var/lib/grafana:rw,noexec,nosuid,nodev,uid=1001,gid=1001,mode=0700,size=64m
+      - /var/log/grafana:rw,noexec,nosuid,nodev,uid=1001,gid=1001,mode=0700,size=16m
+      - /tmp:rw,noexec,nosuid,nodev,uid=1001,gid=1001,mode=0700,size=32m
+    environment:
+      GF_PLUGINS_PLUGIN_ADMIN_ENABLED: "false"
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-onemarket}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-onemarket}
+      # No outbound calls from a local stack.
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    volumes: ["./observability/grafana/datasources.yaml:/etc/grafana/provisioning/datasources/onemarket.yaml:ro"]
+    depends_on: { prometheus: { condition: service_healthy } }
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  postgres17-qw-data:
+  kafka43-qw-data:
+  clickhouse-qw-data:
+  object-store-qw-data:
+  prometheus-qw-data:

@@ -1,0 +1,386 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "core": {
+    "state": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "outputs": [
+      11520,
+      0,
+      1509978240,
+      1215971899390074240,
+      1216172134540287360,
+      607988272756665600
+    ]
+  },
+  "streams": [
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.orders",
+      "state_hex_words": [
+        "bc4be88810a4643e",
+        "a950594f47a71d51",
+        "ae8998cd99d82761",
+        "76f54e08cd12bb6c"
+      ],
+      "outputs": [
+        10365447736233533407,
+        6384823539337543156,
+        15252758793270900364,
+        15645206236511796021,
+        1356246545437257363
+      ]
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "workload.arrivals",
+      "state_hex_words": [
+        "7e260098c50b73da",
+        "665e59db953a2b17",
+        "7363b4a520ed131e",
+        "8b48aef031baa767"
+      ],
+      "outputs": [
+        5396944705785793015,
+        17611538459936820195,
+        2169754578347793977,
+        9657509897918258263,
+        3891703869750415088
+      ]
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fault.injection",
+      "state_hex_words": [
+        "f822f6567bd2ead6",
+        "8a0abde6a6b34e1c",
+        "8ea45f9171233610",
+        "57ae583349a8dd3e"
+      ],
+      "outputs": [
+        17415637079057856801,
+        5747989108515941679,
+        14588235412299965602,
+        12103328367063599031,
+        9175383365466617133
+      ]
+    }
+  ],
+  "bounded": [
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.orders",
+      "n": 1,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "draws_consumed": 8
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.orders",
+      "n": 6,
+      "values": [
+        1,
+        4,
+        4,
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "draws_consumed": 8
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.orders",
+      "n": 1000,
+      "values": [
+        407,
+        156,
+        364,
+        21,
+        363,
+        520,
+        939,
+        120
+      ],
+      "draws_consumed": 8
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.orders",
+      "n": 9223372036854775809,
+      "values": [
+        1142075699378757598,
+        6029386756416124555,
+        6421834199657020212,
+        8664121495966971130,
+        8018041855265791311,
+        8906509017514394910,
+        6216895869452615933,
+        4686386232852351445
+      ],
+      "draws_consumed": 13
+    }
+  ],
+  "shuffle": {
+    "master_seed": 20261212,
+    "purpose": "fixture.shuffle",
+    "n": 10,
+    "result": [
+      1,
+      7,
+      0,
+      2,
+      8,
+      5,
+      9,
+      4,
+      3,
+      6
+    ]
+  },
+  "range": [
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.range",
+      "lo": -3,
+      "hi": 3,
+      "values": [
+        3,
+        3,
+        -2,
+        1,
+        -1,
+        2
+      ],
+      "draws_consumed": 6
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.range",
+      "lo": 5,
+      "hi": 5,
+      "values": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "draws_consumed": 6
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.range",
+      "lo": -9223372036854775808,
+      "hi": 9223372036854775807,
+      "values": [
+        378513820533204656,
+        1288376325727157477,
+        8206506766171869317,
+        -4572164185809619012,
+        4671018851915740452,
+        -6382701125387360288
+      ],
+      "draws_consumed": 6
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.range",
+      "lo": -9223372036854775808,
+      "hi": 0,
+      "values": [
+        -4572164185809619013,
+        -6382701125387360289,
+        -1458054135088744237,
+        -4319810928091581179,
+        -7041132373045219061,
+        -541287853035485209
+      ],
+      "draws_consumed": 12
+    }
+  ],
+  "chance": [
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.chance",
+      "num": 3,
+      "den": 10,
+      "values": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "draws_consumed": 8
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.chance",
+      "num": 0,
+      "den": 1,
+      "values": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "draws_consumed": 8
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.chance",
+      "num": 1,
+      "den": 1,
+      "values": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "draws_consumed": 8
+    }
+  ],
+  "weighted": [
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.weighted",
+      "weights": [
+        1,
+        2,
+        3
+      ],
+      "values": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "draws_consumed": 8
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.weighted",
+      "weights": [
+        0,
+        5,
+        0,
+        5
+      ],
+      "values": [
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1
+      ],
+      "draws_consumed": 8
+    },
+    {
+      "master_seed": 20261212,
+      "purpose": "fixture.weighted",
+      "weights": [
+        9223372036854775808,
+        9223372036854775807
+      ],
+      "values": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "draws_consumed": 8
+    }
+  ],
+  "errors": [
+    {
+      "call": "bounded",
+      "arguments": [
+        0
+      ],
+      "error": "E_PRNG_ARGUMENT"
+    },
+    {
+      "call": "range",
+      "arguments": [
+        1,
+        0
+      ],
+      "error": "E_PRNG_ARGUMENT"
+    },
+    {
+      "call": "chance",
+      "arguments": [
+        0,
+        0
+      ],
+      "error": "E_PRNG_ARGUMENT"
+    },
+    {
+      "call": "chance",
+      "arguments": [
+        2,
+        1
+      ],
+      "error": "E_PRNG_ARGUMENT"
+    },
+    {
+      "call": "weighted",
+      "arguments": [],
+      "error": "E_PRNG_ARGUMENT"
+    },
+    {
+      "call": "weighted",
+      "arguments": [
+        0,
+        0
+      ],
+      "error": "E_PRNG_ARGUMENT"
+    },
+    {
+      "call": "weighted",
+      "arguments": [
+        18446744073709551615,
+        1
+      ],
+      "error": "E_PRNG_ARGUMENT"
+    }
+  ]
+}

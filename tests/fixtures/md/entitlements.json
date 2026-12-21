@@ -1,0 +1,8 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "principal": "sim-analyst",
+  "permission": "INTERNAL_REPLAY",
+  "business_date": "2026-12-12",
+  "instrument_id": 123456,
+  "rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9"
+}

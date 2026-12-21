@@ -1,0 +1,41 @@
+{
+  "schema": "onemarket.rule_pack.v1",
+  "name": "syn-gross",
+  "scope": "settlement",
+  "revision": 1,
+  "label": "SYNTHETIC_REFERENCE",
+  "effective_from": "2026-01-01",
+  "requires": [
+    "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9"
+  ],
+  "blocked_by": [],
+  "rules": {
+    "business_dates": [
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17"
+    ],
+    "instruments": [
+      {
+        "instrument_id": 123456,
+        "business_days": 2,
+        "corporate_action_dates": []
+      },
+      {
+        "instrument_id": 123457,
+        "business_days": 3,
+        "corporate_action_dates": []
+      },
+      {
+        "instrument_id": 123458,
+        "business_days": 2,
+        "corporate_action_dates": [
+          "2026-12-14"
+        ]
+      }
+    ],
+    "scrip_netting_enabled": false
+  }
+}

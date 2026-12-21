@@ -1,0 +1,238 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "accept": [
+    {
+      "name": "key-order",
+      "input_hex": "7b2262223a312c2261223a322c22615f62223a332c226131223a347d",
+      "input": "{\"b\":1,\"a\":2,\"a_b\":3,\"a1\":4}",
+      "canonical_hex": "7b2261223a322c226131223a342c22615f62223a332c2262223a317d",
+      "canonical": "{\"a\":2,\"a1\":4,\"a_b\":3,\"b\":1}",
+      "sha256": "ba17ddd3ba9ab90d86d633e13c01144d217437746cf3f5bcb041c4e772b1d13b"
+    },
+    {
+      "name": "whitespace-nested",
+      "input_hex": "207b20227a22203a205b2033202c2031202c2032205d202c20226122203a207b20227922203a2074727565202c20227822203a2066616c7365207d207d20",
+      "input": " { \"z\" : [ 3 , 1 , 2 ] , \"a\" : { \"y\" : true , \"x\" : false } } ",
+      "canonical_hex": "7b2261223a7b2278223a66616c73652c2279223a747275657d2c227a223a5b332c312c325d7d",
+      "canonical": "{\"a\":{\"x\":false,\"y\":true},\"z\":[3,1,2]}",
+      "sha256": "6ddd5935470e5af9bed425880f3e990ad950a21c60d7228cd4d7ebfa59d36db2"
+    },
+    {
+      "name": "integers-beyond-2p53",
+      "input_hex": "7b226936345f6d696e223a2d393232333337323033363835343737353830382c227536345f6d6178223a31383434363734343037333730393535313631352c227035337031223a393030373139393235343734303939332c22693132385f6d6178223a3137303134313138333436303436393233313733313638373330333731353838343130353732372c22693132385f6d696e223a2d3137303134313138333436303436393233313733313638373330333731353838343130353732382c227a65726f223a307d",
+      "input": "{\"i64_min\":-9223372036854775808,\"u64_max\":18446744073709551615,\"p53p1\":9007199254740993,\"i128_max\":170141183460469231731687303715884105727,\"i128_min\":-170141183460469231731687303715884105728,\"zero\":0}",
+      "canonical_hex": "7b22693132385f6d6178223a3137303134313138333436303436393233313733313638373330333731353838343130353732372c22693132385f6d696e223a2d3137303134313138333436303436393233313733313638373330333731353838343130353732382c226936345f6d696e223a2d393232333337323033363835343737353830382c227035337031223a393030373139393235343734303939332c227536345f6d6178223a31383434363734343037333730393535313631352c227a65726f223a307d",
+      "canonical": "{\"i128_max\":170141183460469231731687303715884105727,\"i128_min\":-170141183460469231731687303715884105728,\"i64_min\":-9223372036854775808,\"p53p1\":9007199254740993,\"u64_max\":18446744073709551615,\"zero\":0}",
+      "sha256": "3fa34142b688aba555c72863801a0387fab02c689293ba0d549fc178ec7b446f"
+    },
+    {
+      "name": "escapes",
+      "input_hex": "7b2273223a22715c2220625c5c20735c2f205c625c745c6e5c665c72205c7530303031205c7530303146203c3e26227d",
+      "input": "{\"s\":\"q\\\" b\\\\ s\\/ \\b\\t\\n\\f\\r \\u0001 \\u001F <>&\"}",
+      "canonical_hex": "7b2273223a22715c2220625c5c20732f205c625c745c6e5c665c72205c7530303031205c7530303166203c3e26227d",
+      "canonical": "{\"s\":\"q\\\" b\\\\ s/ \\b\\t\\n\\f\\r \\u0001 \\u001f <>&\"}",
+      "sha256": "256ebf5bce47c8b4719fb38f3cfb8ad174a0f89a1d1cf87c1cfc30ed31755951"
+    },
+    {
+      "name": "unicode-raw",
+      "input_hex": "7b2273223a225c75303961325c75303962655c75303939355c7530396265205c7530303766205c7532303238205c75643833645c7564653030227d",
+      "input": "{\"s\":\"\\u09a2\\u09be\\u0995\\u09be \\u007f \\u2028 \\ud83d\\ude00\"}",
+      "canonical_hex": "7b2273223a22e0a6a2e0a6bee0a695e0a6be207f20e280a820f09f9880227d",
+      "canonical": "{\"s\":\"\u09a2\u09be\u0995\u09be \u007f \u2028 \ud83d\ude00\"}",
+      "sha256": "a83ddafa037d33a10ca5d68a385724ebd8f3571362c717e130d8a7f4d5f814f2"
+    },
+    {
+      "name": "no-normalization",
+      "input_hex": "7b22636f6d706f736564223a225c7530306539222c226465636f6d706f736564223a22655c7530333031227d",
+      "input": "{\"composed\":\"\\u00e9\",\"decomposed\":\"e\\u0301\"}",
+      "canonical_hex": "7b22636f6d706f736564223a22c3a9222c226465636f6d706f736564223a2265cc81227d",
+      "canonical": "{\"composed\":\"\u00e9\",\"decomposed\":\"e\u0301\"}",
+      "sha256": "7f04a9b0f36600f4b530afbb2601cb43068497f57b6ac5e07b2c173534c523ab"
+    },
+    {
+      "name": "empty-values",
+      "input_hex": "7b2261223a5b5d2c226f223a7b7d2c2273223a22227d",
+      "input": "{\"a\":[],\"o\":{},\"s\":\"\"}",
+      "canonical_hex": "7b2261223a5b5d2c226f223a7b7d2c2273223a22227d",
+      "canonical": "{\"a\":[],\"o\":{},\"s\":\"\"}",
+      "sha256": "c127f9b3c6f4233b3976f8e2d54486ab15f9a46cfa50fc14ae6d0787d1ac2917"
+    },
+    {
+      "name": "depth-32-arrays",
+      "input_hex": "7b2261223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+      "input": "{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}",
+      "canonical_hex": "7b2261223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+      "canonical": "{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}",
+      "sha256": "f645ee6e9554ad710e6a5d1ffbf31775ab9edd49f6b3e3661c5f4d079ef0d19a"
+    }
+  ],
+  "reject": [
+    {
+      "name": "fraction",
+      "input_hex": "7b2261223a3130342e32357d",
+      "error": "E_JSON_NUMBER_FORM"
+    },
+    {
+      "name": "fraction-zero",
+      "input_hex": "7b2261223a31303432352e307d",
+      "error": "E_JSON_NUMBER_FORM"
+    },
+    {
+      "name": "exponent",
+      "input_hex": "7b2261223a3165337d",
+      "error": "E_JSON_NUMBER_FORM"
+    },
+    {
+      "name": "minus-zero",
+      "input_hex": "7b2261223a2d307d",
+      "error": "E_JSON_NUMBER_FORM"
+    },
+    {
+      "name": "leading-zero",
+      "input_hex": "7b2261223a3030377d",
+      "error": "E_JSON_NUMBER_FORM"
+    },
+    {
+      "name": "plus-sign",
+      "input_hex": "7b2261223a2b317d",
+      "error": "E_JSON_SYNTAX"
+    },
+    {
+      "name": "nan",
+      "input_hex": "7b2261223a4e614e7d",
+      "error": "E_JSON_SYNTAX"
+    },
+    {
+      "name": "null",
+      "input_hex": "7b2261223a6e756c6c7d",
+      "error": "E_JSON_NULL"
+    },
+    {
+      "name": "duplicate-key",
+      "input_hex": "7b2261223a312c2261223a317d",
+      "error": "E_JSON_DUP_KEY"
+    },
+    {
+      "name": "duplicate-key-escaped",
+      "input_hex": "7b2261223a312c225c7530303631223a317d",
+      "error": "E_JSON_DUP_KEY"
+    },
+    {
+      "name": "uppercase-key",
+      "input_hex": "7b2241223a317d",
+      "error": "E_JSON_KEY"
+    },
+    {
+      "name": "non-ascii-key",
+      "input_hex": "7b22c3a9223a317d",
+      "error": "E_JSON_KEY"
+    },
+    {
+      "name": "lone-high-surrogate",
+      "input_hex": "7b2273223a225c7564383364227d",
+      "error": "E_JSON_SURROGATE"
+    },
+    {
+      "name": "lone-low-surrogate",
+      "input_hex": "7b2273223a225c7564653030227d",
+      "error": "E_JSON_SURROGATE"
+    },
+    {
+      "name": "invalid-utf8",
+      "input_hex": "7b2273223a22ff227d",
+      "error": "E_JSON_UTF8"
+    },
+    {
+      "name": "utf8-encoded-surrogate",
+      "input_hex": "7b2273223a22eda080227d",
+      "error": "E_JSON_UTF8"
+    },
+    {
+      "name": "nul-escape",
+      "input_hex": "7b2273223a225c7530303030227d",
+      "error": "E_JSON_NUL"
+    },
+    {
+      "name": "raw-control",
+      "input_hex": "7b2273223a2209227d",
+      "error": "E_JSON_SYNTAX"
+    },
+    {
+      "name": "over-i128",
+      "input_hex": "7b2261223a3137303134313138333436303436393233313733313638373330333731353838343130353732387d",
+      "error": "E_JSON_RANGE"
+    },
+    {
+      "name": "trailing-comma",
+      "input_hex": "7b2261223a312c7d",
+      "error": "E_JSON_SYNTAX"
+    },
+    {
+      "name": "trailing-data",
+      "input_hex": "7b2261223a317d2078",
+      "error": "E_JSON_SYNTAX"
+    },
+    {
+      "name": "top-level-array",
+      "input_hex": "5b315d",
+      "error": "E_JSON_SYNTAX"
+    },
+    {
+      "name": "bom",
+      "input_hex": "efbbbf7b7d",
+      "error": "E_JSON_SYNTAX"
+    },
+    {
+      "name": "depth-33",
+      "input_hex": "7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b2261223a7b7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d",
+      "error": "E_JSON_DEPTH"
+    },
+    {
+      "name": "depth-33-arrays",
+      "input_hex": "7b2261223a5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5b5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d5d7d",
+      "error": "E_JSON_DEPTH"
+    },
+    {
+      "name": "raw-nul",
+      "input_hex": "7b2273223a2200227d",
+      "error": "E_JSON_NUL"
+    },
+    {
+      "name": "under-i128",
+      "input_hex": "7b2261223a2d3137303134313138333436303436393233313733313638373330333731353838343130353732397d",
+      "error": "E_JSON_RANGE"
+    }
+  ],
+  "not_canonical": [
+    {
+      "name": "whitespace",
+      "input_hex": "7b2261223a20317d",
+      "error": "E_JSON_NOT_CANONICAL"
+    },
+    {
+      "name": "trailing-newline",
+      "input_hex": "7b2261223a317d0a",
+      "error": "E_JSON_NOT_CANONICAL"
+    },
+    {
+      "name": "key-order",
+      "input_hex": "7b2262223a312c2261223a327d",
+      "error": "E_JSON_NOT_CANONICAL"
+    },
+    {
+      "name": "escaped-solidus",
+      "input_hex": "7b2273223a225c2f227d",
+      "error": "E_JSON_NOT_CANONICAL"
+    },
+    {
+      "name": "escaped-letter",
+      "input_hex": "7b2273223a225c7530303631227d",
+      "error": "E_JSON_NOT_CANONICAL"
+    },
+    {
+      "name": "uppercase-hex",
+      "input_hex": "7b2273223a225c7530303146227d",
+      "error": "E_JSON_NOT_CANONICAL"
+    }
+  ]
+}

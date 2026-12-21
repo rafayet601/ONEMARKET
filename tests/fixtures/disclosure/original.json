@@ -1,0 +1,43 @@
+{
+  "filing": {
+    "label": "SYNTHETIC_REFERENCE",
+    "issuer": "SYN-ISSUER-0001",
+    "series": "SYN-FILING-000001",
+    "rule_set_id": "sha256:77738466f24ab7527ee3b2a8f66fd0dca3f34bf46d63438e9750213603a8d6c4",
+    "taxonomy": "SYN-BALANCE-1",
+    "previous_hash": "",
+    "version": 1,
+    "filed_at": "2026-12-14T10:21:00.000000000Z",
+    "context": {
+      "entity": "SYN-ISSUER-0001",
+      "period_end": "2026-09-30",
+      "currency": "BDT",
+      "minor_exponent": 2
+    },
+    "facts": [
+      {
+        "concept": "syn_assets",
+        "amount_minor": 100000
+      },
+      {
+        "concept": "syn_liabilities",
+        "amount_minor": 35000
+      },
+      {
+        "concept": "syn_equity",
+        "amount_minor": 65000
+      }
+    ],
+    "en": {
+      "title": "Sample balance sheet",
+      "summary": "Synthetic figures for September 2026.",
+      "correction": ""
+    },
+    "bn": {
+      "title": "নমুনা স্থিতিপত্র",
+      "summary": "সেপ্টেম্বর ২০২৬ এর কাল্পনিক হিসাব।",
+      "correction": ""
+    }
+  },
+  "signature": "230e06825ae4b1698ff6af93f171e93a670bee4d7e54169f725c9e50a0de0bc0dfe8564a18023ec489a153b380a7b04b13187d5446f8781d3e4472c05eb9f20a"
+}

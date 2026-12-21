@@ -1,0 +1,11 @@
+# Amending a working order
+
+P02-E01, P02-E02, P02-E05, P06-E01 · Draft · SYNTHETIC_REFERENCE · SIM only
+
+A trader may change the limit price and open shares of a single owned, working order. The new quantity is the desired remainder. Previous fills remain booked against the original order. Show the prior and proposed cash or stock holds and the loss of queue priority before confirmation. Changes of account, side and instrument are forbidden. Bind the review to the session generation, previous receipt and idempotency key. A stale or uncertain attempt requires reconciliation. Never silently submit a second order.
+
+The continuous instruction uses the existing BUY or SELL with `target_order=0` and a new optional positive `replaces` field naming the old lane-local exchange ID. Omit it on all legacy instructions, preserving their canonical bytes and behavior. An amendment is manual, never a control or a cancellation. The existing SIM price-time rule pack requires reset priority. Validate ownership, side, entitlement, kill state, tick, lot, remaining exposure, rate, self-trade checks and the C++ gate with credit for only that order's remaining reservation. Denial keeps the original exposure and priority unchanged. Successful decision `REPLACED` carries a fresh exchange ID.
+
+Use the sole portfolio writer. After authorization, confirm cancellation and place the authorized replacement consecutively on the same private book, then reconcile all trades, holdings and open-order digest before publishing one durable wave. There is no intermediate receipt or intervening command. Any failure discards the uncommitted worker. Retry or restart verifies the pinned prefix and recovers one result. This gives atomic publication in this local simulator. No claim about a remote venue is made. The settlement projection must resolve each fill to the correct original or replacement ID, including both in the same wave.
+
+Cover partial fills, a crossing replacement, resource reductions and increases, rejection, stale and late delivery, self-trade protection, FIFO, restart, a lost reply, duplicate/conflicting keys, halt and settlement. The standalone file uses bounded precomputed simulator outcomes. Never present a hypothetical execution as a confirmed fill.

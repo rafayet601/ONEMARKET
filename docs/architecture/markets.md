@@ -1,0 +1,17 @@
+# Read-only market data and recovery
+
+2026-12-15 · P04-E02, P04-E03, P02-E05 · SIM · SYNTHETIC_REFERENCE · Proposed
+
+The preferred source for a future authorized deployment is Dhaka Stock Exchange MDS. The [product list](https://www.dse.com.bd/products) and the linked [data sheet](https://www.dse.com.bd/api/pageDocuments/file/iMDS-1.pdf) disagree about the delay. Treat the service tier, actual timeliness, specification and rights as unconfirmed. Keep [U-009 and GAP-1](context-map.md) open. The [program](../../manifests/program.yaml) is limited to SIM. Under the [release policy](../spec/onemarket-technical-handoff.md#L440), a signed human decision is required before any live connectivity. Neither a broker's order API nor public web pages supply a substitute grant.
+
+## Working objective
+
+Make a separate read-only Markets workspace reliable under interruption. Show the age and sequence of the last trustworthy observation in the session's own time. Never silently advance over loss or present synthetic, delayed or stale data as live. Keep the practice portfolio and its orders isolated even when a quote feed fails. A real provider adapter, user authorization, redistribution controls and certification must follow the licensed specification when available. Do not infer the exchange protocol from this exercise.
+
+## Design before implementation
+
+* The dashboard builder verifies a deterministic simulation using the existing matching and replay programs. Derive a [fixed five-instrument recording](market-stream.md) in a distinct document. The trading workspace can open it as a separate tab without opener access. No order forms, practice handlers, account data, browser storage or credentials in the viewer. Keep the original standalone dashboard usable by itself.
+* The [display](markets-view.md) consumes an initial snapshot followed by one ordered frame of five trades at a time. Each contributes once to share volume, turnover and interval candles. Withhold all depth until the one observed book at the end. Never fill missing levels or display a future trade. All amounts use integer minor units.
+* Provide both a disconnected replay and a [loopback WebSocket](markets-transport.md) replay on a dedicated origin. Start at frame 240 of 720. The local socket transmits a verified prefix and then bounded increments. Preserve the last verified sequence and stop on a gap, inconsistency, backlog or timeout. Reconnect from that sequence with bounded retries. Require a fresh, validated snapshot before resuming. A manual restart deliberately creates a new session. Replay intervals and watchdog thresholds are simulator settings.
+* Bind the page to the fixed projected tape. The offline file has no network access. The socket page contains the expected identity and per-frame hashes instead of the future prices. Compare expected bytes independently of incoming sequence claims. Reconnecting at an earlier sequence or replacing even one previously observed trade must fail. This detects divergence from the packaged fixture. It cannot authenticate an external publisher or a modified page.
+* Test malformed and out-of-order data, reconnect races, stale duplicates, terminal depth, turnover, all supported intervals, original order flow invariants, keyboard controls and narrow layouts. Retain failures and separate the actual transport check from deterministic browser and protocol exercises. No deployment, order routing or change of release status.

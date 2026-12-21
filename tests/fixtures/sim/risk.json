@@ -1,0 +1,16 @@
+{
+ "label":"SYNTHETIC_REFERENCE",
+ "effective_from":"2026-01-01",
+ "market_rule_set_id":"sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+ "instrument_id":123456,
+ "min_price_ticks":100,
+ "max_price_ticks":20000,
+ "tick":5,
+ "lot":10,
+ "window_ns":1000000000,
+ "attempt_limit":4,
+ "max_qty_units":100000,
+ "tick_value_minor":1,
+ "currency":"BDT",
+ "self_trade_prevention":true
+}

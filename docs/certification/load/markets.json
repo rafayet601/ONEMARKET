@@ -1,0 +1,343 @@
+{
+  "completed": 46080,
+  "elapsed_ticks_ns": 591747255,
+  "environment": "SIM",
+  "final_snapshot_sha256": "69868798ad9608fd18c623a4089eebf16aa41c54b49982aec65dce719ca35a77",
+  "frames_per_burst": 720,
+  "head": "9769021822ad7bff7256425d5639d59b32faef8a70e6685a15d7649811f64f26",
+  "host": [
+    "Darwin",
+    "arm64",
+    "3.9.6"
+  ],
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "method": "Serial unpaced 720-tick lists, five prints per tick. Separate projection and snapshot clocks. Each snapshot plus the burst suffix matched the full result. Timings exclude SIM generation, JSON output checks, suffix assembly, sockets, pacing and rendering.",
+  "offered": 46080,
+  "projection_ns": 14120416,
+  "samples": [
+    {
+      "resume_at": 1,
+      "snapshot_ns": 29291,
+      "ticks_ns": 9382208
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 2007541,
+      "ticks_ns": 8973167
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 1970583,
+      "ticks_ns": 8891625
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 1873042,
+      "ticks_ns": 9015375
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 2825833,
+      "ticks_ns": 8992959
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 6071208,
+      "ticks_ns": 8836584
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 5507959,
+      "ticks_ns": 8868583
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 5546959,
+      "ticks_ns": 8910083
+    },
+    {
+      "resume_at": 1,
+      "snapshot_ns": 27417,
+      "ticks_ns": 9238792
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 1853125,
+      "ticks_ns": 8808709
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 1843292,
+      "ticks_ns": 8887458
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 1840500,
+      "ticks_ns": 8937375
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 2878458,
+      "ticks_ns": 8956834
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 4768417,
+      "ticks_ns": 8834166
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 5636917,
+      "ticks_ns": 8858792
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 5684042,
+      "ticks_ns": 8938250
+    },
+    {
+      "resume_at": 1,
+      "snapshot_ns": 27708,
+      "ticks_ns": 9011208
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 1818500,
+      "ticks_ns": 8861667
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 1941875,
+      "ticks_ns": 10161167
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 2028125,
+      "ticks_ns": 8829334
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 2735917,
+      "ticks_ns": 8931417
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 4554750,
+      "ticks_ns": 8845667
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 5562084,
+      "ticks_ns": 8972583
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 5796583,
+      "ticks_ns": 8723500
+    },
+    {
+      "resume_at": 1,
+      "snapshot_ns": 28208,
+      "ticks_ns": 9015500
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 1961958,
+      "ticks_ns": 9323833
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 1847791,
+      "ticks_ns": 9709375
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 1881667,
+      "ticks_ns": 9515667
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 2673875,
+      "ticks_ns": 9083834
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 4522333,
+      "ticks_ns": 8866167
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 5419709,
+      "ticks_ns": 8966792
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 5549875,
+      "ticks_ns": 10272958
+    },
+    {
+      "resume_at": 1,
+      "snapshot_ns": 28083,
+      "ticks_ns": 8884833
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 1885583,
+      "ticks_ns": 9060625
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 1964250,
+      "ticks_ns": 9627417
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 1983333,
+      "ticks_ns": 9487500
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 3024708,
+      "ticks_ns": 9673500
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 5296500,
+      "ticks_ns": 10780959
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 5440417,
+      "ticks_ns": 9169334
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 5400208,
+      "ticks_ns": 9339709
+    },
+    {
+      "resume_at": 1,
+      "snapshot_ns": 27750,
+      "ticks_ns": 8952000
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 2154208,
+      "ticks_ns": 8991959
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 2020667,
+      "ticks_ns": 8781208
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 1970959,
+      "ticks_ns": 9405375
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 3060375,
+      "ticks_ns": 11542375
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 6624750,
+      "ticks_ns": 9630417
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 5680667,
+      "ticks_ns": 9624000
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 6020125,
+      "ticks_ns": 8735333
+    },
+    {
+      "resume_at": 1,
+      "snapshot_ns": 39750,
+      "ticks_ns": 8898584
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 1829042,
+      "ticks_ns": 8741917
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 1811458,
+      "ticks_ns": 8917292
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 1806625,
+      "ticks_ns": 8998458
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 2983042,
+      "ticks_ns": 8741125
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 5076250,
+      "ticks_ns": 9416166
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 6232833,
+      "ticks_ns": 9625875
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 5781833,
+      "ticks_ns": 9064000
+    },
+    {
+      "resume_at": 1,
+      "snapshot_ns": 28709,
+      "ticks_ns": 9149500
+    },
+    {
+      "resume_at": 239,
+      "snapshot_ns": 1850000,
+      "ticks_ns": 10267250
+    },
+    {
+      "resume_at": 240,
+      "snapshot_ns": 1867500,
+      "ticks_ns": 9961708
+    },
+    {
+      "resume_at": 241,
+      "snapshot_ns": 2262792,
+      "ticks_ns": 9072208
+    },
+    {
+      "resume_at": 360,
+      "snapshot_ns": 2880167,
+      "ticks_ns": 9879250
+    },
+    {
+      "resume_at": 600,
+      "snapshot_ns": 4735916,
+      "ticks_ns": 9423500
+    },
+    {
+      "resume_at": 719,
+      "snapshot_ns": 5789125,
+      "ticks_ns": 10060583
+    },
+    {
+      "resume_at": 720,
+      "snapshot_ns": 6143375,
+      "ticks_ns": 9421666
+    }
+  ],
+  "schema": "onemarket.sim.market-load.v1",
+  "ticks_per_s": 77871,
+  "ticks_sha256": "0a26802ee1f159b171c47ca1bd781b5a9d9f4f9245b748301f593e5d6eea3c76"
+}

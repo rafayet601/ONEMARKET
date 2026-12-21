@@ -1,0 +1,399 @@
+{
+  "checks": [
+    {
+      "check": "test_admission",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M6",
+      "requirement_id": "REQ-AUTH-001",
+      "result": "VERIFIED_SIM",
+      "statement": "No production connectivity without written authorization",
+      "status": "REVIEW",
+      "suite": "acceptance",
+      "test_path": "tools/cert-harness/test_journey.py",
+      "verification": "deployment-admission policy test"
+    },
+    {
+      "check": "Verified independent journal decoding",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M1",
+      "requirement_id": "REQ-DET-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Deterministic journal/replay",
+      "status": "REVIEW",
+      "suite": "cpp",
+      "test_path": "tests/chaos/simulator.py",
+      "verification": "golden state-hash test"
+    },
+    {
+      "check": "adjacent reorders",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M3",
+      "requirement_id": "REQ-ORD-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Monotonic source ordering",
+      "status": "REVIEW",
+      "suite": "cpp",
+      "test_path": "tests/chaos/market_data.py",
+      "verification": "exchange ordering and bounded feed reorder"
+    },
+    {
+      "check": "TestPropertyRetry",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "REQ-IDEM-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Duplicate command never creates duplicate logical order",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/session_test.go",
+      "verification": "property/integration test"
+    },
+    {
+      "check": "TestGatewayRejects",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "REQ-RISK-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Exposure-increasing order cannot bypass risk",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/batch_test.go",
+      "verification": "negative bypass test"
+    },
+    {
+      "check": "loss intervals",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M3",
+      "requirement_id": "REQ-MD-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Gapped book cannot be used as valid",
+      "status": "REVIEW",
+      "suite": "cpp",
+      "test_path": "tests/chaos/market_data.py",
+      "verification": "packet-loss recovery test"
+    },
+    {
+      "check": "TestGoldenReports",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M4",
+      "requirement_id": "REQ-SET-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Every execution has one settlement disposition",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/posttrade/replay_test.go",
+      "verification": "EOD reconciliation"
+    },
+    {
+      "check": "TestPropertyApprovalRequiresAllCallbacks",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M5",
+      "requirement_id": "REQ-ONB-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Partner approval needs authoritative evidence",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/onboarding_mock/workflow_test.go",
+      "verification": "workflow negative tests"
+    },
+    {
+      "check": "TestSignedPublicationAndLineage",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M5",
+      "requirement_id": "REQ-DISC-001",
+      "result": "VERIFIED_SIM",
+      "statement": "Original filing immutable and amendments linked",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/disclosure_mock/filing_test.go",
+      "verification": "version/storage test"
+    },
+    {
+      "check": "test_no_activation",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "DEFERRED",
+      "requirement_id": "REQ-PROD-001",
+      "result": "LOCAL_ONLY",
+      "statement": "Product activation requires approval artifact",
+      "status": "BLOCKED",
+      "suite": "acceptance",
+      "test_path": "tools/cert-harness/test_journey.py",
+      "verification": "admission-policy test"
+    },
+    {
+      "check": "STOP-LINE 1",
+      "evidence": "docs/incidents/STOPLINE-2.md",
+      "milestone": "M0",
+      "requirement_id": "REQ-SC-001",
+      "result": "HELD",
+      "statement": "Every release has signed provenance/SBOM",
+      "status": "STOP-LINE",
+      "suite": "incident",
+      "test_path": "docs/incidents/STOPLINE-1.md",
+      "verification": "CI policy"
+    },
+    {
+      "check": "test_recover_without_primary_and_fence_after_failback",
+      "evidence": "docs/architecture/replica-drill.md",
+      "milestone": "DEFERRED",
+      "requirement_id": "REQ-DR-001",
+      "result": "LOCAL_ONLY",
+      "statement": "Old writer fenced before DR promotion",
+      "status": "BLOCKED-STAKEHOLDER",
+      "suite": "replica",
+      "test_path": "tools/recovery/test_replica.py",
+      "verification": "DR game day"
+    },
+    {
+      "check": "TestPropertyRetry",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-01",
+      "result": "VERIFIED_SIM",
+      "statement": "Cash reservations stay within resources",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/session_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestNoBypass",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-02",
+      "result": "VERIFIED_SIM",
+      "statement": "Securities reservations stay within holdings",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/session_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestNoBypass",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-03",
+      "result": "VERIFIED_SIM",
+      "statement": "Tick lot and price checks use versioned rules",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/session_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestNoBypass",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-04",
+      "result": "VERIFIED_SIM",
+      "statement": "Member account instrument and session enabled",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/session_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestPropertyRisk",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-05",
+      "result": "VERIFIED_SIM",
+      "statement": "Kill switch blocks exposure",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/batch_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestNoBypass",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-06",
+      "result": "VERIFIED_SIM",
+      "statement": "Deterministic self-trade prevention",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/session_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestPropertyInvariants",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-07",
+      "result": "VERIFIED_SIM",
+      "statement": "Cash and quantity conserved across order lifecycle",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/batch_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestHistoricalBatchCannotAutomate",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M2",
+      "requirement_id": "RI-08",
+      "result": "VERIFIED_SIM",
+      "statement": "Historical data cannot drive automation",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/oms/batch_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestRuleGates",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M4",
+      "requirement_id": "RI-09",
+      "result": "VERIFIED_SIM",
+      "statement": "Pinned draft rules immutable during replay",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/posttrade/replay_test.go",
+      "verification": "Synthetic regression"
+    },
+    {
+      "check": "TestLabeledReviewAndControls",
+      "evidence": "docs/certification/M6-evidence.md",
+      "milestone": "M4",
+      "requirement_id": "RI-10",
+      "result": "VERIFIED_SIM",
+      "statement": "Surveillance produces evidence only",
+      "status": "REVIEW",
+      "suite": "go",
+      "test_path": "go/posttrade/replay_test.go",
+      "verification": "Synthetic regression"
+    }
+  ],
+  "evidence": {
+    "acceptance": {
+      "file": "acceptance.log",
+      "sha256": "5dbd39ecd74b939c67f82c338c378df02454901d9ae42b0c34209fa160a2a3a9"
+    },
+    "access": {
+      "file": "access.log",
+      "sha256": "e7ed6c7926367cbe81d6608e323c28da5bd48abb480bd27fdcd02ad83bc04065"
+    },
+    "broker": {
+      "file": "broker.log",
+      "sha256": "7ec1dfdc8504d8fe34564dd51f4ff0a484f3814649d38cf070aa9eebc9eb5ed4"
+    },
+    "continuous": {
+      "file": "continuous.log",
+      "sha256": "bdba3b4cc83e4258d2048d42f6c89b9be940c1ffb966b0bee211064691ba5390"
+    },
+    "contracts": {
+      "file": "contracts.log",
+      "sha256": "32619fd7ff464909b435eecc91cca4a3fb5bac8707df333a02362f0cfa62b714"
+    },
+    "cpp": {
+      "file": "cpp.log",
+      "sha256": "6d7dbf9a7ea975a8a92e5f05d2b80acb1189b11fe3827272e7d28be540e5afa7"
+    },
+    "crashes": {
+      "file": "crashes.log",
+      "sha256": "ecc4ab1374e377ce2fe4aa331cfe303f391be318d7c1068558ee3f1942862ba1"
+    },
+    "duplicate": {
+      "file": "duplicate.log",
+      "sha256": "c84701f59533fc2f382c87559ae632ab959d5c690dbd1086688e6de88f51072b"
+    },
+    "durable": {
+      "file": "durable.log",
+      "sha256": "768d4161ab97708bef3b3ccfbe7f29c2bf11b172df5cf170d9cc65d004447faa"
+    },
+    "feed": {
+      "file": "feed.log",
+      "sha256": "3daa9cb0ec41cf0fb89386140a030558aa49210886be204fc73c812f5b6dc351"
+    },
+    "go": {
+      "file": "go.log",
+      "sha256": "2976b4d6244bcc1b9015024bbef9f8808897f71bc2626615d9ad11ca73ee2987"
+    },
+    "image-controls": {
+      "file": "image-controls.log",
+      "sha256": "82bff7f15c0ed37bbb8b70002b41daa7f660ee343846dfdd9d22c3ab92c5bd56"
+    },
+    "inventory": {
+      "file": "inventory.log",
+      "sha256": "d978130f7a835948732df5e08af8c301527962ce3c8c82b07ad12425c44d969c"
+    },
+    "journey": {
+      "file": "journey.log",
+      "sha256": "659c90fa5cee06481ac02fe47181f986488388de877b9e26fea496f3743c3592"
+    },
+    "kafka-controls": {
+      "file": "kafka-controls.log",
+      "sha256": "c96da8e015fe3db9e156a21a6bf1ad05c632bd58f47481cd69e6af799bce3f02"
+    },
+    "kit-controls": {
+      "file": "kit-controls.log",
+      "sha256": "77e29cc7500a6764785809093cb3cbdaab7aebcc92dc8aac3e21c32526595c39"
+    },
+    "load": {
+      "file": "load.log",
+      "sha256": "529e5d76fddb8a100aa28c0f57d2d28013ed14911cbbae2ce77c75686b7ddbc7"
+    },
+    "multi": {
+      "file": "multi.log",
+      "sha256": "358753b4d9b9c8bd42b9c197261fe47f82adc564bc0622b332a001a0f4fa2bc9"
+    },
+    "native-controls": {
+      "file": "native-controls.log",
+      "sha256": "0ea7560090f34181290264ec58e3d52a1f1be83135c351cfe717ba81f8b3fc20"
+    },
+    "package-controls": {
+      "file": "package-controls.log",
+      "sha256": "fdbe47b35576f6991115401478bcc92be568ecb0f2ad14eb5931e475915c4a99"
+    },
+    "plugin-controls": {
+      "file": "plugin-controls.log",
+      "sha256": "121081a19382a5f918d05284fe4019b6275775d3b6b2ef64c639be065c357a67"
+    },
+    "postgres-controls": {
+      "file": "postgres-controls.log",
+      "sha256": "93dee1869eec8a828d04980c1ef2b127470c9561d00d092d7250b8ecd7c4a466"
+    },
+    "posttrade": {
+      "file": "posttrade.log",
+      "sha256": "7e9a929cbdd9808f24c1639729b865b59ad4d31b005fd9e518b04aa8595e5b8f"
+    },
+    "receipts": {
+      "file": "receipts.log",
+      "sha256": "9fc5348baa4bb654c47f753ae13b8b830ea35de3534d881d0fb7cb619cb17b34"
+    },
+    "replica": {
+      "file": "replica.log",
+      "sha256": "8805a4a5a4374a6b53ca98a33feb8c260dd333b56feded7e743d72af728797cb"
+    },
+    "review-controls": {
+      "file": "review-controls.log",
+      "sha256": "0ef0546d8a59632840d12c5dae250e007699acc89b02bcb0182a317e90b5e402"
+    },
+    "scheduled": {
+      "file": "scheduled.log",
+      "sha256": "6f278f210828dc02c2d1feb957a970853a04b28030415d7226467bfc7e4515f3"
+    },
+    "services-controls": {
+      "file": "services-controls.log",
+      "sha256": "dd28fe1a2a8b9b645aa2a79f9dee44f36c353a1ac9ab08a904ed4ce1fbc68a44"
+    },
+    "sim": {
+      "file": "sim.log",
+      "sha256": "920c6b9bfba95afae5d178c1bbf43298c305008f52f0d1af958b009c76c3a0b1"
+    },
+    "tool-controls": {
+      "file": "tool-controls.log",
+      "sha256": "256e522023085f384456c7ccd4f90e8f8e7c82aeb08e54f03c57ad20e158a10c"
+    },
+    "warehouse": {
+      "file": "warehouse.log",
+      "sha256": "77cbab29de83fa5d304be81184c8aae9dc3f75d47c608d5eb7498774403bf315"
+    }
+  },
+  "journey_hash": "27338676a8d97f1bab18e03e3d143029851282282f3d789837a2cbf0bd145804",
+  "label": "SYNTHETIC_REFERENCE",
+  "matrix_hash": "0928b74b1858f885981a742312815e41566bd292c767ea6c453f063178db5dd6",
+  "release_authorized": false,
+  "schema": "onemarket.sim.certification.v1"
+}

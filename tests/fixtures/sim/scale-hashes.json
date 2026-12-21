@@ -1,0 +1,20 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "batches": {
+    "8": {
+      "feed": "7fdc1cd2c640e6dee1c276fc693f6e721b72b8656b9d10d6f2277eaed7973c44",
+      "journal": "e162fcadccb0b0dd8ef985e78a7c31ef251a6bfc8f8790c61a789f67815f7896",
+      "ledger": "9cba4465f11aa1521cba72b455e224d57695b88a2622cc930e543e9f3d07c5ef"
+    },
+    "64": {
+      "feed": "c8999bb62fe25622cd479e63bfc888f40d3027640a786636ed79373c498b07d4",
+      "journal": "2812ec2cdf41eb1f9a1bf1cc180bc65d13b2a9765057477cbc9fb2bded6716cf",
+      "ledger": "2d7203333b051f8d885968c6dc12290e3b32cb43a9155345750a8f534d47cfc7"
+    },
+    "256": {
+      "feed": "98f56af0028b1413bb1a2ad766d0a245648abcc3a81ac0da102c05120fd02b22",
+      "journal": "17c4f6269193dcf8f743890c1b2c6bfb3684796ff98567ee7370b5590d6a7e47",
+      "ledger": "ed1995de1ee239f54a09d203bce9571796e94bb0b9de52582049a76de2b4bc83"
+    }
+  }
+}

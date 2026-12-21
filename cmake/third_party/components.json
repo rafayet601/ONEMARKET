@@ -1,0 +1,15 @@
+{
+  "comment": "Vendored code that package scanners cannot see. cmake/ThirdParty.cmake verifies sha256 at configure time; tools/scripts/sbom_merge.py adds each entry to the SBOM.",
+  "components": [
+    {
+      "name": "doctest",
+      "version": "2.5.3",
+      "license": "MIT",
+      "purl": "pkg:github/doctest/doctest@v2.5.3",
+      "source": "https://raw.githubusercontent.com/doctest/doctest/2d0a9359a60c51affe2a9bebb1be1dca47868151/doctest/doctest.h",
+      "file": "cmake/third_party/doctest/doctest/doctest.h",
+      "sha256": "cfd518a3ef90f67e1f3ba514df23fb3627437de1a2feeba78cf5062a40021421",
+      "scope": "test-only, never linked into a service"
+    }
+  ]
+}

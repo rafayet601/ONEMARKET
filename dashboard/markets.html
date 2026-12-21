@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src __MARKETS_CSP__; form-action 'none'; base-uri 'none'">
+<title>OneMarket · Markets · SIM</title>
+<style>/*__MARKETS_CSS__*/</style>
+</head>
+<body>
+<header>
+  <div class="frame" id="marketHeader">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path fill="var(--mint)" d="M17 1 33 10v8l-7-4V14L17 9 8 14v9l9 5v8L1 27V10z"/>
+        <path fill="#27a99b" d="m19 36 15-9v-7L18 11l-7 4 15 9-7 4zM10 17l7 4v5l-7-4z"/>
+      </svg>OneMarket
+    </div>
+    <h1>Markets</h1>
+    <div class="date">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4"/></svg>
+      <span id="marketDate"></span>
+    </div>
+    <strong class="badge"><i></i>SIM <span>· Read only</span></strong>
+  </div>
+</header>
+<main class="frame" id="markets">
+  <noscript>Enable JavaScript to view the recorded SIM session.</noscript>
+  <section id="marketControls" aria-label="Historical replay">
+    <div class="source">
+      <div class="clock"><strong id="marketClock">--:--:--</strong>
+        <span id="marketStatus" role="status" tabindex="-1">Waiting</span>
+      </div>
+      <div id="marketMode">Historical simulation</div>
+    </div>
+    <div class="timeline">
+      <div class="sequence"><span>Update <b id="marketSequence">0 / 720</b></span><span id="marketRecoveries"></span></div>
+      <progress id="marketProgress" max="720" value="0" aria-label="Replay progress"></progress>
+    </div>
+    <div class="transport">
+      <button id="marketRestart" type="button" data-market="restart" aria-label="Restart replay" title="Restart replay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+      </button>
+      <button id="marketPrevious" type="button" data-market="previous" aria-label="Previous update" title="Previous update" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button id="marketPlay" class="primary" type="button" data-market="play">Play</button>
+      <button id="marketNext" type="button" data-market="next" aria-label="Next update" title="Next update" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <button id="marketFinish" type="button" data-market="finish" aria-label="Jump to final snapshot" title="Jump to final snapshot">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l10-7zM19 5v14"/></svg>
+      </button>
+      <div class="switch" id="marketSpeed" role="group" aria-label="Replay speed">
+        <button id="speed1" type="button" data-market="speed:1">1×</button>
+        <button id="speed4" type="button" data-market="speed:4">4×</button>
+        <button id="speed16" type="button" data-market="speed:16">16×</button>
+      </div>
+      <button id="marketGap" type="button" data-market="gap">Simulate gap</button>
+      <button id="marketDisconnect" type="button" data-market="disconnect" hidden>Simulate disconnect</button>
+      <button id="marketRecover" class="primary" type="button" data-market="recover" hidden>Recover</button>
+    </div>
+  </section>
+  <p id="marketReason" role="status" hidden></p>
+  <section id="marketWatch" aria-label="Watchlist" hidden>
+    <button id="watch0" type="button" data-market="select:0"></button>
+    <button id="watch1" type="button" data-market="select:1"></button>
+    <button id="watch2" type="button" data-market="select:2"></button>
+    <button id="watch3" type="button" data-market="select:3"></button>
+    <button id="watch4" type="button" data-market="select:4"></button>
+  </section>
+  <div class="workspace">
+    <section class="panel prices" aria-label="Price and volume">
+      <div id="marketQuote">
+        <div class="instrument">
+          <span id="marketMark"></span>
+          <div><h2 id="marketSymbol">Markets</h2><span id="marketIssuer"></span></div>
+        </div>
+        <div class="latest">
+          <div><strong id="marketLast">—</strong> <span>BDT</span></div>
+          <b id="marketChange"></b>
+        </div>
+        <dl id="marketStats"></dl>
+      </div>
+      <div class="chart-toolbar">
+        <div id="marketOhlc"></div>
+        <div class="chart-tools">
+          <div class="switch" id="marketIntervals" role="group" aria-label="Candle interval">
+            <button id="interval1" type="button" data-market="interval:1">1m</button>
+            <button id="interval5" type="button" data-market="interval:5">5m</button>
+            <button id="interval15" type="button" data-market="interval:15">15m</button>
+          </div>
+          <button id="marketFollow" type="button" aria-label="Follow latest candle" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m8-12 6 6-6 6"/></svg>Latest
+          </button>
+        </div>
+      </div>
+      <div id="marketChart" aria-describedby="marketChartHelp"></div>
+      <div class="chart-caption">
+        <div id="marketCandleNav" role="group" aria-label="Candle selection" hidden>
+          <button id="marketEarlier" type="button" aria-controls="marketChart" aria-label="Earlier candle" title="Earlier candle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <span id="marketCandleMode"></span>
+          <button id="marketLater" type="button" aria-controls="marketChart" aria-label="Later candle" title="Later candle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <span id="marketChartHelp">Tap to pin<span> · ← → to move · Esc to reset</span></span>
+      </div>
+    </section>
+    <section class="panel prints" aria-labelledby="printsTitle">
+      <div class="panel-heading"><h2 id="printsTitle">Time &amp; sales</h2><span id="marketTapeSymbol"></span></div>
+      <div id="marketTape"></div>
+    </section>
+    <section class="panel overview" aria-labelledby="summaryTitle">
+      <div class="panel-heading"><h2 id="summaryTitle">Market overview</h2><span id="marketUniverse"></span></div>
+      <div class="totals">
+        <div><h3>Market breadth</h3><div id="marketBreadth"></div></div>
+        <div><h3>Volume · shares</h3><strong id="marketVolume">—</strong></div>
+        <div><h3>Turnover · BDT</h3><strong id="marketTurnover">—</strong></div>
+      </div>
+    </section>
+    <section class="panel depth" aria-labelledby="depthTitle">
+      <div class="panel-heading"><h2 id="depthTitle">Final depth</h2><span id="marketDepthSymbol"></span></div>
+      <div id="marketDepth"></div>
+    </section>
+  </div>
+  <footer><span>OneMarket · SYNTHETIC_REFERENCE</span><span>Read only · Historical simulation · BDT</span><span id="marketMobileDate"></span></footer>
+</main>
+<script id="markets-data" type="application/json">__MARKETS_DATA__</script>
+<script>/*__MARKETS_VIEW__*/
+/*__MARKETS_CONTROLLER__*/</script>
+</body>
+</html>

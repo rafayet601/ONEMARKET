@@ -1,0 +1,48 @@
+program: DSE OneMarket Vision 2030
+spec: docs/spec/onemarket-technical-handoff.md
+baseline_date: 2026-12-12
+current_phase: SIMULATOR_ONLY        # SIMULATOR_ONLY | VENDOR_CERTIFICATION | BROKER_PILOT. Human-set only.
+environment_ceiling: SIM             # DEV | SIM | VENDOR-CERT | BROKER-PILOT | PREPROD | PROD. Human-set only.
+evidence_status_values: [VERIFIED_PRIMARY, REPORTED_PLAN, UNVERIFIED_CLAIM, PROGRAM_ASSUMPTION, PROPOSED_TARGET]
+fixture_labels: [SYNTHETIC_REFERENCE, DSE_PRODUCTION_BEHAVIOR]   # latter requires contracts/authorized/ source
+
+budget_crore_bdt:
+  subtotal: 57.5
+  contingency_pct: 15
+  total: 66.125
+  excludes: Reported Tk2.9bn ten-year Nasdaq procurement
+
+projects:
+  P00: {name: Architecture/governance/dev platform, budget: 2.5, owner: platform-sre, deps: [], mvp_scope: local_only,
+        epics: [BaselineInventory, CanonicalContracts, SecureSupplyChain, ADRChangeControl, EnvironmentCertification]}
+  P01: {name: Nasdaq assurance + deterministic simulator, budget: 4.0, owner: cpp-hotpath, deps: [P00], mvp_scope: full_sim,
+        epics: [ReferenceOrderBook, SimulatorGateway, JournalReplay, AuthorizedAdapterAbstraction, VendorAcceptanceHarness]}
+  P02: {name: Domestic broker OMS, budget: 7.0, owner: broker-oms, deps: [P01], mvp_scope: synthetic,
+        epics: [OrderLifecycle, CashPositionReservations, ExchangeRoutingDropCopy, PortfolioBackOfficeReconciliation, BrokerAdminClientTerminal, LegacyMigration]}
+  P03: {name: Institutional FIX/DMA/algo/connectivity, budget: 7.0, owner: cpp-hotpath, deps: [P02, P07, P05], mvp_scope: out,
+        epics: [LicensedFIXSession, DMAControls, DropCopyRecovery, ReferenceAlgos, FairAccessLatency]}
+  P04: {name: Market data/reconstruction/replay, budget: 6.0, owner: cpp-hotpath, deps: [P01], mvp_scope: synthetic,
+        epics: [FeedAdapter, NormalizerSequencer, BookRecovery, HistoricalWarehouse, ReplayEntitlements]}
+  P05: {name: Network/DC/DR/security, budget: 8.0, owner: platform-sre, deps: [P00], mvp_scope: local_only,
+        epics: [AssetTopologyCMDB, NetworkPTPRedundancy, HardenedLinuxIAM, DRFencingReplication, ObservabilityBackupSOC]}
+  P06: {name: Clearing/settlement/netting, budget: 7.0, owner: posttrade, deps: [P02, P04], mvp_scope: mock,
+        epics: [CanonicalTradeObligation, NettingRuleEngine, CDBLAdapter, BankCustodianESS, ExceptionReconciliation, T1NettingCertification]}
+  P07: {name: Risk/surveillance, budget: 6.0, owner: cpp-hotpath, deps: [P02, P04], mvp_scope: synthetic,
+        epics: [RiskInvariantLibrary, RuleConfigApproval, KillSTPRateControl, SurveillanceRules, EvidenceCases, ModelGovernance]}
+  P08: {name: International investor access, budget: 4.0, owner: investor-access, deps: [P06, P05], mvp_scope: mock,
+        epics: [ApplicantWorkflow, ConsentDocumentVault, AD-NITAAdapter, BO-CustodianBrokerAdapters, FXRepatriationStatus, AccessibilityAnalytics]}
+  P09: {name: Structured disclosure/XBRL, budget: 3.0, owner: issuer-data, deps: [P00], mvp_scope: mock,
+        epics: [IssuerIdentityFiling, XBRLValidation, TaxonomyGovernance, AmendmentLineage, BilingualPublicationAPI]}
+  P10: {name: Liquidity/products, budget: 3.0, owner: market-structure, deps: [P03, P04, P06, P07, P09], mvp_scope: out,
+        epics: [MarketQualityBaseline, MakerObligationMonitor, ProductApprovalRegistry, ETFFixedIncomeDerivativeSandbox, FeeIncentiveSimulator]}
+
+human_gates:
+  A0: {purpose: Scope/Legal, status: PENDING_HUMAN}
+  A1: {purpose: Architecture, status: PENDING_HUMAN}
+  A2: {purpose: Build Quality, status: PENDING_HUMAN}
+  A3: {purpose: Resilience/Performance, status: PENDING_HUMAN}
+  A4: {purpose: Participant/Regulatory, status: PENDING_HUMAN}
+  A5: {purpose: Production, status: PENDING_HUMAN}
+  A6: {purpose: Benefits Closure, status: PENDING_HUMAN}
+
+milestones: [M0, M1, M2, M3, M4, M5, M6]   # defined in CLAUDE.md

@@ -1,0 +1,90 @@
+{
+  "binary_hashes": {
+    "book": "05dc294f6d26e644af46d20cf58a594804aac0e5578b764042d31e593e208a9c",
+    "receiptctl": "dc3b12565390332225bf4b3517bb8e38419655f6b4486e8483d0be41b26402d0",
+    "risk": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+    "sessionctl": "f1601385a8097e0ed6a996658fb446df225e61af4452375389622e10c141ece9",
+    "settleportfolio": "8e751d7b0fbfed6878dc0c9a691273bc99042b6ead66828c64ec42fbb6949c92"
+  },
+  "burst": 2,
+  "changing_revisions": 1023,
+  "distinct_legs": 1024,
+  "distinct_state_hashes": 1024,
+  "environment": "SIM",
+  "filesystem": "macOS local SIM",
+  "grouped_only": true,
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "arm",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "ram_bytes": "unknown",
+    "ram_speed": "unknown",
+    "topology": "Local serial SIM commands, private archives and C++ book and risk workers"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "method": "Fixed backlog offered at launch. Wall time sums command start through process exit, including source checks, durable writes and output. Grouped calls emit one final reply. Separate fresh processes measure full replay, final delivery retry and one-shot settlement. Nearest-rank medians are local observations. No live throughput claim. Revisions include one empty opening. Every subsequent delivery adds fresh legs. One also repeats a prior leg. Burst is the largest observed delivery. Grouped delivery only. Individual delivery performance was not measured. Separate untimed interruption of a new grouped writer. Retry from the original parent.",
+  "one_shot_median_ns": 100438000,
+  "one_shot_ns": [
+    100438000
+  ],
+  "opening_revisions": 1,
+  "pairs": 1,
+  "portfolio_head": "26a94970a15d9460bb78ac1a528741f5fed6c814b70cfd773253a0c28ee249ef",
+  "receipt_head": "601014bbafdc3187271600148734d3abc1c9cd389d858473b390e4bed11ec3df",
+  "repeated_legs": 1,
+  "restart": {
+    "final_reply_sha256": "d583822e7383aabdc65f92e6917b794d52885cc4e3904c24d66e6bdd41cbf641",
+    "historical_reply_sha256": "9a918d3cbc370018a0b9c6dddc6762c15b71d068edaad4946e31bb593889318d",
+    "original_reply_bytes": 0,
+    "pending_files": 1,
+    "prefix_head": "16e96183d54e6b5fb8983e9349e9851db506393c7513358f466f0400d371ad3e",
+    "recovered_head": "601014bbafdc3187271600148734d3abc1c9cd389d858473b390e4bed11ec3df",
+    "requested_after": 768,
+    "resumed_revisions": 256,
+    "signal": "SIGKILL",
+    "visible_revisions": 768
+  },
+  "revisions": 1024,
+  "samples": [
+    {
+      "commands_ns": [
+        9451984208
+      ],
+      "delivery_ns": 9451984208,
+      "last_retry_ns": 785015667,
+      "mode": "grouped",
+      "pair": 1,
+      "replay_ns": 814353458
+    }
+  ],
+  "schema": "onemarket.sim.receipt-benchmark.v1",
+  "settled_at_interruption": 255,
+  "settlement_hash": "ea1a7c45d1a5a1c97a6b7c9a0d1a0243d1ffc8e3fd2ac0fbf0e1f93bb9c23267",
+  "summary": {
+    "grouped": {
+      "completed": 1024,
+      "elapsed_ns": 9451984208,
+      "invocations": 1,
+      "median": {
+        "delivery_ns": 9451984208,
+        "last_retry_ns": 785015667,
+        "replay_ns": 814353458
+      },
+      "offered": 1024,
+      "revisions_per_s": 108
+    }
+  },
+  "timestamp": "2026-12-20T08:03:42.715262+00:00",
+  "trades": 512
+}

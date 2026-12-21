@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.onemarket.invalid/events/onemarket.trade.executed.v1.schema.json",
+  "title": "onemarket.trade.executed.v1 (producer profile)",
+  "description": "SYNTHETIC_REFERENCE. Execution event of the OneMarket simulator. Not a description of any DSE or Nasdaq execution message. Owner: P01 (source exchange-sim).",
+  "$ref": "envelope.v1.schema.json",
+  "properties": {
+    "schema": { "const": "onemarket.trade.executed.v1" },
+    "payload": { "$ref": "#/$defs/payload" }
+  },
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "required": [
+        "trade_id",
+        "instrument_id",
+        "buy_order_id",
+        "sell_order_id",
+        "price_ticks",
+        "qty_units"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "trade_id": {
+          "description": "Opaque trade ID within (source, business_date). The canonical trade key is the tuple (source, business_date, trade_id) (ADR-0002 section 6).",
+          "$ref": "#/$defs/opaque_id"
+        },
+        "instrument_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615,
+          "x-om-type": "uint64"
+        },
+        "buy_order_id": {
+          "description": "Opaque source order identifier. Never parse.",
+          "$ref": "#/$defs/opaque_id"
+        },
+        "sell_order_id": {
+          "description": "Opaque source order identifier. Never parse.",
+          "$ref": "#/$defs/opaque_id"
+        },
+        "price_ticks": {
+          "description": "Integer ticks under the tick rule selected by rule_set_id and instrument_id.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807,
+          "x-om-type": "int64"
+        },
+        "qty_units": {
+          "description": "Integer units of the instrument (single shares), never lots.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9223372036854775807,
+          "x-om-type": "int64"
+        }
+      }
+    },
+    "opaque_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[!-~]+$"
+    }
+  }
+}

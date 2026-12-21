@@ -1,0 +1,21 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "expected": [
+    {
+      "participant": "AB",
+      "pattern": "WASH"
+    },
+    {
+      "participant": "D",
+      "pattern": "SPOOFING"
+    },
+    {
+      "participant": "F",
+      "pattern": "LAYERING"
+    },
+    {
+      "participant": "G",
+      "pattern": "EXCESS_CANCEL"
+    }
+  ]
+}

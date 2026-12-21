@@ -1,0 +1,43 @@
+{
+  "filing": {
+    "label": "SYNTHETIC_REFERENCE",
+    "issuer": "SYN-ISSUER-0001",
+    "series": "SYN-FILING-000001",
+    "rule_set_id": "sha256:77738466f24ab7527ee3b2a8f66fd0dca3f34bf46d63438e9750213603a8d6c4",
+    "taxonomy": "SYN-BALANCE-1",
+    "previous_hash": "3fc0b54e582354f8a6c3bba27d1c13fb2393c6abef1758df5b184c0be61aefa6",
+    "version": 2,
+    "filed_at": "2026-12-14T10:22:00.000000000Z",
+    "context": {
+      "entity": "SYN-ISSUER-0001",
+      "period_end": "2026-09-30",
+      "currency": "BDT",
+      "minor_exponent": 2
+    },
+    "facts": [
+      {
+        "concept": "syn_assets",
+        "amount_minor": 100000
+      },
+      {
+        "concept": "syn_liabilities",
+        "amount_minor": 30000
+      },
+      {
+        "concept": "syn_equity",
+        "amount_minor": 70000
+      }
+    ],
+    "en": {
+      "title": "Sample balance sheet",
+      "summary": "Synthetic figures for September 2026.",
+      "correction": "Corrected liabilities and equity. Total assets are unchanged."
+    },
+    "bn": {
+      "title": "নমুনা স্থিতিপত্র",
+      "summary": "সেপ্টেম্বর ২০২৬ এর কাল্পনিক হিসাব।",
+      "correction": "দায় ও মালিকানা স্বত্ব সংশোধিত হয়েছে। মোট সম্পদ অপরিবর্তিত।"
+    }
+  },
+  "signature": "87bd2a74555f40ca1a1e248f986c87e12a2234c19695621d26357e28546e585c165bc23cbb8e1dbbdc06f7ed5cde3ce68416780050e9a9da49c3aa371cd8910e"
+}

@@ -1,0 +1,156 @@
+{
+  "Date": "2026-12-12",
+  "Seed": 20261212,
+  "Start": 1797048000000000000,
+  "Step": 1000000,
+  "Accounts": {
+    "A": {
+      "Cash": 101000
+    },
+    "B": {
+      "Shares": 60
+    },
+    "D": {
+      "Cash": 90000,
+      "Shares": 10
+    },
+    "E": {
+      "Cash": 11000
+    },
+    "F": {
+      "Shares": 30
+    },
+    "G": {
+      "Cash": 32000
+    }
+  },
+  "Entitled": [
+    "A",
+    "B",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "Controls": {
+    "MemberEnabled": true,
+    "SessionEnabled": true,
+    "InstrumentEnabled": true,
+    "RiskAvailable": true,
+    "DataValid": true
+  },
+  "Rules": {
+    "label": "SYNTHETIC_REFERENCE",
+    "effective_from": "2026-01-01",
+    "market_rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+    "instrument_id": 123456,
+    "min_price_ticks": 100,
+    "max_price_ticks": 20000,
+    "tick": 5,
+    "lot": 10,
+    "window_ns": 1000000000,
+    "attempt_limit": 4,
+    "max_qty_units": 100000,
+    "tick_value_minor": 1,
+    "currency": "BDT",
+    "self_trade_prevention": true
+  },
+  "Requests": [
+    {
+      "Account": "B",
+      "Key": "ref-1",
+      "Side": "SELL",
+      "Price": 1000,
+      "Qty": 60,
+      "Instrument": 123456
+    },
+    {
+      "Account": "A",
+      "Key": "ref-2",
+      "Side": "BUY",
+      "Price": 1010,
+      "Qty": 60,
+      "Instrument": 123456
+    },
+    {
+      "Account": "D",
+      "Key": "ref-3",
+      "Side": "BUY",
+      "Price": 900,
+      "Qty": 100,
+      "Instrument": 123456
+    },
+    {
+      "Account": "D",
+      "Key": "ref-4",
+      "Side": "SELL",
+      "Price": 1100,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "E",
+      "Key": "ref-5",
+      "Side": "BUY",
+      "Price": 1100,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "F",
+      "Key": "ref-6",
+      "Side": "SELL",
+      "Price": 1200,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "F",
+      "Key": "ref-7",
+      "Side": "SELL",
+      "Price": 1205,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "F",
+      "Key": "ref-8",
+      "Side": "SELL",
+      "Price": 1210,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "G",
+      "Key": "ref-9",
+      "Side": "BUY",
+      "Price": 800,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "G",
+      "Key": "ref-10",
+      "Side": "BUY",
+      "Price": 800,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "G",
+      "Key": "ref-11",
+      "Side": "BUY",
+      "Price": 800,
+      "Qty": 10,
+      "Instrument": 123456
+    },
+    {
+      "Account": "G",
+      "Key": "ref-12",
+      "Side": "BUY",
+      "Price": 800,
+      "Qty": 10,
+      "Instrument": 123456
+    }
+  ]
+}

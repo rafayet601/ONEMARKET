@@ -1,0 +1,8 @@
+# Build tools for Linux CI (x86_64 and arm64), so the runner image's own copies
+# are not used.
+cmake==4.5.1 \
+    --hash=sha256:05f9049726eea26e73392069898c454035e0e27b81a0b17bbaab92250e38fe08 \
+    --hash=sha256:6254189b778313382cc47450733602c4d9865e618a643a675277ac94f62fc300
+ninja==1.13.2 \
+    --hash=sha256:65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c \
+    --hash=sha256:d775a5e43e9088f507a6250d57fcf5678eb31268c545feb5064ffeee33735622

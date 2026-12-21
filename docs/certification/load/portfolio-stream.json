@@ -1,0 +1,1003 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "runs": [
+    {
+      "local_path": "build/bench/stream.gw7yuw8b/report.json",
+      "report": {
+        "achieved_per_s": 2090,
+        "admission_lag_ns": {
+          "max": 1998542,
+          "p50": 1213250,
+          "p99": 1998542,
+          "p99.9": 1998542
+        },
+        "after_window": 672,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/streams/verification.0SUFjdre/sessionctl-control": "e48fe9391f06db305430db3b34900e3d7d3156b016f94a82e749beca4bd25be1"
+        },
+        "burst_waves": 1,
+        "client_decode_ns": {
+          "max": 254958,
+          "p50": 182875,
+          "p99": 254958,
+          "p99.9": 254958
+        },
+        "closure_ns": 5627542,
+        "completed": 2048,
+        "drain_ns": 339670334,
+        "elapsed_ns": 979670334,
+        "fills": 1024,
+        "head": "76d12dbee3e966393852b049b844b0b5de33275ff3cfb29c828eaa643b983881",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 64,
+        "offered": 2048,
+        "offered_per_s": 3200,
+        "peak_outstanding": 22,
+        "queue_ns": {
+          "max": 332773042,
+          "p50": 148494875,
+          "p99": 332773042,
+          "p99.9": 332773042
+        },
+        "recovery_ns": 672352917,
+        "refusal_ns": null,
+        "refused": 0,
+        "response_ns": {
+          "max": 349476584,
+          "p50": 164475584,
+          "p99": 349476584,
+          "p99.9": 349476584
+        },
+        "samples_sha256": "f0cd181827f37b3ba44e096b7e75c98823ae29c7f1100d7a863e438232d4f08d",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 23965542,
+          "p50": 14814583,
+          "p99": 23965542,
+          "p99.9": 23965542
+        },
+        "startup_ns": 220684792,
+        "timestamp": "2026-12-15T05:40:02.301931+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 12512333,
+            "p50": 5682584,
+            "p99": 12512333,
+            "p99.9": 12512333
+          },
+          "match": {
+            "max": 944293,
+            "p50": 528458,
+            "p99": 944293,
+            "p99.9": 944293
+          },
+          "prelaunch": {
+            "max": 42,
+            "p50": 41,
+            "p99": 42,
+            "p99.9": 42
+          },
+          "reconcile": {
+            "max": 608125,
+            "p50": 287208,
+            "p99": 608125,
+            "p99.9": 608125
+          },
+          "risk_exit": {
+            "max": 1313625,
+            "p50": 326125,
+            "p99": 1313625,
+            "p99.9": 1313625
+          },
+          "submit": {
+            "max": 17981914,
+            "p50": 7436581,
+            "p99": 17981914,
+            "p99.9": 17981914
+          }
+        },
+        "wave_size": 32,
+        "waves": 64,
+        "window_ns": 640000000
+      },
+      "report_sha256": "b4ee7c4790d492e9e1e91d457f4551f59a5e5aefd353d18ca9b9b428d2ac3b27",
+      "variant": "control"
+    },
+    {
+      "local_path": "build/bench/stream.xyk97hr_/report.json",
+      "report": {
+        "achieved_per_s": 3199,
+        "admission_lag_ns": {
+          "max": 1834667,
+          "p50": 1306584,
+          "p99": 1834667,
+          "p99.9": 1834667
+        },
+        "after_window": 0,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/tools/sessionctl": "825711ea459415e7aad9619e8815f9d91ad342c431ef11a0aefa0f81202ef503"
+        },
+        "burst_waves": 1,
+        "client_decode_ns": {
+          "max": 291583,
+          "p50": 183875,
+          "p99": 291583,
+          "p99.9": 291583
+        },
+        "closure_ns": 5525083,
+        "completed": 2048,
+        "drain_ns": 55042,
+        "elapsed_ns": 640055042,
+        "fills": 1024,
+        "head": "76d12dbee3e966393852b049b844b0b5de33275ff3cfb29c828eaa643b983881",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 64,
+        "offered": 2048,
+        "offered_per_s": 3200,
+        "peak_outstanding": 2,
+        "queue_ns": {
+          "max": 8960083,
+          "p50": 69375,
+          "p99": 8960083,
+          "p99.9": 8960083
+        },
+        "recovery_ns": 623221167,
+        "refusal_ns": null,
+        "refused": 0,
+        "response_ns": {
+          "max": 18947000,
+          "p50": 10873542,
+          "p99": 18947000,
+          "p99.9": 18947000
+        },
+        "samples_sha256": "350b8f2008b652e97cbe75d9b5bb51bcba4762ec824ea2e55c67d21be712ae60",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 18923833,
+          "p50": 8799208,
+          "p99": 18923833,
+          "p99.9": 18923833
+        },
+        "startup_ns": 18609417,
+        "timestamp": "2026-12-15T05:40:03.677246+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 7508625,
+            "p50": 6006792,
+            "p99": 7508625,
+            "p99.9": 7508625
+          },
+          "match": {
+            "max": 852079,
+            "p50": 364791,
+            "p99": 852079,
+            "p99.9": 852079
+          },
+          "prelaunch": {
+            "max": 1802041,
+            "p50": 966833,
+            "p99": 1802041,
+            "p99.9": 1802041
+          },
+          "reconcile": {
+            "max": 519500,
+            "p50": 292542,
+            "p99": 519500,
+            "p99.9": 519500
+          },
+          "risk_exit": {
+            "max": 691625,
+            "p50": 320750,
+            "p99": 691625,
+            "p99.9": 691625
+          },
+          "submit": {
+            "max": 8913707,
+            "p50": 599336,
+            "p99": 8913707,
+            "p99.9": 8913707
+          }
+        },
+        "wave_size": 32,
+        "waves": 64,
+        "window_ns": 640000000
+      },
+      "report_sha256": "0539eec6be7c48f5a1d09e06ed88c16ad0ac541e7f16c3a1ad89932614eff31c",
+      "variant": "stream"
+    },
+    {
+      "local_path": "build/bench/stream.21b5_jaj/report.json",
+      "report": {
+        "achieved_per_s": 2876,
+        "admission_lag_ns": {
+          "max": 1980583,
+          "p50": 1324958,
+          "p99": 1980583,
+          "p99.9": 1980583
+        },
+        "after_window": 256,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/tools/sessionctl": "825711ea459415e7aad9619e8815f9d91ad342c431ef11a0aefa0f81202ef503"
+        },
+        "burst_waves": 1,
+        "client_decode_ns": {
+          "max": 576708,
+          "p50": 206000,
+          "p99": 576708,
+          "p99.9": 576708
+        },
+        "closure_ns": 6641958,
+        "completed": 2048,
+        "drain_ns": 71928750,
+        "elapsed_ns": 711928750,
+        "fills": 1024,
+        "head": "76d12dbee3e966393852b049b844b0b5de33275ff3cfb29c828eaa643b983881",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 64,
+        "offered": 2048,
+        "offered_per_s": 3200,
+        "peak_outstanding": 8,
+        "queue_ns": {
+          "max": 70761917,
+          "p50": 16046500,
+          "p99": 70761917,
+          "p99.9": 70761917
+        },
+        "recovery_ns": 771485834,
+        "refusal_ns": null,
+        "refused": 0,
+        "response_ns": {
+          "max": 81730958,
+          "p50": 27239000,
+          "p99": 81730958,
+          "p99.9": 81730958
+        },
+        "samples_sha256": "b580d233f894e8c660586380f12c32924f10ae3ba00a3d6ebf146cd8bd7b75b5",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 25013000,
+          "p50": 10414750,
+          "p99": 25013000,
+          "p99.9": 25013000
+        },
+        "startup_ns": 17049750,
+        "timestamp": "2026-12-15T05:40:05.269467+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 8256208,
+            "p50": 6150417,
+            "p99": 8256208,
+            "p99.9": 8256208
+          },
+          "match": {
+            "max": 1544663,
+            "p50": 527043,
+            "p99": 1544663,
+            "p99.9": 1544663
+          },
+          "prelaunch": {
+            "max": 4407917,
+            "p50": 1174333,
+            "p99": 4407917,
+            "p99.9": 4407917
+          },
+          "reconcile": {
+            "max": 1351208,
+            "p50": 323625,
+            "p99": 1351208,
+            "p99.9": 1351208
+          },
+          "risk_exit": {
+            "max": 2689709,
+            "p50": 451792,
+            "p99": 2689709,
+            "p99.9": 2689709
+          },
+          "submit": {
+            "max": 11372790,
+            "p50": 1020046,
+            "p99": 11372790,
+            "p99.9": 11372790
+          }
+        },
+        "wave_size": 32,
+        "waves": 64,
+        "window_ns": 640000000
+      },
+      "report_sha256": "46096c289d40002577f610a79186489e75c652290fd5977202e12dec1a2c21f4",
+      "variant": "stream"
+    },
+    {
+      "local_path": "build/bench/stream.w9kbg58g/report.json",
+      "report": {
+        "achieved_per_s": 2078,
+        "admission_lag_ns": {
+          "max": 1965542,
+          "p50": 1220958,
+          "p99": 1965542,
+          "p99.9": 1965542
+        },
+        "after_window": 704,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/streams/verification.0SUFjdre/sessionctl-control": "e48fe9391f06db305430db3b34900e3d7d3156b016f94a82e749beca4bd25be1"
+        },
+        "burst_waves": 1,
+        "client_decode_ns": {
+          "max": 639458,
+          "p50": 186583,
+          "p99": 639458,
+          "p99.9": 639458
+        },
+        "closure_ns": 4186083,
+        "completed": 2048,
+        "drain_ns": 345487000,
+        "elapsed_ns": 985487000,
+        "fills": 1024,
+        "head": "76d12dbee3e966393852b049b844b0b5de33275ff3cfb29c828eaa643b983881",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 64,
+        "offered": 2048,
+        "offered_per_s": 3200,
+        "peak_outstanding": 23,
+        "queue_ns": {
+          "max": 339035708,
+          "p50": 163074500,
+          "p99": 339035708,
+          "p99.9": 339035708
+        },
+        "recovery_ns": 602719542,
+        "refusal_ns": null,
+        "refused": 0,
+        "response_ns": {
+          "max": 355294792,
+          "p50": 180310625,
+          "p99": 355294792,
+          "p99.9": 355294792
+        },
+        "samples_sha256": "8e9656029c5e69e25a5055200d148cacb0d0b4ffc9f2c5e8ea1234dc9764cbd8",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 20874000,
+          "p50": 14794625,
+          "p99": 20874000,
+          "p99.9": 20874000
+        },
+        "startup_ns": 14390042,
+        "timestamp": "2026-12-15T05:40:06.962356+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 8656584,
+            "p50": 5884208,
+            "p99": 8656584,
+            "p99.9": 8656584
+          },
+          "match": {
+            "max": 908541,
+            "p50": 540871,
+            "p99": 908541,
+            "p99.9": 908541
+          },
+          "prelaunch": {
+            "max": 42,
+            "p50": 0,
+            "p99": 42,
+            "p99.9": 42
+          },
+          "reconcile": {
+            "max": 625542,
+            "p50": 301042,
+            "p99": 625542,
+            "p99.9": 625542
+          },
+          "risk_exit": {
+            "max": 1351291,
+            "p50": 316916,
+            "p99": 1351291,
+            "p99.9": 1351291
+          },
+          "submit": {
+            "max": 12912292,
+            "p50": 7498956,
+            "p99": 12912292,
+            "p99.9": 12912292
+          }
+        },
+        "wave_size": 32,
+        "waves": 64,
+        "window_ns": 640000000
+      },
+      "report_sha256": "69154eff15d292e79cd89c83a24bc2cff1266dad1b9a9a72a01272038fd42cfa",
+      "variant": "control"
+    },
+    {
+      "local_path": "build/bench/stream.c5v0o7x8/report.json",
+      "report": {
+        "achieved_per_s": 1893,
+        "admission_lag_ns": {
+          "max": 2415584,
+          "p50": 1178000,
+          "p99": 2415584,
+          "p99.9": 2415584
+        },
+        "after_window": 864,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/streams/verification.0SUFjdre/sessionctl-control": "e48fe9391f06db305430db3b34900e3d7d3156b016f94a82e749beca4bd25be1"
+        },
+        "burst_waves": 1,
+        "client_decode_ns": {
+          "max": 903750,
+          "p50": 185917,
+          "p99": 903750,
+          "p99.9": 903750
+        },
+        "closure_ns": 4157625,
+        "completed": 2048,
+        "drain_ns": 441768209,
+        "elapsed_ns": 1081768209,
+        "fills": 1024,
+        "head": "76d12dbee3e966393852b049b844b0b5de33275ff3cfb29c828eaa643b983881",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 64,
+        "offered": 2048,
+        "offered_per_s": 3200,
+        "peak_outstanding": 27,
+        "queue_ns": {
+          "max": 434260042,
+          "p50": 212122833,
+          "p99": 434260042,
+          "p99.9": 434260042
+        },
+        "recovery_ns": 600642250,
+        "refusal_ns": null,
+        "refused": 0,
+        "response_ns": {
+          "max": 451570917,
+          "p50": 235110000,
+          "p99": 451570917,
+          "p99.9": 451570917
+        },
+        "samples_sha256": "0fd36fe43cd58cacef830c9b6aa8de05fe2f358d63179e7905b2bc4032eabba6",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 34567291,
+          "p50": 16139708,
+          "p99": 34567291,
+          "p99.9": 34567291
+        },
+        "startup_ns": 15447333,
+        "timestamp": "2026-12-15T05:40:08.760997+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 10321083,
+            "p50": 6329833,
+            "p99": 10321083,
+            "p99.9": 10321083
+          },
+          "match": {
+            "max": 1729915,
+            "p50": 550710,
+            "p99": 1729915,
+            "p99.9": 1729915
+          },
+          "prelaunch": {
+            "max": 83,
+            "p50": 41,
+            "p99": 83,
+            "p99.9": 83
+          },
+          "reconcile": {
+            "max": 552500,
+            "p50": 324167,
+            "p99": 552500,
+            "p99.9": 552500
+          },
+          "risk_exit": {
+            "max": 5029875,
+            "p50": 335375,
+            "p99": 5029875,
+            "p99.9": 5029875
+          },
+          "submit": {
+            "max": 24826832,
+            "p50": 7705208,
+            "p99": 24826832,
+            "p99.9": 24826832
+          }
+        },
+        "wave_size": 32,
+        "waves": 64,
+        "window_ns": 640000000
+      },
+      "report_sha256": "bf3e700aca14f1ce6ec7e82e6869837329e07dd8fc63b29b24a62de4f8d119c0",
+      "variant": "control"
+    },
+    {
+      "local_path": "build/bench/stream.wssc3her/report.json",
+      "report": {
+        "achieved_per_s": 2877,
+        "admission_lag_ns": {
+          "max": 1975708,
+          "p50": 1273625,
+          "p99": 1975708,
+          "p99.9": 1975708
+        },
+        "after_window": 256,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/tools/sessionctl": "825711ea459415e7aad9619e8815f9d91ad342c431ef11a0aefa0f81202ef503"
+        },
+        "burst_waves": 1,
+        "client_decode_ns": {
+          "max": 507125,
+          "p50": 189292,
+          "p99": 507125,
+          "p99.9": 507125
+        },
+        "closure_ns": 5618084,
+        "completed": 2048,
+        "drain_ns": 71791667,
+        "elapsed_ns": 711791667,
+        "fills": 1024,
+        "head": "76d12dbee3e966393852b049b844b0b5de33275ff3cfb29c828eaa643b983881",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 64,
+        "offered": 2048,
+        "offered_per_s": 3200,
+        "peak_outstanding": 12,
+        "queue_ns": {
+          "max": 102351125,
+          "p50": 78468000,
+          "p99": 102351125,
+          "p99.9": 102351125
+        },
+        "recovery_ns": 613628208,
+        "refusal_ns": null,
+        "refused": 0,
+        "response_ns": {
+          "max": 113717792,
+          "p50": 89557875,
+          "p99": 113717792,
+          "p99.9": 113717792
+        },
+        "samples_sha256": "8dcf8b170562997d58da1362f1ed43ca02ef3917a35f3d6f7f4bfa7360c1df1d",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 40018333,
+          "p50": 9448834,
+          "p99": 40018333,
+          "p99.9": 40018333
+        },
+        "startup_ns": 15868500,
+        "timestamp": "2026-12-15T05:40:10.192431+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 36101292,
+            "p50": 6082542,
+            "p99": 36101292,
+            "p99.9": 36101292
+          },
+          "match": {
+            "max": 1054042,
+            "p50": 410458,
+            "p99": 1054042,
+            "p99.9": 1054042
+          },
+          "prelaunch": {
+            "max": 4565375,
+            "p50": 1003958,
+            "p99": 4565375,
+            "p99.9": 4565375
+          },
+          "reconcile": {
+            "max": 644375,
+            "p50": 293500,
+            "p99": 644375,
+            "p99.9": 644375
+          },
+          "risk_exit": {
+            "max": 882209,
+            "p50": 330125,
+            "p99": 882209,
+            "p99.9": 882209
+          },
+          "submit": {
+            "max": 7100337,
+            "p50": 757790,
+            "p99": 7100337,
+            "p99.9": 7100337
+          }
+        },
+        "wave_size": 32,
+        "waves": 64,
+        "window_ns": 640000000
+      },
+      "report_sha256": "bf885636dceb5b7e113dfdf0dbec39f83d17688d768d2b9b58c4d8ab5f65ec03",
+      "variant": "stream"
+    },
+    {
+      "local_path": "build/bench/stream.yoqnq71w/report.json",
+      "report": {
+        "achieved_per_s": 1575,
+        "admission_lag_ns": {
+          "max": 2010166,
+          "p50": 1616500,
+          "p99": 2010166,
+          "p99.9": 2010166
+        },
+        "after_window": 0,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/tools/sessionctl": "825711ea459415e7aad9619e8815f9d91ad342c431ef11a0aefa0f81202ef503"
+        },
+        "burst_waves": 4,
+        "client_decode_ns": {
+          "max": 285500,
+          "p50": 189750,
+          "p99": 285500,
+          "p99.9": 285500
+        },
+        "closure_ns": 5698375,
+        "completed": 2016,
+        "drain_ns": 0,
+        "elapsed_ns": 1280000000,
+        "fills": 1008,
+        "head": "7f92b98574b226bb239887bb5a63871dab0e414b996c2071fc1b6aacb161c7cf",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 2,
+        "offered": 4096,
+        "offered_per_s": 3200,
+        "peak_outstanding": 2,
+        "queue_ns": {
+          "max": 18510791,
+          "p50": 7719167,
+          "p99": 18510791,
+          "p99.9": 18510791
+        },
+        "recovery_ns": 617811209,
+        "refusal_ns": {
+          "max": 2010166,
+          "p50": 1616500,
+          "p99": 2010166,
+          "p99.9": 2010166
+        },
+        "refused": 2080,
+        "response_ns": {
+          "max": 49015291,
+          "p50": 18144583,
+          "p99": 49015291,
+          "p99.9": 49015291
+        },
+        "samples_sha256": "05da6f058d59e0eaa9cdf43c5f7fafaced398a06dbd0cae68d4b5b706bbf5e7e",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 35169791,
+          "p50": 9278750,
+          "p99": 35169791,
+          "p99.9": 35169791
+        },
+        "startup_ns": 19491625,
+        "timestamp": "2026-12-15T05:40:12.296031+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 31624375,
+            "p50": 6000792,
+            "p99": 31624375,
+            "p99.9": 31624375
+          },
+          "match": {
+            "max": 781292,
+            "p50": 441125,
+            "p99": 781292,
+            "p99.9": 781292
+          },
+          "prelaunch": {
+            "max": 1511459,
+            "p50": 1073750,
+            "p99": 1511459,
+            "p99.9": 1511459
+          },
+          "reconcile": {
+            "max": 517667,
+            "p50": 286333,
+            "p99": 517667,
+            "p99.9": 517667
+          },
+          "risk_exit": {
+            "max": 1182125,
+            "p50": 346625,
+            "p99": 1182125,
+            "p99.9": 1182125
+          },
+          "submit": {
+            "max": 10335712,
+            "p50": 712250,
+            "p99": 10335712,
+            "p99.9": 10335712
+          }
+        },
+        "wave_size": 32,
+        "waves": 128,
+        "window_ns": 1280000000
+      },
+      "report_sha256": "686cb682eba333dc21e3b22921e7309a6965208535a9ef2e593357fb61198304",
+      "variant": "burst"
+    },
+    {
+      "local_path": "build/bench/stream.f6yv5_kc/report.json",
+      "report": {
+        "achieved_per_s": 1600,
+        "admission_lag_ns": {
+          "max": 10952167,
+          "p50": 1481417,
+          "p99": 2006375,
+          "p99.9": 9770750
+        },
+        "after_window": 0,
+        "binary_hashes": {
+          "build/release/cpp/exchange_sim/continuous-book": "d8809ff8039d5f4c583ec50d24a448fd58a1cb5da46089abc7c1732ab75b194e",
+          "build/release/cpp/risk_gateway/risk-gateway": "cfa9704a4a774404b69324a11310837063350c3794c9d154da60d113940da3c7",
+          "build/tools/sessionctl": "825711ea459415e7aad9619e8815f9d91ad342c431ef11a0aefa0f81202ef503"
+        },
+        "burst_waves": 1,
+        "client_decode_ns": {
+          "max": 1448875,
+          "p50": 199500,
+          "p99": 556709,
+          "p99.9": 1133125
+        },
+        "closure_ns": 7292166,
+        "completed": 32000,
+        "drain_ns": 0,
+        "elapsed_ns": 20000000000,
+        "fills": 16000,
+        "head": "1a6b8ccaed713999f5dc3deb33e73b4420ac04d956de76b1b901873734d8c3d2",
+        "host": {
+          "affinity": "OS scheduled",
+          "arch": "arm64",
+          "bios_power": "uncontrolled",
+          "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+          "compiler": "Homebrew clang version 23.1.7",
+          "cpu": "arm",
+          "irq_affinity": "unknown",
+          "kernel": "27.0.0",
+          "logical_cpus": 8,
+          "microcode": "unknown",
+          "nic_firmware": "no network",
+          "numa": "unknown",
+          "os": "Darwin",
+          "ptp": "unused, monotonic clock",
+          "ram_bytes": "unknown",
+          "ram_speed": "unknown",
+          "topology": "local bounded client queue, one sessionctl, private C++ risk and book processes"
+        },
+        "informational": true,
+        "label": "SYNTHETIC_REFERENCE",
+        "max_outstanding": 8,
+        "offered": 32000,
+        "offered_per_s": 1600,
+        "peak_outstanding": 3,
+        "queue_ns": {
+          "max": 28966292,
+          "p50": 25000,
+          "p99": 12717250,
+          "p99.9": 28357333
+        },
+        "recovery_ns": 10468646166,
+        "refusal_ns": null,
+        "refused": 0,
+        "response_ns": {
+          "max": 59667792,
+          "p50": 12457542,
+          "p99": 34146167,
+          "p99.9": 56544834
+        },
+        "samples_sha256": "e8c5fb85884bedc5e6595446fe6ccc50d283feabdf0c7d800fcd81f02e337cf4",
+        "schema": "onemarket.sim.stream-load.v1",
+        "service_ns": {
+          "max": 49050875,
+          "p50": 10734167,
+          "p99": 21917084,
+          "p99.9": 48832250
+        },
+        "startup_ns": 21274541,
+        "timestamp": "2026-12-15T05:40:43.810406+00:00",
+        "wave_phase_ns": {
+          "commit": {
+            "max": 25656583,
+            "p50": 6177750,
+            "p99": 11471042,
+            "p99.9": 18969875
+          },
+          "match": {
+            "max": 4981248,
+            "p50": 533502,
+            "p99": 1337331,
+            "p99.9": 2115080
+          },
+          "prelaunch": {
+            "max": 18742042,
+            "p50": 1148209,
+            "p99": 2970875,
+            "p99.9": 16839792
+          },
+          "reconcile": {
+            "max": 5373166,
+            "p50": 1055416,
+            "p99": 2086833,
+            "p99.9": 2783292
+          },
+          "risk_exit": {
+            "max": 3632083,
+            "p50": 384334,
+            "p99": 1459583,
+            "p99.9": 2918166
+          },
+          "submit": {
+            "max": 26261127,
+            "p50": 815037,
+            "p99": 3872833,
+            "p99.9": 16298997
+          }
+        },
+        "wave_size": 32,
+        "waves": 1000,
+        "window_ns": 20000000000
+      },
+      "report_sha256": "34c501c3820845de27391b3aacaeecf3997b09b31bb3bf0913bddeea12317ca2",
+      "variant": "sustained"
+    }
+  ],
+  "schema": "onemarket.sim.stream-comparison.v1"
+}

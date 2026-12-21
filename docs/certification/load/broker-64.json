@@ -1,0 +1,318 @@
+{
+  "batches": [
+    {
+      "hashes": {
+        "feed": "7fdc1cd2c640e6dee1c276fc693f6e721b72b8656b9d10d6f2277eaed7973c44",
+        "journal": "e162fcadccb0b0dd8ef985e78a7c31ef251a6bfc8f8790c61a789f67815f7896",
+        "ledger": "9cba4465f11aa1521cba72b455e224d57695b88a2622cc930e543e9f3d07c5ef"
+      },
+      "median": {
+        "broker_ns": 101111875,
+        "capture_ns": 79345333,
+        "posttrade_ns": 40970500,
+        "recovery_ns": 50725000,
+        "replay_ns": 48277791
+      },
+      "requests": 8,
+      "runs": [
+        {
+          "broker_ns": 236885625,
+          "capture_ns": 79345333,
+          "posttrade_ns": 130597583,
+          "recovery_ns": 45387875,
+          "replay_ns": 45509459
+        },
+        {
+          "broker_ns": 101111875,
+          "capture_ns": 75674500,
+          "posttrade_ns": 39015834,
+          "recovery_ns": 50725000,
+          "replay_ns": 48277791
+        },
+        {
+          "broker_ns": 88042042,
+          "capture_ns": 83756709,
+          "posttrade_ns": 40970500,
+          "recovery_ns": 80932000,
+          "replay_ns": 60792458
+        }
+      ],
+      "trades": 4
+    },
+    {
+      "hashes": {
+        "feed": "c8999bb62fe25622cd479e63bfc888f40d3027640a786636ed79373c498b07d4",
+        "journal": "2812ec2cdf41eb1f9a1bf1cc180bc65d13b2a9765057477cbc9fb2bded6716cf",
+        "ledger": "2d7203333b051f8d885968c6dc12290e3b32cb43a9155345750a8f534d47cfc7"
+      },
+      "median": {
+        "broker_ns": 121662792,
+        "capture_ns": 92949167,
+        "posttrade_ns": 53558833,
+        "recovery_ns": 50577625,
+        "replay_ns": 51424875
+      },
+      "requests": 64,
+      "runs": [
+        {
+          "broker_ns": 127558959,
+          "capture_ns": 92949167,
+          "posttrade_ns": 53663375,
+          "recovery_ns": 53669542,
+          "replay_ns": 51424875
+        },
+        {
+          "broker_ns": 118329666,
+          "capture_ns": 91713583,
+          "posttrade_ns": 51527458,
+          "recovery_ns": 49288167,
+          "replay_ns": 48883333
+        },
+        {
+          "broker_ns": 121662792,
+          "capture_ns": 101906333,
+          "posttrade_ns": 53558833,
+          "recovery_ns": 50577625,
+          "replay_ns": 53383875
+        }
+      ],
+      "trades": 32
+    },
+    {
+      "hashes": {
+        "feed": "98f56af0028b1413bb1a2ad766d0a245648abcc3a81ac0da102c05120fd02b22",
+        "journal": "17c4f6269193dcf8f743890c1b2c6bfb3684796ff98567ee7370b5590d6a7e47",
+        "ledger": "ed1995de1ee239f54a09d203bce9571796e94bb0b9de52582049a76de2b4bc83"
+      },
+      "median": {
+        "broker_ns": 244037500,
+        "capture_ns": 152892917,
+        "posttrade_ns": 108134000,
+        "recovery_ns": 52608125,
+        "replay_ns": 57320250
+      },
+      "requests": 256,
+      "runs": [
+        {
+          "broker_ns": 244745791,
+          "capture_ns": 153572875,
+          "posttrade_ns": 107906042,
+          "recovery_ns": 58540084,
+          "replay_ns": 71210541
+        },
+        {
+          "broker_ns": 228677416,
+          "capture_ns": 144695500,
+          "posttrade_ns": 128707208,
+          "recovery_ns": 52608125,
+          "replay_ns": 56780625
+        },
+        {
+          "broker_ns": 244037500,
+          "capture_ns": 152892917,
+          "posttrade_ns": 108134000,
+          "recovery_ns": 52328166,
+          "replay_ns": 57320250
+        }
+      ],
+      "trades": 128
+    }
+  ],
+  "book": [
+    {
+      "achieved_per_s": 100000,
+      "after_window": 0,
+      "burst": 1,
+      "completed": 20000,
+      "drain_ns": 0,
+      "mix": "match",
+      "offered_per_s": 100000,
+      "response_ns": {
+        "max": 40042,
+        "p50": 167,
+        "p99": 2167,
+        "p99.9": 19792
+      },
+      "service_ns": {
+        "max": 24458,
+        "p50": 167,
+        "p99": 1250,
+        "p99.9": 4375
+      },
+      "sessions": 5,
+      "wait_ns": {
+        "max": 37542,
+        "p50": 0,
+        "p99": 42,
+        "p99.9": 17750
+      }
+    },
+    {
+      "achieved_per_s": 999922,
+      "after_window": 4,
+      "burst": 1,
+      "completed": 20000,
+      "drain_ns": 1541,
+      "mix": "match",
+      "offered_per_s": 1000000,
+      "response_ns": {
+        "max": 43042,
+        "p50": 167,
+        "p99": 3250,
+        "p99.9": 30375
+      },
+      "service_ns": {
+        "max": 23500,
+        "p50": 167,
+        "p99": 1125,
+        "p99.9": 2208
+      },
+      "sessions": 5,
+      "wait_ns": {
+        "max": 42084,
+        "p50": 0,
+        "p99": 2667,
+        "p99.9": 30125
+      }
+    },
+    {
+      "achieved_per_s": 979202,
+      "after_window": 1168,
+      "burst": 500,
+      "completed": 20000,
+      "drain_ns": 424791,
+      "mix": "match",
+      "offered_per_s": 1000000,
+      "response_ns": {
+        "max": 2992000,
+        "p50": 60459,
+        "p99": 2955500,
+        "p99.9": 2988375
+      },
+      "service_ns": {
+        "max": 126792,
+        "p50": 167,
+        "p99": 1042,
+        "p99.9": 3667
+      },
+      "sessions": 5,
+      "wait_ns": {
+        "max": 2991833,
+        "p50": 60333,
+        "p99": 2955333,
+        "p99.9": 2988208
+      }
+    },
+    {
+      "achieved_per_s": 5377970,
+      "after_window": 9225,
+      "burst": 1,
+      "completed": 20000,
+      "drain_ns": 1718875,
+      "mix": "match",
+      "offered_per_s": 10000000,
+      "response_ns": {
+        "max": 370350,
+        "p50": 171408,
+        "p99": 356084,
+        "p99.9": 368392
+      },
+      "service_ns": {
+        "max": 42834,
+        "p50": 166,
+        "p99": 917,
+        "p99.9": 1292
+      },
+      "sessions": 5,
+      "wait_ns": {
+        "max": 370142,
+        "p50": 171200,
+        "p99": 355934,
+        "p99.9": 368225
+      }
+    },
+    {
+      "achieved_per_s": 1000000,
+      "after_window": 0,
+      "burst": 1,
+      "completed": 20000,
+      "drain_ns": 0,
+      "mix": "cancel",
+      "offered_per_s": 1000000,
+      "response_ns": {
+        "max": 27125,
+        "p50": 125,
+        "p99": 4542,
+        "p99.9": 19708
+      },
+      "service_ns": {
+        "max": 18083,
+        "p50": 125,
+        "p99": 541,
+        "p99.9": 2000
+      },
+      "sessions": 5,
+      "wait_ns": {
+        "max": 26625,
+        "p50": 0,
+        "p99": 3875,
+        "p99.9": 19125
+      }
+    },
+    {
+      "achieved_per_s": 1000000,
+      "after_window": 0,
+      "burst": 1,
+      "completed": 20000,
+      "drain_ns": 0,
+      "mix": "reject",
+      "offered_per_s": 1000000,
+      "response_ns": {
+        "max": 25708,
+        "p50": 83,
+        "p99": 3750,
+        "p99.9": 16500
+      },
+      "service_ns": {
+        "max": 25708,
+        "p50": 83,
+        "p99": 125,
+        "p99.9": 2000
+      },
+      "sessions": 5,
+      "wait_ns": {
+        "max": 24708,
+        "p50": 0,
+        "p99": 2875,
+        "p99.9": 15541
+      }
+    }
+  ],
+  "date": "2026-12-12",
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "Apple M2",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "ram_bytes": 8589934592,
+    "ram_speed": "unknown",
+    "topology": "local host, single book thread, sequential offline processes"
+  },
+  "informational": true,
+  "instrument": 123456,
+  "label": "SYNTHETIC_REFERENCE",
+  "market": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+  "schema": "prototype-scale.v1",
+  "seed": 20261212,
+  "timestamp": "2026-12-14T20:30:20.552980+00:00"
+}

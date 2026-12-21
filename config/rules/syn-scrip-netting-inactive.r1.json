@@ -1,0 +1,15 @@
+{
+  "blocked_by": [
+    "U-007"
+  ],
+  "effective_from": "9999-12-31",
+  "label": "SYNTHETIC_REFERENCE",
+  "name": "syn-scrip-netting-inactive",
+  "requires": [],
+  "revision": 1,
+  "rules": {
+    "scrip_netting_enabled": true
+  },
+  "schema": "onemarket.rule_pack.v1",
+  "scope": "settlement"
+}

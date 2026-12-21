@@ -1,0 +1,16 @@
+{
+  "schema": "onemarket.sim.journey.v1",
+  "label": "SYNTHETIC_REFERENCE",
+  "environment": "SIM",
+  "connectivity": "OFFLINE",
+  "product_activation": false,
+  "master_seed": 20261212,
+  "trade_at": "2026-12-15T04:00:00.000000000Z",
+  "settlement_date": "2026-12-17",
+  "client_account": "A",
+  "model": {
+    "review": "PENDING_HUMAN",
+    "action": "REVIEW_ONLY",
+    "rule_set_id": "sha256:0aaa8802ebe0251b0ee21d11b45b27e7dc68b53a3e63aecf346bf0eaa581ef3a"
+  }
+}

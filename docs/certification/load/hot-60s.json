@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-12",
+  "gap_table_sha256": "50f21942b32cc72732851ff299dda9f477d7096f7cf231237a2f579c42a08733",
+  "host": {
+    "affinity": "OS scheduled",
+    "arch": "arm64",
+    "bios_power": "uncontrolled",
+    "compile_command": "/opt/homebrew/opt/llvm/bin/clang++ -I\"./cpp/exchange_sim/src\" -I\"./cpp/common/include\" -O3 -DNDEBUG -std=c++23 -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wold-style-cast -Wnon-virtual-dtor -Woverloaded-virtual -Wdouble-promotion -Wfloat-equal \"-ffile-prefix-map=.=.\" -o cpp/exchange_sim/CMakeFiles/sim_core.dir/src/order_book.cpp.o -c \"./cpp/exchange_sim/src/order_book.cpp\"",
+    "compiler": "Homebrew clang version 23.1.7",
+    "cpu": "Apple M2",
+    "irq_affinity": "unknown",
+    "kernel": "27.0.0",
+    "logical_cpus": 8,
+    "microcode": "unknown",
+    "nic_firmware": "no network",
+    "numa": "unknown",
+    "os": "Darwin",
+    "ptp": "unused, monotonic clock",
+    "ram_bytes": 8589934592,
+    "ram_speed": "unknown",
+    "topology": "local host, one router thread, four independent books, separate journal trials"
+  },
+  "informational": true,
+  "label": "SYNTHETIC_REFERENCE",
+  "load": [
+    {
+      "above_objective": [
+        "p50",
+        "p99.9"
+      ],
+      "achieved_per_s": 200000,
+      "already_closed": 0,
+      "burst": 200,
+      "canceled": 0,
+      "drain_ns": 0,
+      "elapsed_ns": 60000000000,
+      "fills": 6000000,
+      "from_wave_start_ns": {
+        "count": 12000000,
+        "max": 66579167,
+        "p50": 17919,
+        "p99": 44287,
+        "p99.9": 93183
+      },
+      "instruments": {
+        "123456": {
+          "full": 0,
+          "offered": 8400000,
+          "response_ns": {
+            "count": 8400000,
+            "max": 81719459,
+            "p50": 22399,
+            "p99": 50943,
+            "p99.9": 43778047
+          }
+        },
+        "123457": {
+          "full": 0,
+          "offered": 1200000,
+          "response_ns": {
+            "count": 1200000,
+            "max": 80750917,
+            "p50": 8575,
+            "p99": 30335,
+            "p99.9": 43253759
+          }
+        },
+        "123458": {
+          "full": 0,
+          "offered": 1200000,
+          "response_ns": {
+            "count": 1200000,
+            "max": 80751084,
+            "p50": 8767,
+            "p99": 30591,
+            "p99.9": 43253759
+          }
+        },
+        "123459": {
+          "full": 0,
+          "offered": 1200000,
+          "response_ns": {
+            "count": 1200000,
+            "max": 80751250,
+            "p50": 8895,
+            "p99": 30847,
+            "p99.9": 43253759
+          }
+        }
+      },
+      "offered": 12000000,
+      "offered_per_s": 200000,
+      "peak_pending": 200,
+      "profile": "hot",
+      "queue_slots": 256,
+      "refusal_ns": {
+        "count": 0,
+        "max": 0,
+        "p50": 0,
+        "p99": 0,
+        "p99.9": 0
+      },
+      "response_ns": {
+        "count": 12000000,
+        "max": 81719459,
+        "p50": 18047,
+        "p99": 47871,
+        "p99.9": 43778047
+      },
+      "sessions": 3000,
+      "target_per_s": 200000,
+      "wave_lag_ns": {
+        "count": 60000,
+        "max": 80719625,
+        "p50": 0,
+        "p99": 5503,
+        "p99.9": 42729471
+      },
+      "window_ns": 60000000000
+    }
+  ],
+  "market": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+  "objectives_ns": {
+    "p50": 10000,
+    "p99": 50000,
+    "p99.9": 150000
+  },
+  "schema": "onemarket.bench.local.v2",
+  "seed": 20261212,
+  "sim_load_sha256": "0021f2d6d0ceba5cd62a2991c22d352f7ade8c44def2c1d2237ad1aa7ce38a92",
+  "timestamp": "2026-12-14T20:30:48.197050+00:00"
+}

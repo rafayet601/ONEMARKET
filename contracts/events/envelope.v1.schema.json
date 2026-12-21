@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.onemarket.invalid/events/envelope.v1.schema.json",
+  "title": "OneMarket event envelope, major version 1 (producer profile)",
+  "description": "Specified by ADR-0002. This schema is the second validation layer. The lexical layer (ADR-0002 section 2) must run first: JSON Schema cannot reject 10425.0, duplicate keys or non-canonical bytes. x-om-type names the integer type the codec enforces. Closed for producers; consumers tolerate and preserve unknown optional fields.",
+  "type": "object",
+  "required": [
+    "schema",
+    "event_id",
+    "source",
+    "source_seq",
+    "business_date",
+    "occurred_at",
+    "rule_set_id",
+    "correlation_id",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "description": "onemarket.<context>.<event>.v<major>. Names the composite schema that also validates the payload.",
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^onemarket\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*\\.v[1-9][0-9]*$"
+    },
+    "event_id": {
+      "description": "Audit identifier. Never sequencing or deduplication authority.",
+      "$ref": "#/$defs/uuid_v7"
+    },
+    "source": {
+      "description": "Name of the authoritative stream. Exactly one writer.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "source_seq": {
+      "description": "Starts at 1 and increases by exactly 1 per envelope within source.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 18446744073709551615,
+      "x-om-type": "uint64"
+    },
+    "business_date": {
+      "description": "Explicit trading date. Never derived from occurred_at. The codec additionally checks that the calendar date exists.",
+      "type": "string",
+      "maxLength": 10,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "occurred_at": {
+      "description": "Logical time, UTC, exactly nine fractional digits. No leap second.",
+      "type": "string",
+      "maxLength": 30,
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{9}Z$"
+    },
+    "rule_set_id": {
+      "description": "SHA-256 of the canonical bytes of the governing rule pack (ADR-0004).",
+      "type": "string",
+      "maxLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "correlation_id": {
+      "description": "Minted once at the root command and copied unchanged to every descendant.",
+      "$ref": "#/$defs/uuid_v7"
+    },
+    "payload": {
+      "description": "Constrained by the composite schema named in the schema field.",
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "uuid_v7": {
+      "type": "string",
+      "maxLength": 36,
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    }
+  }
+}

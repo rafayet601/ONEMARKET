@@ -1,0 +1,22 @@
+# Container images used as build tools. Multi-arch index digests resolved from
+# the registry on 2026-12-13. Checked by tools/scripts/lint_pins.py.
+tools:
+  syft:
+    image: ghcr.io/anchore/syft:v1.57.2@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a
+  gitleaks:
+    image: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+  actionlint:
+    image: docker.io/rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+  grype:
+    image: docker.io/anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c
+
+# STOP-LINE 2 review inputs only. The executable resolver reads "tools" exclusively.
+# Source: quenchworks/website@4dcf5f1618e2db6445f00d92f591b2f652418394 src/data/images.json
+# actionlint has a separate rebuild recipe under deploy/actionlint.
+candidates:
+  syft:
+    image: ghcr.io/quenchworks/images/syft:1.57.2@sha256:c9f13f9e8bd4d8a3497d1017ab32d0b93d1194295c4fafc4c0b9b2cbed1d0142
+  grype:
+    image: ghcr.io/quenchworks/images/grype:0.122.1@sha256:a47d59b6fa5a0a46f7aca27ce3a58e2aa771eec96dc41cc049f947feb0629135
+  gitleaks:
+    image: ghcr.io/quenchworks/images/gitleaks:8.30.1@sha256:fb5c9421d38c75f71500151d6df76be837407449a7ec13fbab6d14f3a5b0f344

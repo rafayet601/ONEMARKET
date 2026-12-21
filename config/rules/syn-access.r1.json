@@ -1,0 +1,46 @@
+{
+  "label": "SYNTHETIC_REFERENCE",
+  "schema": "onemarket.rule_pack.v1",
+  "name": "syn-access",
+  "scope": "onboarding",
+  "revision": 1,
+  "effective_from": "2026-01-01",
+  "blocked_by": [],
+  "requires": [],
+  "rules": {
+    "stages": [
+      {
+        "stage": "IDENTITY",
+        "owner": "STUB_IDENTITY",
+        "public_key": "a37197d2a7cc4e743610782af1b3799d3cb9d8b64250863f3ef89590d3a5a311",
+        "account_required": false
+      },
+      {
+        "stage": "NITA",
+        "owner": "STUB_AD",
+        "public_key": "7c14d91d53459d0311ba5565fadd767baad291c184af0aa424af208231dd46c7",
+        "account_required": true
+      },
+      {
+        "stage": "CUSTODIAN",
+        "owner": "STUB_CUSTODIAN",
+        "public_key": "4902d8df98daf33309c692cb70a20eb6bc64eff2bacb1b07f720e3e87d0010d7",
+        "account_required": true
+      },
+      {
+        "stage": "BROKER",
+        "owner": "STUB_BROKER",
+        "public_key": "9f499432b20bd1c95729a9a975bed99f7ca410dc159facc3f107fd9c7f7567b6",
+        "account_required": true
+      },
+      {
+        "stage": "BO",
+        "owner": "STUB_CDBL",
+        "public_key": "758e916bcbfb0fc924ccf4360f274eca9dc7ea206a94188b8c5ecaee3d2f3fce",
+        "account_required": true
+      }
+    ],
+    "consent_version": "SYN-CONSENT-1",
+    "delivery_window_ns": 300000000000
+  }
+}

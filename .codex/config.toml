@@ -1,0 +1,3 @@
+# Capacity for a swarm of 12 workers in addition to the lead.
+[agents]
+max_concurrent_threads_per_session = 12

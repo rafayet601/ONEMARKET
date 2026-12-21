@@ -1,0 +1,67 @@
+{
+  "state": {
+    "as_of": "2026-12-15",
+    "business_date": "2026-12-12",
+    "intent_hash": "346bf511de5fd9ec5d6bd2a13f2eef20f50af7a5277c187ba841ef5f72b858a6",
+    "journal_hash": "80028f14f04030a33d43c3e8b1275770c68e636af099d814f0f0aed4c0e42e22",
+    "label": "SYNTHETIC_REFERENCE",
+    "ledger": {
+      "exceptions": [
+        {
+          "obligation_id": "80028f14f04030a33d43c3e8b1275770c68e636af099d814f0f0aed4c0e42e22/exchange-sim/2026-12-12/SIM-3",
+          "owner": "SYNTHETIC_OPERATIONS",
+          "reason": "LEG_FAILED"
+        }
+      ],
+      "obligations": [
+        {
+          "bank_stub": "READY",
+          "buyer": "A",
+          "cash_minor": 60000,
+          "currency": "BDT",
+          "depository_stub": "FAILED",
+          "due_date": "2026-12-15",
+          "obligation_id": "80028f14f04030a33d43c3e8b1275770c68e636af099d814f0f0aed4c0e42e22/exchange-sim/2026-12-12/SIM-3",
+          "seller": "B",
+          "status": "EXCEPTION",
+          "trade": {
+            "business_date": "2026-12-12",
+            "buy_order_id": 2,
+            "instrument_id": 123456,
+            "price_ticks": 1000,
+            "qty_units": 60,
+            "sell_order_id": 1,
+            "source": "exchange-sim",
+            "trade_id": "SIM-3"
+          }
+        }
+      ],
+      "pending": 0,
+      "positions": [
+        {
+          "account": "A",
+          "settled_cash_minor": 101000,
+          "settled_qty_units": 0,
+          "trade_cash_minor": 41000,
+          "trade_qty_units": 60
+        },
+        {
+          "account": "B",
+          "settled_cash_minor": 0,
+          "settled_qty_units": 60,
+          "trade_cash_minor": 60000,
+          "trade_qty_units": 0
+        }
+      ],
+      "reconciled": true,
+      "settled": 0
+    },
+    "market_rule_set_id": "sha256:9ed2628bfef16368b3dcd122930d79959d1f196b9410647ff611e078394206f9",
+    "review_cases": [],
+    "scenario_hash": "ea2ed2b4099a4b28cf25d4590456aa9f72c46e116a12086a44d98c892eef1305",
+    "schema": "onemarket.posttrade.state.v1",
+    "settlement_rule_set_id": "sha256:d61edf3ba603ba74b1ef702cff94893bda33538efee8de2f089084271f5d9443",
+    "surveillance_rule_set_id": "sha256:0aaa8802ebe0251b0ee21d11b45b27e7dc68b53a3e63aecf346bf0eaa581ef3a"
+  },
+  "state_hash": "09bace7ecec259e325f6e9dddd00d05fcfaeccf70f2e6c68b4940a64150ae27b"
+}

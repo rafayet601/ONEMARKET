@@ -1,0 +1,23 @@
+# Secret-scan policy. Owner: security. Read by tools/scripts/secret_scan.sh,
+# because gitleaks loads this file from the root of whatever it scans.
+#
+# All default rules stay on. Every exception names one file and one exact value
+# and says why that value is public. Never allowlist a path, a rule or a key
+# name alone.
+title = "OneMarket"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = """
+Public test vector, not a key. ADR-0002 section 5 defines it as
+SHA-256("onemarket.idkey.v1" || 0x00 || LE64(20261212)); the seed is committed in
+.env.example. Recomputed by security on 2026-12-13. Valid only for seeded IDs in
+DEV and SIM. Remove this entry if the vector changes."""
+targetRules = ["generic-api-key"]
+condition = "AND"
+# /src/ is the mount point of the working-tree scan. History scans report paths
+# relative to the repository.
+paths = ['''^(/src/)?contracts/events/test-vectors/uuidv7\.v1\.json$''']
+regexes = ['''^547296c13e357744643da92429d4a43368164564bef9d15b13852fd90193f99f$''']
