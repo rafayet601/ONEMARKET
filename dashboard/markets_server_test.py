@@ -481,7 +481,7 @@ class MarketsTransport(unittest.IsolatedAsyncioTestCase):
         finally:
             access.revoke()
 
-    async def check_ingress(self, port):
+    async def check_ingress(self, port, released):
         # An incomplete request must reserve a slot even before HTTP parsing.
         held = []
         with patch.object(server, "MAX_CONNECTIONS", 2):
@@ -503,6 +503,12 @@ class MarketsTransport(unittest.IsolatedAsyncioTestCase):
                     writer.write(f"Host: 127.0.0.1:{port}\r\n\r\n".encode())
                     await writer.drain()
                     self.assertTrue((await reader.read()).startswith(b"HTTP/1.1 200 "))
+                    writer.close()
+                    await writer.wait_closed()
+                # Client EOF can arrive before the server releases its slot.
+                async with asyncio.timeout(2):
+                    for _ in held:
+                        await released.get()
                 # Exercise re-admission before restoring the larger limit.
                 fresh, writer = await asyncio.open_connection(server.HOST, port)
                 held.append((fresh, writer))
@@ -520,9 +526,27 @@ class MarketsTransport(unittest.IsolatedAsyncioTestCase):
         from websockets.asyncio.client import connect
         from websockets.exceptions import ConnectionClosedOK, InvalidStatus
 
-        async with asyncio.timeout(20), server._listen(0) as (origin, _):
+        released = asyncio.Queue()
+        bounded_connections = server._bounded_connections
+
+        def observe_release(base):
+            class TrackedConnection(bounded_connections(base)):
+                def connection_lost(self, exc):
+                    admitted = self.admitted
+                    super().connection_lost(exc)
+                    if admitted:
+                        released.put_nowait(None)
+            return TrackedConnection
+
+        @asynccontextmanager
+        async def observed_listener():
+            with patch.object(server, "_bounded_connections", observe_release):
+                async with server._listen(0) as listener:
+                    yield listener
+
+        async with asyncio.timeout(20), observed_listener() as (origin, _):
             port = int(origin.rsplit(":", 1)[1])
-            await self.check_ingress(port)
+            await self.check_ingress(port, released)
             reader, writer = await asyncio.open_connection(server.HOST, port)
             try:
                 writer.write(f"GET / HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n".encode())
