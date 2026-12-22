@@ -85,7 +85,14 @@ class Wide {
     return out;
   }
 
-  friend bool operator==(const Wide&, const Wide&) = default;
+  friend bool operator==(const Wide& a, const Wide& b) {
+    if (a.negative_ != b.negative_ || a.limbs_.size() != b.limbs_.size()) return false;
+    // Compare limbs directly: GCC 14 can warn on the empty-vector memcmp path.
+    for (std::size_t i = 0; i < a.limbs_.size(); ++i) {
+      if (a.limbs_[i] != b.limbs_[i]) return false;
+    }
+    return true;
+  }
   friend bool operator<(const Wide& a, const Wide& b) { return (a - b).negative_; }
   friend bool operator<=(const Wide& a, const Wide& b) { return !(b < a); }
 
